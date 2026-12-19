@@ -46,163 +46,109 @@ L = "https://bytetrooper.github.io"
 FINDINGS = [
     (
         "68.6%",
-        "of the 5,472 companies that took 50 or more applications, 3,756 never shortlisted anyone",
-        "4,424 shortlisted fewer than one percent, and the 3,756 above never moved one person at all. Read the bands, "
-        "not the headline: 80.2% of the 1,823 companies that took 50 to 99 applications shortlisted nobody, against "
-        "27.8% of the 36 that took 2,000 or more. Volume here tracks the kind of employer, not the quality of the "
-        "queue, and the threshold behind each band is in the query.",
-        "run_sql, companies grouped by application volume, committed in replyodds/fixtures/hirist.json under company_shortlists, pulled 2026-12-19T09:48:09Z",
+        "of the 5,472 companies with 50 or more applications shortlisted nobody: 3,756 of them",
+        "4,424 shortlisted under one percent. By band: 80.2% of the 1,823 taking 50 to 99 shortlisted nobody, vs "
+        "27.8% of the 36 taking 2,000 or more. Volume tracks employer type, not queue quality; band thresholds are in the query.",
+        "run_sql, companies by application volume, replyodds/fixtures/hirist.json company_shortlists, 2026-12-19T09:48:09Z",
         f"{L}/replyodds/",
-        "see the card on replyodds",
+        "replyodds",
     ),
     (
         "4",
-        "is the median number of applications an active posting receives. Over the same 95,715 active postings the "
-        "mean is 11.65, the 90th percentile is 25 and the 99th is 116",
-        "The mean is three times the median because the distribution is a long tail: the 2,376 application posting "
-        "everyone quotes sits above 99.98% of the market. Quote the median and the mean together or the picture is "
-        "wrong, and do not quote an average alone.",
-        "run_sql over 95,715 active postings, percentile offsets and a CASE bucket group by, pulled 2026-12-19",
+        "median applications per active posting. Across 95,715: mean 11.65, 90th percentile 25, 99th 116",
+        "A long tail: the 2,376 application posting everyone quotes sits above 99.98% of the market. Quote median and "
+        "mean together, never an average alone.",
+        "run_sql, 95,715 active postings, percentile offsets and CASE buckets, 2026-12-19",
         f"{L}/replyodds/",
-        "the distribution on replyodds",
+        "distribution",
     ),
     (
         "14.42",
-        "candidates for every posting asking for a year of experience or less: 2,205 postings against 31,789 "
-        "candidates",
-        "Those 2,205 postings average 98.4 applications each and publish a floor of 10.0 LPA, while the average "
-        "candidate in that band asks 6.1. A separate file reports a mean of 96.5 applications, but that mean is over "
-        "the 2,090 postings that disclose a band, so the two are not interchangeable and this page uses the 2,205 "
-        "figure. 2,090 of the 2,205 postings at this level publish a band, so the floor and the top are computed over "
-        "those 2,090 and not over all 2,205. Expected CTC is self reported, so read 6.1 as what candidates say, not as "
-        "what they are offered. At "
-        "9 or more years the gap is 0.1 LPA, which is why this is a junior problem and not a market problem.",
-        "run_sql, postings and candidates grouped by experience band, pulled 2026-12-19T09:57:38Z",
+        "candidates per posting at a year of experience or less: 31,789 for 2,205 postings",
+        "Those postings average 98.4 applications and publish a 10.0 LPA floor; the average candidate asks 6.1. "
+        "Another file's 96.5 mean covers only the 2,090 that publish a band, so this page uses 2,205; floor and top "
+        "are computed over those 2,090. Expected CTC is self reported: 6.1 is what candidates say, not what they are "
+        "offered. At 9 or more years the gap is 0.1 LPA: a junior problem, not a market problem.",
+        "run_sql, postings and candidates by experience band, 2026-12-19T09:57:38Z",
         f"{L}/labs/junior.html",
-        "the whole table on the pricing page",
+        "pricing page",
     ),
     (
         "96.6%",
         "of active postings publish a salary band",
-        "So this is not a pay transparency problem. The band is on the posting, and the average junior still asks "
-        "3.9 lakh below its floor. Do not use this data to claim hirist hides pay, because it does not.",
-        "run_sql, disclosed min and max salary over 95,715 active postings, pulled 2026-12-19",
+        "Not a transparency problem: the band is there; juniors still ask 3.9 lakh under it. hirist does not hide pay.",
+        "run_sql, disclosed min and max salary, 95,715 active postings, 2026-12-19",
         f"{L}/jobtruth/",
-        "jobtruth builds bands for the postings that do not",
+        "jobtruth",
     ),
     (
         "12,575",
-        "active postings have never received a single application, and 8,337 of those have been live for more than a "
-        "year",
-        "An empty posting is a posting nobody opened, which is not the same as a posting that would read you. The "
-        "ghost check sorts them by fit; it does not promise an answer.",
-        "run_sql, active postings with applications_count = 0, bucketed by age, pulled 2026-12-19",
+        "active postings never got an application; 8,337 have been live over a year",
+        "Unopened is not the same as would read you. The ghost check sorts by fit; it promises no answer.",
+        "run_sql, applications_count = 0 by age, 2026-12-19",
         f"{L}/labs/ghost.html",
-        "the ghost check",
+        "ghost check",
     ),
     (
         "0.93% to 19.39%",
-        "is how far the shortlist rate rises between postings taking 1 to 50 applications and postings taking 1,000 "
-        "or more",
-        "Volume is probably standing in for employer type. The 1,000 plus postings are mass hiring funnels where "
-        "shortlisting is a screening step, not a choice between people. This is a correlation to show, not advice to "
-        "apply only to the busiest posting.",
-        "run_sql, applications joined to jobs and bucketed on applications_count, 1,413,004 rows, pulled 2026-12-19",
+        "shortlist rate, postings taking 1 to 50 applications vs 1,000 or more",
+        "Volume likely means employer type: 1,000 plus postings are mass hiring funnels. A correlation, "
+        "not advice to apply only to the busiest.",
+        "run_sql, applications joined to jobs, bucketed on applications_count, 1,413,004 rows, 2026-12-19",
         f"{L}/replyodds/",
-        "the funnel on replyodds",
+        "funnel",
     ),
     (
         "24 of 318",
-        "postings in Bangalore for a python or backend java role mention a notice period at all",
-        "318 postings in one role in one city is a sample, not the platform. It is on the site because the honest size "
-        "of a finding is part of the finding, and because the same file carries the platform totals next to it.",
-        "search_jobs then get_job per posting, with run_sql for the platform totals, pulled 2026-12-19T10:05:40Z",
+        "Bangalore python or backend java postings mention a notice period at all",
+        "One role, one city: a sample, not the platform. Honest size is part of the finding; platform totals "
+        "sit in the same file.",
+        "search_jobs, get_job per posting, run_sql for totals, 2026-12-19T10:05:40Z",
         f"{L}/labs/notice.html",
-        "the notice filter, labelled evidence",
+        "notice filter, evidence",
     ),
     (
         "5.75% vs 0.53%",
-        "is the shortlist rate in Pune against Chennai. Bengaluru, where most of the applications are, sits at 1.71%",
-        "Shortlist rates vary by an order of magnitude across cities, and that is mostly which employers hire there, "
-        "not the candidate. Supply is lopsided in the same direction: Delhi has 1,218 active jobs for 19,577 "
-        "candidates who want it, while Bengaluru has 31,942 jobs for 49,694 candidates and carries 543,149 of the "
-        "1,413,004 applications. This is a correlation with employer mix, not a claim that a city changes your odds.",
-        "run_sql, applications to jobs to cities, HAVING more than 20,000 applications, pulled 2026-12-19",
+        "shortlist rate, Pune vs Chennai. Bengaluru, with most applications: 1.71%",
+        "Mostly employer mix, not the candidate. Supply is lopsided too: Delhi 1,218 active jobs for 19,577 "
+        "candidates; Bengaluru 31,942 for 49,694 and 543,149 of the 1,413,004 applications. A correlation, not a "
+        "claim that a city changes your odds.",
+        "run_sql, applications to jobs to cities, HAVING more than 20,000 applications, 2026-12-19",
         f"{L}/replyodds/",
         "replyodds",
     ),
 ]
 
 BUILDS = [
-    (
-        "Apply Window",
-        "https://bytetrooper.github.io/applywindow/",
-        "https://github.com/ByteTrooper/applywindow",
-        "The live half: one page, six panels, every number computed live from the hirist MCP with the visitor's own key. "
-        "Five jobs to apply to today and the ones to skip, your edge against the real applicants, the ghost index, a "
-        "career GPS, a skill radar and a remote-edge panel. No backend, no model, key stays in the tab.",
-    ),
-    (
-        "replyodds",
-        f"{L}/replyodds/",
-        "https://github.com/ByteTrooper/replyodds",
-        "What actually happens after you apply, measured across all 1,413,004 applications on hirist: 81.8% have had "
-        "no recruiter action since they were made, 18.2% got one, and 1.6% were shortlisted. Over the last twelve "
-        "months the never-opened share is higher, 85.6% of 779,569 applications, because a recent application has had "
-        "less time to be read. Of the 692 companies that took 300 or more applications in those twelve months, 91 "
-        "opened none of them, and at 500 or more it is 293 companies and 19. The exact counts move by one or two with "
-        "the edge of the twelve-month window. Plus the jobs with the most applicants, each with its own funnel, and the pay band "
-        "against what candidates ask.",
-    ),
-    (
-        "hireproof",
-        f"{L}/hireproof/",
-        "https://github.com/ByteTrooper/hireproof",
-        "A candidate profile built from artifacts a reader can open. Every claim is marked verified, unverified or "
-        "contradicted, and the contradicted one is the demo: a claim of TypeScript as a primary language against a "
-        "public record that is 0.1% TypeScript.",
-    ),
-    (
-        "rejectme",
-        f"{L}/rejectme/",
-        "https://github.com/ByteTrooper/rejectme",
-        "The reasons you would be rejected, before you apply. Nine deterministic rules over a posting and a resume, "
-        "each reason carrying the exact line from the posting that causes it and the smallest fix that removes it.",
-    ),
-    (
-        "sixtysecond",
-        f"{L}/sixtysecond/",
-        "https://github.com/ByteTrooper/sixtysecond",
-        "A 60 second voice screen: three questions generated from the role, five scored criteria including pace and "
-        "structure, and a recruiter card with a verdict and the one answer that decided it.",
-    ),
-    (
-        "jobtruth",
-        f"{L}/jobtruth/",
-        "https://github.com/ByteTrooper/jobtruth",
-        "The market behind the posting: a salary band inferred from comparable postings that do publish one, whether "
-        "the job is actually still open, and the postings whose title asks for more than their requirements do. Every "
-        "band shows its evidence and says it is an inference. Its four Lever boards are the only real company names we "
-        "hold; everything else in our data is fictional.",
-    ),
+    ("Apply Window", "https://bytetrooper.github.io/applywindow/", "https://github.com/ByteTrooper/applywindow",
+     "The live half. Six panels computed live from the hirist MCP with your own key: five jobs to apply to today and "
+     "the ones to skip, your edge, ghost index, career GPS, skill radar, remote edge. No backend, no model; the key "
+     "stays in the tab."),
+    ("replyodds", f"{L}/replyodds/", "https://github.com/ByteTrooper/replyodds",
+     "After you apply, across all 1,413,004 applications: 81.8% no recruiter action, 18.2% got one, 1.6% shortlisted. "
+     "Last twelve months: 85.6% of 779,569 unopened (recent ones had less time). Of 692 companies with 300 or more, "
+     "91 opened none; at 500 or more, 19 of 293. Counts move by one or two at the window edge. Plus top jobs with "
+     "funnels, band vs ask."),
+    ("hireproof", f"{L}/hireproof/", "https://github.com/ByteTrooper/hireproof",
+     "A profile built from artifacts you can open; each claim verified, unverified or contradicted. Demo: TypeScript "
+     "claimed as primary vs a public record that is 0.1% TypeScript."),
+    ("rejectme", f"{L}/rejectme/", "https://github.com/ByteTrooper/rejectme",
+     "Why you'd be rejected, before you apply: nine deterministic rules, each citing the posting line and the smallest fix."),
+    ("sixtysecond", f"{L}/sixtysecond/", "https://github.com/ByteTrooper/sixtysecond",
+     "A 60 second voice screen: three role questions, five criteria incl. pace and structure, a recruiter card naming "
+     "the deciding answer."),
+    ("jobtruth", f"{L}/jobtruth/", "https://github.com/ByteTrooper/jobtruth",
+     "Inferred salary bands from comparable postings (evidence shown, labelled an inference), whether the job is still "
+     "open, title vs requirements. Its four Lever boards are our only real company names; the rest is fictional."),
 ]
 
 EXTRA = [
-    (
-        "sixtysecond voice",
-        f"{L}/sixtysecond-voice/",
-        "https://github.com/ByteTrooper/sixtysecond-voice",
-        "The voice screen scored from a real recording, with every score linked to the second of audio that caused it, "
-        "and a noise table showing the transcript still survives a busy cafe. This is the ElevenLabs prize entry.",
-    ),
-    (
-        "labs",
-        f"{L}/labs/",
-        "https://github.com/ByteTrooper/labs",
-        "Eight smaller ideas, each on one screen: the junior pricing page, test me on the real job, who actually "
-        "answers, the ghost check, the one line fix, fit without the title, the counter offer card, and the notice "
-        "filter kept as evidence.",
-    ),
+    ("sixtysecond voice", f"{L}/sixtysecond-voice/", "https://github.com/ByteTrooper/sixtysecond-voice",
+     "Scores a real recording, each score linked to its second of audio; a noise table shows the transcript survives a "
+     "busy cafe. The ElevenLabs prize entry."),
+    ("labs", f"{L}/labs/", "https://github.com/ByteTrooper/labs",
+     "Eight one-screen ideas: junior pricing, test me on the real job, who answers, ghost check, one line fix, fit "
+     "without the title, counter offer card, notice filter (evidence)."),
 ]
 
 SURVEY = [
@@ -236,29 +182,14 @@ APPS_PATH = ROOT / "data/applications.json"
 APPS = json.loads(APPS_PATH.read_text()) if APPS_PATH.exists() else None
 
 STATIC_LINKS = [
-    (
-        "Who actually answers",
-        f"{L}/labs/answers.html",
-        "Every company with 50 or more applications, ranked by the share it shortlisted. Look a company up before you "
-        "spend an evening on its form. Names here are fictional, as they are in the source data.",
-    ),
-    (
-        "The notice period filter",
-        f"{L}/labs/notice.html",
-        "What 318 real postings say about notice, and how few say anything. Labelled as evidence, not a product, "
-        "because 24 of 318 is a small finding.",
-    ),
-    (
-        "The counter offer card",
-        f"{L}/labs/counter.html",
-        "What a counter offer is worth against the published band for your years, in one screen.",
-    ),
-    (
-        "The ghost check",
-        f"{L}/labs/ghost.html",
-        "Postings that nobody ever opened, sorted so the ones worth a shot come first. 12,575 active postings have "
-        "zero applications.",
-    ),
+    ("Who actually answers", f"{L}/labs/answers.html",
+     "Companies with 50 or more applications, ranked by shortlist share. Names fictional, as in the source."),
+    ("The notice period filter", f"{L}/labs/notice.html",
+     "What 318 postings say about notice. Evidence, not a product: 24 of 318 is small."),
+    ("The counter offer card", f"{L}/labs/counter.html",
+     "A counter offer against the published band for your years."),
+    ("The ghost check", f"{L}/labs/ghost.html",
+     "Never-opened postings, best shots first. 12,575 active postings have zero applications."),
 ]
 
 
@@ -330,18 +261,17 @@ CHART_QUEUE = svg_bars([("0 to 1 yrs", 14.42), ("2 to 3", 1.24), ("4 to 5", 0.59
 CHART_FOR = {1: CHART_DIST, 2: CHART_QUEUE, 3: CHART_BANDS, 5: CHART_VOLUME}
 
 MARKET = [
-    ("Applicants per open role in India have more than doubled since early 2022, according to LinkedIn research, "
-     "while 84% of Indian professionals say they feel unprepared to look for a new job in 2026.",
+    ("Applicants per open role in India more than doubled since early 2022; 84% of Indian professionals feel "
+     "unprepared to job hunt in 2026.",
      "https://www.peoplematters.in/news/recruiting-and-onboarding/applicants-per-job-double-in-india-intensifying-job-search-pressure-linkedin-47949",
-     "People Matters, 8 January 2026, on LinkedIn's research"),
-    ("63% of candidates say they are left in the dark after interviews, and 61% report being ghosted after an "
-     "interview at some point, across 2,200 job seekers in the US, UK and Ireland.",
+     "People Matters, 8 January 2026, LinkedIn research"),
+    ("63% of candidates are left in the dark after interviews; 61% have been ghosted after one. 2,200 job seekers, "
+     "US, UK and Ireland.",
      "https://www.prnewswire.com/news-releases/only-7-of-candidates-say-the-job-market-favors-them-amidst-challenges-of-ageism-ai-cheating-and-ghosting-302507370.html",
      "Greenhouse 2025 Workforce and Hiring Report, 17 July 2025"),
-    ("Every board shows listings. None of them shows what happened after someone applied, which is the number a "
-     "candidate actually needs, and which hirist holds in its own database.",
+    ("Boards show listings, never what happened after you applied. hirist holds that number.",
      "",
-     "our own reading of Naukri, LinkedIn, Indeed and Wellfound, and the reason we built on hirist"),
+     "our reading of Naukri, LinkedIn, Indeed and Wellfound; why we built on hirist"),
 ]
 
 def market_html():
@@ -404,21 +334,21 @@ def apps_html():
     counters = ('<div class="calc-grid">' + cells_work + '</div>'
                 + (f'<ul class="caveats">{methods}</ul>' if methods else ""))
     return f"""
-  <h3 class="track" id="mine">One candidate, sixteen days, 677 applications <span>Track 4, the candidate. Method: his own mail and portal notifications.</span></h3>
+  <h3 class="track" id="mine">One candidate, sixteen days, 677 applications <span>Track 4 &middot; his mail</span></h3>
   <p class="sub">{APPS["headline"]}</p>
   <div class="chart">{funnel}</div>
   <p class="sub">{APPS["method"]}</p>
   <div class="calc-grid">{cells}</div>
-  <p class="sub" style="margin-top:14px">Of the {APPS["rejections"]["total"]} rejections, {ch[0]["count"]} came as
-  employer mail and {ch[1]["count"]} only through LinkedIn notifications. By the system that sent them: {", ".join(f'{x["system"]} {x["count"]}' for x in sy)}.</p>
-  <p class="sub">The {APPS["steps"]["total"]} real next steps are named by stage only: {stages}. The other
-  {APPS["steps"]["ended_or_waiting"]} have ended or are waiting on him.</p>
+  <p class="sub" style="margin-top:14px">{APPS["rejections"]["total"]} rejections: {ch[0]["count"]} employer mail,
+  {ch[1]["count"]} LinkedIn notifications only. By sender: {", ".join(f'{x["system"]} {x["count"]}' for x in sy)}.</p>
+  <p class="sub">{APPS["steps"]["total"]} real next steps, by stage only: {stages}. The other
+  {APPS["steps"]["ended_or_waiting"]} ended or wait on him.</p>
   <h4 class="sub2">Where they went</h4>
   <div class="chart">{portal_bars}</div>
   <table><thead><tr><th>portal</th><th>applications</th><th>any outcome</th></tr></thead><tbody>{prow}</tbody></table>
   <h4 class="sub2">The rest of the work</h4>
   {counters}
-  <h4 class="sub2">The caveats, next to the numbers</h4>
+  <h4 class="sub2">Caveats</h4>
   <ul class="caveats">{caveats}</ul>
   <p class="sub">{APPS["finding"]}</p>"""
 
@@ -441,9 +371,9 @@ def finding_html(idx, num, claim, caveat, src, href, label):
 def build_card(name, href, source, text):
     return f"""
     <div class="build">
-      <div class="row"><a class="name" href="{href}">{name}</a><span class="tag">live</span></div>
+      <div class="row"><a class="name" href="{href}">{name}</a></div>
       <p>{text}</p>
-      <div class="links"><a href="{href}">open the demo</a> &nbsp;/&nbsp; <a href="{source}">source</a></div>
+      <div class="links"><a href="{href}">demo</a> &middot; <a href="{source}">source</a></div>
     </div>"""
 
 
@@ -469,7 +399,7 @@ HTML = f"""<!doctype html>
 <meta name="description" content="The hiring problem, measured: 1,413,004 real applications, 95,715 postings, and the tools built on them. No key needed for the tools.">
 <style>
   :root {{ --bg:#08090b; --panel:#0e1116; --panel-2:#131820; --line:#1d232d; --text:#eef2f6;
-          --muted:#a7b1bd; --accent:#4c8dff; --green:#3fb950; --amber:#d29922; }}
+          --muted:#a7b1bd; --accent:#4c8dff; --green:var(--accent); --amber:var(--muted); }}
   * {{ box-sizing: border-box; }}
   html {{ scroll-behavior: smooth; }}
   body {{ margin:0; background:var(--bg); color:var(--text);
@@ -541,7 +471,8 @@ HTML = f"""<!doctype html>
   .finding .src a {{ color:var(--accent); text-decoration:none; }}
 
   /* charts */
-  .chart {{ margin:20px 0 6px; max-width:720px; }}
+  .chart {{ margin:28px 0 10px; max-width:880px; }}
+  .meta a, .sub a, .band a, .hint a {{ color:var(--accent); }}
   .svg-lab {{ fill:#8b96a5; font:13px ui-monospace,Menlo,monospace; }}
   .svg-val {{ fill:#f2f6fa; font:700 13px ui-monospace,Menlo,monospace; }}
   .svg-bar {{ fill:var(--accent); }}
@@ -567,7 +498,7 @@ HTML = f"""<!doctype html>
   .quote .qtext {{ font-size:1rem; color:#dfe7ef; }}
   .quote .qwho {{ margin-top:8px; font:.74rem/1.4 ui-monospace,Menlo,monospace; color:#7d8899; }}
   .qtag {{ display:inline-block; margin-left:8px; padding:2px 7px; border-radius:4px;
-          background:#0d2317; color:var(--green); font-size:.62rem; letter-spacing:.09em; text-transform:uppercase; }}
+          background:transparent; color:var(--green); font-size:.62rem; letter-spacing:.09em; text-transform:uppercase; }}
 
   /* tables */
   table {{ width:100%; border-collapse:collapse; margin-top:20px; font-size:.92rem; }}
@@ -582,8 +513,8 @@ HTML = f"""<!doctype html>
   .lane b {{ color:#f2f7f4; }}
   .lane .chip {{ display:inline-block; font:600 .62rem/1 ui-monospace,Menlo,monospace; letter-spacing:.13em;
                 text-transform:uppercase; padding:4px 8px; border-radius:4px; margin-right:10px; }}
-  .lane.static .chip {{ background:#0f2a1a; color:var(--green); }}
-  .lane.live .chip {{ background:#2a2109; color:var(--amber); }}
+  .lane.static .chip {{ background:transparent; border:1px solid var(--line); color:var(--green); }}
+  .lane.live .chip {{ background:transparent; border:1px solid var(--line); color:var(--amber); }}
   .runbar {{ margin-top:22px; border:1px solid var(--line); background:var(--panel); border-radius:10px;
             padding:14px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
             color:var(--muted); font-size:.9rem; }}
@@ -683,105 +614,76 @@ HTML = f"""<!doctype html>
     <div class="fig gap"><div class="n">3.9</div><div class="l">lakh below the published floor</div></div>
     <div class="fig"><div class="n">10.0</div><div class="l">lakh, the floor the postings publish</div></div>
   </div>
-  <p class="lead">On hirist, candidates with under a year of experience ask 6.1 LPA. The postings that want them publish
-  a floor of 10.0. That gap is 3.9 lakh, and it is widest at the bottom.</p>
-  <p class="sub">Nobody loses 3.9 lakh here. The point is that candidates ask below a floor the employer has already
-  published, so the band is not reaching them. In a band with 14 candidates for every posting, asking far under the
-  published floor reads as not understanding the role, which is a filter rather than a discount.</p>
-  <p class="sub">Four tracks of research, eight tools, nine public repos. Two of the tools run in this page with one
-  click and no key.</p>
+  <p class="lead">Under a year of experience, candidates ask 6.1 LPA. Their postings publish a 10.0 floor.</p>
+  <p class="sub">Nobody loses 3.9 lakh: the band is published but not reaching them. At 14 candidates per posting,
+  asking far under the floor reads as not understanding the role, a filter, not a discount.</p>
   <div class="cta">
-    <a class="btn" href="https://bytetrooper.github.io/applywindow/">Open Apply Window, the live half</a>
-    <a class="btn ghost" href="{L}/labs/junior.html">The pricing page</a>
-    <a class="btn ghost" href="#research">The research</a>
-    <a class="btn ghost" href="#static">The no-key tools</a>
-    <a class="btn ghost" href="#live">The keyed tools</a>
+    <a class="btn" href="https://bytetrooper.github.io/applywindow/">Open Apply Window</a>
+    <a class="btn ghost" href="#research">Research</a>
+    <a class="btn ghost" href="#static">No-key tools</a>
   </div>
-  <div class="band live-half" style="border-color:#2b4a6f;background:#0e1a2b">
-    <b>Apply Window is the live half.</b> One page, six panels, and every number on it computed live from the hirist
-    MCP with the visitor's own key: five jobs to apply to today and the ones to skip, your edge against the real
-    applicants on a job, the ghost index of employers that never open an application, a career GPS, a skill radar and a
-    remote-edge panel. No backend and no model: the page calls the MCP straight from the browser and the key stays in
-    that tab. Everything below is the offline half, and it still works when the MCP is down.
-    <a href="https://bytetrooper.github.io/applywindow/" style="color:#9cc7ff">open Apply Window</a>
+  <div class="band live-half">
+    <b>Apply Window is the live half:</b> six panels, live hirist MCP, your key stays in the tab. Below is the
+    offline half; it works with the MCP down.
+    <a href="https://bytetrooper.github.io/applywindow/">open Apply Window</a>
   </div>
 
   <div class="band">
-    <b>Built to survive 6pm.</b> No model call in any of the six no-key tools, no server, no key. Every number came
-    from the hirist MCP through a script run locally, was saved as JSON, and is rendered from that file. The key is not
-    in this page, this repo or any commit. The one keyed tool plays audio committed next to the page, so it works whether
-    the key does or not.
+    <b>Built to survive 6pm:</b> no model, server or key in the six no-key tools; MCP numbers are committed JSON.
   </div>
 
   <section class="sec reveal" id="research">
-  <div class="sechead"><span class="no">01</span><h2>The market is measurable, so we measured it</h2></div>
-  <p class="lead" style="font-size:1.1rem">We scanned the platform, read the public market, asked eleven people he
-  knows, and then watched what happened to his own 677 applications. No other team in the room has the fourth one.</p>
+  <div class="sechead"><span class="no">01</span><h2>The market, measured</h2></div>
+  <p class="lead" style="font-size:1.1rem">Four tracks. No other team in the room has the fourth.</p>
   <ul class="bullets">
-    <li><b>Track 1, the platform.</b> 95,715 active postings, 1,413,004 applications and 100,000 candidate profiles,
-    queried through the hirist MCP on 19 December 2026.</li>
-    <li><b>Track 2, the market.</b> Public research on what boards show and what candidates say is missing, each claim
-    linked to what we actually read.</li>
-    <li><b>Track 3, the people.</b> Eleven answers from friends and classmates, which is eleven people and not a sample
-    of anything larger.</li>
-    <li><b>Track 4, the candidate.</b> His own sixteen days of applications, counted from his mail.</li>
+    <li><b>Platform:</b> 95,715 active postings, 1,413,004 applications, 100,000 candidates, hirist MCP, 19 December 2026.</li>
+    <li><b>Market:</b> public research, each claim linked.</li>
+    <li><b>People:</b> eleven friends and classmates; eleven people, not a sample.</li>
+    <li><b>Candidate:</b> his own sixteen days of applications, from his mail.</li>
   </ul>
 
-  <h3 class="track">Nobody is shortlisting <span>Track 1, the platform. Method: run_sql and get_job over the hirist MCP, 19 December 2026.</span></h3>
-  <p class="sub">Eight findings, each with its number, the caveat that belongs next to the number, and the query that
-  produced it. Seven are platform-wide aggregates over 95,715 postings, 1,413,004 applications and 100,000 candidate
-  profiles. The eighth is a 318-posting read and is labelled as a sample. <b>Jobs, skills, salaries and application
-  outcomes are real hirist data. Company, institute and person names in that dataset are fictional</b> and are shown as
-  they came back. The only real company names we hold are jobtruth's four Lever boards.</p>
+  <h3 class="track">Nobody is shortlisting <span>Track 1 &middot; run_sql, get_job, 19 December 2026</span></h3>
+  <p class="sub foot">Seven platform-wide aggregates; the eighth is a 318-posting sample. Jobs, skills, salaries and
+  outcomes are real hirist data; company, institute and person names are fictional, as returned. Only real names:
+  jobtruth's four Lever boards.</p>
   <div class="findings">{''.join(finding_html(i, *f) for i, f in enumerate(FINDINGS))}
   </div>
-  <h3 class="track">Every board shows listings, none shows outcomes <span>Track 2, the market. Method: public reports we read today, each one linked.</span></h3>
+  <h3 class="track">Every board shows listings, none shows outcomes <span>Track 2 &middot; public reports, linked</span></h3>
   {market_html()}
-  <p class="sub"><b>One thing we were told, not measured.</b> The hirist product head said
-  today, in conversation, that other platforms pull job listings off the web rather than from employers, so the
-  postings a candidate compares are not always real openings. That is his claim about the market, not one of our
-  findings, and it is the reason a candidate-side tool belongs on hirist's own data.</p>
+  <p class="sub"><b>Told, not measured:</b> hirist's product head says other platforms scrape listings off the web, so
+  they are not always real openings. His claim, not our finding.</p>
 
-  <h3 class="track" id="friends">Eleven people, one clear pick <span>Track 3, the people. Method: one form, eleven answers, quoted as written.</span></h3>
-  <p class="sub">He sent one question to friends and classmates: which of these would you actually use, pick up to three.
-  Eleven answered. Two ticked four anyway, which is its own kind of answer.</p>
+  <h3 class="track" id="friends">Eleven people, one clear pick <span>Track 3 &middot; one form, quoted as written</span></h3>
+  <p class="sub">One question: which would you use, pick up to three. Eleven answered; two ticked four.</p>
   <div class="survey">{survey_html()}
   </div>
-  <p class="sub">Test Me On The Real Job is the only idea more than half of them picked, and two ideas got nothing at
-  all. The free text is where the surprise is: what people asked for most was something after the rejection, not
-  something before the application.</p>
+  <p class="sub">Only Test Me On The Real Job got more than half; two got nothing. Free text asked for help after the rejection, not before applying.</p>
   <div class="quotes">{quotes_html()}
   </div>
-  <p class="sub">That is the one thing they asked for that we have not built: feedback after a rejection, in any form.
-  It is also the hardest, because the employer holds the only evidence and has no reason to share it. Everything else
-  on this page is what we could build without asking an employer for anything.</p>
+  <p class="sub">Not built: feedback after a rejection. The employer holds the only evidence and has no reason to share it.</p>
   {apps_html()}
 
-  <div class="sechead" id="builds"><span class="no">03</span><h2>Nine repos you can open right now</h2></div>
-  <p class="sub">Each one is a public repo under <a href="https://github.com/ByteTrooper" style="color:var(--accent)">ByteTrooper</a>,
-  MIT, with a live page, tests that run without a network, and a README that says plainly what is real and what is mocked.</p>
+  <div class="sechead" id="builds"><span class="no">03</span><h2>Nine repos</h2></div>
+  <p class="sub">Public under <a href="https://github.com/ByteTrooper">ByteTrooper</a>, MIT: a live page, offline tests, a README saying what is real and what is mocked.</p>
   <div class="list">{''.join(build_card(*b) for b in BUILDS)}
   </div>
 
-  <h3 class="track">Two more, kept separate <span>the voice build and the labs</span></h3>
+  <h3 class="track">Two more, kept separate </h3>
   <div class="list">{''.join(build_card(*e) for e in EXTRA)}
   </div>
 
-  <div class="sechead" id="static"><span class="no">02</span><h2>Six tools you can run with the LLM down</h2></div>
-  <div class="lane static"><span class="chip">no key</span><b>Nothing here calls out to anything.</b> No model, no API,
-  no server: the page reads a JSON file that was committed with it. These work when the LLM is down, when a key
-  expires, and when the wifi is off with the page already open. Two of them run right here.</div>
+  <div class="sechead" id="static"><span class="no">02</span><h2>Six tools, LLM down</h2></div>
+  <div class="lane static"><span class="chip">no key</span><b>No model, no API, no server.</b> Reads committed JSON; works with the LLM down, a key expired or wifi off.</div>
 
   <div class="runbar">
-    <b>Run one now, no typing:</b>
+    <b>Run one:</b>
     <button class="btn small" id="run-calc" type="button">Pricing calculator, 0 to 1 years at 6.1 LPA</button>
     <button class="btn small ghost" id="run-test" type="button">Keyword test, a sample answer on the Selaverse posting</button>
   </div>
 
   <div class="tool">
     <h3>1. The junior pricing calculator</h3>
-    <p class="hint">Set your years and your salary. It gives you the published band for that level, the queue you are
-    joining, how far under the floor you are, and the sentence to say on the call.</p>
+    <p class="hint">Your years and salary give the published band, the queue, your gap to the floor, and a line to say.</p>
     <div class="calc-row">
       <label>Years of experience
         <select id="yrs">{''.join(f'<option value="{b["label"]}">{b["label"]}</option>' for b in BANDS)}
@@ -792,16 +694,13 @@ HTML = f"""<!doctype html>
       </label>
     </div>
     <div class="calc-out" id="out"></div>
-    <div class="meta">Real hirist MCP data, pulled 2026-12-19T09:57:38Z. The full table, and who actually hires at each
-    level, is on <a href="{L}/labs/junior.html" style="color:var(--accent)">the pricing page</a>.</div>
+    <div class="meta">hirist MCP, 2026-12-19T09:57:38Z. Full table: <a href="{L}/labs/junior.html">pricing page</a>.</div>
   </div>
 
   <div class="tool">
     <h3>2. Test me on the real job</h3>
-    <p class="hint">Pick one of eight real postings. The questions come from that posting's own requirement lines, and
-    the score is against the words that posting uses. It is a keyword check and the page says so: a keyword floor, not a
-    model of hirist's filter. hirist says their own screening does more than match words, and we take them at their
-    word. What this tells you is whether you have addressed what the posting explicitly asks for.</p>
+    <p class="hint">Eight real postings; questions from each one's own lines, scored on its words. A keyword floor,
+    not hirist's filter, which hirist says does more than match words.</p>
     <label>Posting
       <select id="job"></select>
     </label>
@@ -811,55 +710,40 @@ HTML = f"""<!doctype html>
       <button class="btn" id="score" type="button">Score my answers against this posting</button>
     </div>
     <div class="calc-out" id="tout"></div>
-    <div class="meta">Postings and requirement lines pulled with get_job, 2026-12-19T09:30:44Z. Questions come from the
-    posting's own lines through the rules in <code>tools/questions.py</code>; no model generates them.</div>
+    <div class="meta">get_job, 2026-12-19T09:30:44Z. Questions by rules in <code>tools/questions.py</code>, no model.</div>
   </div>
 
   <div class="grid4">{''.join(static_card(*s) for s in STATIC_LINKS)}
   </div>
 
   <div class="sechead" id="live"><span class="no">04</span><h2>The same posting, spoken</h2></div>
-  <div class="lane live"><span class="chip">uses a key</span><b>The one thing on this site made with an API key.</b>
-  The clips were generated with ElevenLabs before the page shipped and are committed next to it, so nothing calls out
-  when the page loads and they play whether the key works or not. The key is not in this page, this repo or any commit.
-  If we ever let a visitor type a line and hear it, that path needs a proxy with a cap, and it is not here.</div>
+  <div class="lane live"><span class="chip">uses a key</span><b>The only thing made with a key.</b> ElevenLabs clips, committed: no call out, they play whether the key
+  works or not. No key in page, repo or commit. Visitor-typed lines would need a capped proxy; not built.</div>
 
   <div class="tool">
     <h3>3. The posting, spoken in Hindi, Tamil and Kannada</h3>
-    <p class="hint">The same line, read out with ElevenLabs: what these postings publish against what candidates ask.
-    Most of the board is English-only text, and a candidate who reads Tamil but not English cannot use a posting at
-    all.</p>
+    <p class="hint">Band vs ask, read aloud. Postings are English-only; a Tamil reader without English cannot use them.</p>
     <div class="audio-grid">
       <div class="audio-cell"><div class="lang">Hindi</div>
-        <audio controls preload="none" src="audio/spoken-hub-hi.mp3"></audio>
-        <div class="line">Transcribed back twice, identical both runs: Hindi at 0.99, and it says 10 to 16.9 lakh against
-        an average ask of 6.1.</div></div>
+        <audio controls preload="auto" src="audio/spoken-hub-hi.mp3"></audio>
+        <div class="line">Transcribed back twice, identical: 0.99; 10 to 16.9 lakh vs an average ask of 6.1.</div></div>
       <div class="audio-cell"><div class="lang">Tamil</div>
-        <audio controls preload="none" src="audio/spoken-hub-ta.mp3"></audio>
-        <div class="line">Transcribed back twice, identical both runs: Tamil at 1.00, same two figures intact.</div></div>
+        <audio controls preload="auto" src="audio/spoken-hub-ta.mp3"></audio>
+        <div class="line">Transcribed back twice, identical: 1.00; both figures intact.</div></div>
       <div class="audio-cell"><div class="lang">Kannada</div>
-        <audio controls preload="none" src="audio/spoken-hub-kn.mp3"></audio>
-        <div class="line">Transcribed back twice, identical both runs: Kannada at 1.00. The audio says 16 lakh 90 thousand
-        and 6 lakh 10 thousand, which is 16.9 and 6.1 said the way Kannada says money.</div></div>
+        <audio controls preload="auto" src="audio/spoken-hub-kn.mp3"></audio>
+        <div class="line">Transcribed back twice, identical: 1.00. Says 16 lakh 90 thousand and 6 lakh 10 thousand: 16.9 and 6.1, the Kannada way.</div></div>
     </div>
-    <p class="hint" style="margin-top:12px">Telugu was generated but its figures did not survive the check, so it is not
-    here. A Telugu speaker recording the line would be better than a machine reading it wrong.</p>
-    <p class="hint">The longer summaries do not hold up the same way. On
-    <a href="https://bytetrooper.github.io/sixtysecond-voice/spoken.html" style="color:var(--accent)">sixtysecond voice:
-    spoken postings</a>, three real postings across five languages, 9 of 14 clips pass the repeated check: English, Hindi
-    and Tamil are clean, and the Telugu and Kannada clips stay on that page marked unverified with the reason on each
-    one. That is the finding worth keeping: a short line survives machine reading in Indian languages, a summary-length
-    passage does not, and the failures show up in the figures and the verbs rather than in language detection.</p>
-    <div class="meta">Generated with ElevenLabs on 19 December 2026 and committed with this page, so they play whether
-    the key works or not. No key is in this repo. An earlier set of four clips made for this card was pulled after the
-    same check: the Telugu figures came back mangled and the Kannada one read out pay that did not match its caption.
-    These three replaced them.</div>
+    <p class="hint" style="margin-top:12px">Telugu dropped: its figures failed the check. A Telugu speaker recording it beats a machine reading it wrong.</p>
+    <p class="hint">Short lines survive; summaries do not. <a href="https://bytetrooper.github.io/sixtysecond-voice/spoken.html">Spoken
+    postings</a>: three postings, five languages, 9 of 14 clips pass; Telugu and Kannada marked unverified with
+    reasons. Failures are in figures and verbs, not language detection.</p>
+    <div class="meta">ElevenLabs, 19 December 2026, committed with the page. An earlier four-clip set was pulled after
+    the same check: Telugu figures mangled, Kannada pay not matching its caption.</div>
   </div>
 
   <footer>
-    Built on 19 December 2026 at the hirist techground hackathon, on the theme of replacing the PDF and the portal.
-    Each repo is MIT. Jobs, skills, salaries and application outcomes are real hirist data; company, institute and
-    person names in that dataset are fictional and are shown as they came back.
+    Built 19 December 2026, hirist techground hackathon. Each repo MIT. hirist data is real; names in it are fictional.
     <br>Harshith C, <a href="https://github.com/ByteTrooper">@ByteTrooper</a>.
     <br><a href="{L}/labs/">labs</a> &middot; <a href="https://github.com/ByteTrooper/builds">this site's source</a>
   </footer>

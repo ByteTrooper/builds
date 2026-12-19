@@ -1,129 +1,128 @@
 {
- "headline": "677 applications in 16 days. 20 rejections, 6 real conversations, and 651 that have not said anything at all.",
- "method": "Counted from his own mail and portal notifications: 677 application records across 14 portals since 3 December. Say records rather than jobs, because the same company can appear more than once, and 34 records have no recorded source.",
- "counts": [
-  {
-   "label": "application records since 3 December",
-   "count": "677"
-  },
-  {
-   "label": "rejections, about 3 percent",
-   "count": "20"
-  },
-  {
-   "label": "real next steps, about 0.9 percent",
-   "count": "6"
-  },
-  {
-   "label": "no answer yet",
-   "count": "651"
-  }
- ],
- "rejections": {
-  "total": 20,
-  "by_channel": [
-   {
-    "channel": "employer mail",
-    "count": 13
-   },
-   {
-    "channel": "LinkedIn notifications only",
-    "count": 7
-   }
+  "headline": "677 applications in 16 days. 20 rejections, 6 real conversations, and 651 that have not said anything at all.",
+  "method": "His own mail and portal notifications: 677 application records, 14 portals, since 3 December. Records, not jobs: a company can repeat; 34 have no recorded source.",
+  "counts": [
+    {
+      "label": "application records since 3 December",
+      "count": "677"
+    },
+    {
+      "label": "rejections, about 3 percent",
+      "count": "20"
+    },
+    {
+      "label": "real next steps, about 0.9 percent",
+      "count": "6"
+    },
+    {
+      "label": "no answer yet",
+      "count": "651"
+    }
   ],
-  "by_system": [
-   {
-    "system": "LinkedIn",
-    "count": 7
-   },
-   {
-    "system": "Ashby",
-    "count": 6
-   },
-   {
-    "system": "company direct",
-    "count": 4
-   },
-   {
-    "system": "Workday",
-    "count": 2
-   },
-   {
-    "system": "Greenhouse",
-    "count": 1
-   }
+  "rejections": {
+    "total": 20,
+    "by_channel": [
+      {
+        "channel": "employer mail",
+        "count": 13
+      },
+      {
+        "channel": "LinkedIn notifications only",
+        "count": 7
+      }
+    ],
+    "by_system": [
+      {
+        "system": "LinkedIn",
+        "count": 7
+      },
+      {
+        "system": "Ashby",
+        "count": 6
+      },
+      {
+        "system": "company direct",
+        "count": 4
+      },
+      {
+        "system": "Workday",
+        "count": 2
+      },
+      {
+        "system": "Greenhouse",
+        "count": 1
+      }
+    ]
+  },
+  "steps": {
+    "total": 6,
+    "live": [
+      "a recruiter interview with a technical round booked",
+      "an interview discussion with the outcome unknown",
+      "an HR screening call"
+    ],
+    "ended_or_waiting": 3
+  },
+  "by_portal": [
+    {
+      "portal": "Hirist",
+      "applied": 166,
+      "outcomes": 1
+    },
+    {
+      "portal": "foundit",
+      "applied": 114,
+      "outcomes": 0
+    },
+    {
+      "portal": "Naukri",
+      "applied": 69,
+      "outcomes": 1
+    },
+    {
+      "portal": "Wellfound",
+      "applied": 30,
+      "outcomes": 0
+    },
+    {
+      "portal": "Cutshort",
+      "applied": 12,
+      "outcomes": 0
+    },
+    {
+      "portal": "Instahyre",
+      "applied": 8,
+      "outcomes": 0
+    }
+  ],
+  "caveats": [
+    "Sixteen days is short: most of the 651 are not yet, not rejections; later replies are invisible.",
+    "Rejections found by usual wording; an unusual one is missed. A floor, not a ceiling.",
+    "Boards do not forward decisions: a hirist or foundit rejection can arrive with no mail.",
+    "Seven of the twenty showed only as a LinkedIn notification marker; a candidate would not know."
+  ],
+  "finding": "The finding: the silence is not personal, and most of it is not even a decision he was told about.",
+  "work": [
+    {
+      "count": "11 of 103",
+      "label": "companies replied to cold outreach, of 113 first-touch emails"
+    },
+    {
+      "count": "20",
+      "label": "blog posts: 16 dev.to, 4 Medium"
+    },
+    {
+      "count": "17 / 14 / 25",
+      "label": "LinkedIn, last five days: requests, DMs, comments"
+    },
+    {
+      "count": "100",
+      "label": "public GitHub repos, 21 with a live page"
+    }
+  ],
+  "work_methods": [
+    "Outreach: his sent mail, deduped by message id, excluding in-thread replies and operational mail.",
+    "LinkedIn: the lane's journal of actions actually sent, which starts 14 December, so five days, not sixteen.",
+    "Blogs confirmed live on dev.to, plus four on Medium. Repos counted on GitHub; live means the URL answered when checked."
   ]
- },
- "steps": {
-  "total": 6,
-  "live": [
-   "a recruiter interview with a technical round booked",
-   "an interview discussion with the outcome unknown",
-   "an HR screening call"
-  ],
-  "ended_or_waiting": 3
- },
- "by_portal": [
-  {
-   "portal": "Hirist",
-   "applied": 166,
-   "outcomes": 1
-  },
-  {
-   "portal": "foundit",
-   "applied": 114,
-   "outcomes": 0
-  },
-  {
-   "portal": "Naukri",
-   "applied": 69,
-   "outcomes": 1
-  },
-  {
-   "portal": "Wellfound",
-   "applied": 30,
-   "outcomes": 0
-  },
-  {
-   "portal": "Cutshort",
-   "applied": 12,
-   "outcomes": 0
-  },
-  {
-   "portal": "Instahyre",
-   "applied": 8,
-   "outcomes": 0
-  }
- ],
- "caveats": [
-  "Sixteen days is short. Most of the 651 are not yet, not rejections, and anything that arrives after today is invisible here.",
-  "Rejections were found by searching the usual wording and by reading, so one phrased unusually would be missed. The true count is a floor, not a ceiling.",
-  "Most applications went through boards, and boards do not forward employer decisions. A hirist or foundit application can be rejected without a single mail arriving.",
-  "Seven of the twenty rejections were only visible because of a marker in LinkedIn notification mail. A candidate would not have known they were rejections."
- ],
- "finding": "That last point is the finding: the silence is not personal, and most of it is not even a decision he was told about.",
- "work": [
-  {
-   "count": "11 of 103",
-   "label": "companies that replied to cold outreach, from 113 first-touch emails"
-  },
-  {
-   "count": "20",
-   "label": "blog posts published, 16 on dev.to and 4 on Medium"
-  },
-  {
-   "count": "17 / 14 / 25",
-   "label": "LinkedIn in the last five days: connection requests, DMs, comments"
-  },
-  {
-   "count": "100",
-   "label": "public repos on GitHub, 21 of them with a live page"
-  }
- ],
- "work_methods": [
-  "Cold outreach counted from his sent mail, deduped by message id, excluding replies inside existing threads and operational mail.",
-  "LinkedIn counted from that lane's journal of actions actually sent, not from page state. The journal starts on 14 December, so those three numbers cover five days, not sixteen.",
-  "Blog posts confirmed live on his dev.to profile, plus four on Medium.",
-  "Repos counted on his GitHub profile; live page means a URL that answered when checked."
- ]
 }
