@@ -46,7 +46,7 @@ L = "https://bytetrooper.github.io"
 FINDINGS = [
     (
         "68.6%",
-        "of the 5,472 companies that received applications, 3,756 never shortlisted anyone",
+        "of the 5,472 companies that took 50 or more applications, 3,756 never shortlisted anyone",
         "4,424 shortlisted fewer than one percent, and the 3,756 above never moved one person at all. Read the bands, "
         "not the headline: 80.2% of the 1,823 companies that took 50 to 99 applications shortlisted nobody, against "
         "27.8% of the 36 that took 2,000 or more. Volume here tracks the kind of employer, not the quality of the "
