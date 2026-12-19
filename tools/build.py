@@ -404,7 +404,7 @@ def apps_html():
     counters = ('<div class="calc-grid">' + cells_work + '</div>'
                 + (f'<ul class="caveats">{methods}</ul>' if methods else ""))
     return f"""
-  <h3 class="track" id="mine">Track 4, the candidate <span>method: his own mail and portal notifications, sixteen days</span></h3>
+  <h3 class="track" id="mine">Track 4, one candidate, sixteen days <span>method: his own mail and portal notifications</span></h3>
   <p class="sub">{APPS["headline"]}</p>
   <div class="chart">{funnel}</div>
   <p class="sub">{APPS["method"]}</p>
