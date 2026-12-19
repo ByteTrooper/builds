@@ -45,18 +45,19 @@ L = "https://bytetrooper.github.io"
 FINDINGS = [
     (
         "68.6%",
-        "of the 5,472 companies that took 50 or more applications shortlisted nobody at all",
-        "3,756 companies never moved one person and 4,424 moved under 1%. Read the bands, not the headline: "
-        "80.2% of the 1,823 companies taking 50 to 99 applications shortlisted nobody, against 27.8% of the 36 "
-        "that took 2,000 or more. Volume here tracks the kind of employer, not the quality of the queue.",
-        "run_sql, companies with 50 or more applications grouped by volume, pulled 2026-12-19T09:48:09Z",
+        "of the 5,472 companies that received applications, 3,756 never shortlisted anyone",
+        "Another 668 moved under 1%, so four out of five companies with a queue moved almost nobody. Read the bands, "
+        "not the headline: 80.2% of the 1,823 companies that took 50 to 99 applications shortlisted nobody, against "
+        "27.8% of the 36 that took 2,000 or more. Volume here tracks the kind of employer, not the quality of the "
+        "queue, and the threshold behind each band is in the query.",
+        "run_sql, companies grouped by application volume, pulled 2026-12-19T09:48:09Z",
         f"{L}/replyodds/",
         "see the card on replyodds",
     ),
     (
         "4",
-        "is the median number of applications an active posting receives. The mean is 11.65, the 90th percentile "
-        "is 25 and the 99th is 116",
+        "is the median number of applications an active posting receives. Over the same 95,715 active postings the "
+        "mean is 11.65, the 90th percentile is 25 and the 99th is 116",
         "The mean is three times the median because the distribution is a long tail: the 2,376 application posting "
         "everyone quotes sits above 99.98% of the market. Quote the median and the mean together or the picture is "
         "wrong, and do not quote an average alone.",
@@ -71,7 +72,9 @@ FINDINGS = [
         "Those 2,205 postings average 98.4 applications each and publish a floor of 10.0 LPA, while the average "
         "candidate in that band asks 6.1. A separate file reports a mean of 96.5 applications, but that mean is over "
         "the 2,090 postings that disclose a band, so the two are not interchangeable and this page uses the 2,205 "
-        "figure. Expected CTC is self reported, so read 6.1 as what candidates say, not as what they are offered. At "
+        "figure. 2,090 of the 2,205 postings at this level publish a band, so the floor and the top are computed over "
+        "those 2,090 and not over all 2,205. Expected CTC is self reported, so read 6.1 as what candidates say, not as "
+        "what they are offered. At "
         "9 or more years the gap is 0.1 LPA, which is why this is a junior problem and not a market problem.",
         "run_sql, postings and candidates grouped by experience band, pulled 2026-12-19T09:57:38Z",
         f"{L}/labs/junior.html",
@@ -119,9 +122,10 @@ FINDINGS = [
     (
         "5.75% vs 0.53%",
         "is the shortlist rate in Pune against Chennai. Bengaluru, where most of the applications are, sits at 1.71%",
-        "Supply is lopsided in the same direction: Delhi has 1,218 active jobs for 19,577 candidates who want it, "
-        "while Bengaluru has 31,942 jobs for 49,694 candidates and carries 543,149 of the 1,413,004 applications. "
-        "Read it as where the employers are, not as a city that likes you better.",
+        "Shortlist rates vary by an order of magnitude across cities, and that is mostly which employers hire there, "
+        "not the candidate. Supply is lopsided in the same direction: Delhi has 1,218 active jobs for 19,577 "
+        "candidates who want it, while Bengaluru has 31,942 jobs for 49,694 candidates and carries 543,149 of the "
+        "1,413,004 applications. This is a correlation with employer mix, not a claim that a city changes your odds.",
         "run_sql, applications to jobs to cities, HAVING more than 20,000 applications, pulled 2026-12-19",
         f"{L}/replyodds/",
         "replyodds",
@@ -378,8 +382,9 @@ HTML = f"""<!doctype html>
 
   <h2 id="research"><span class="kicker">The research</span>What the data actually says</h2>
   <p class="sub">Eight findings, each with its number, the caveat that belongs next to the number, and the query that
-  produced it. Every figure came from the hirist MCP on 19 December 2026 over 95,715 active postings, 1,413,004
-  applications and 100,000 candidate profiles. <b>Jobs, skills, salaries and application outcomes are real hirist data.
+  produced it. The findings come from run_sql aggregates over the hirist platform on 19 December 2026: 95,715 active
+  postings, 1,413,004 applications and 100,000 candidate profiles. One finding is not an aggregate, and its card says
+  so: the notice block is a 318-posting sample in one role and one city, read one posting at a time. <b>Jobs, skills, salaries and application outcomes are real hirist data.
   Company, institute and person names in that dataset are fictional</b> and are shown as they came back. The only real
   company names we hold are jobtruth's four Lever boards.</p>
   <div class="findings">{''.join(finding_html(*f) for f in FINDINGS)}
