@@ -472,7 +472,7 @@ HTML = f"""<!doctype html>
   .hero-screen .chart svg rect.svg-bar2 {{ animation-delay:.09s; }}
   @keyframes grow {{ from {{ transform:scaleX(0); opacity:.25; }} to {{ transform:scaleX(1); opacity:1; }} }}
   @media (prefers-reduced-motion:reduce) {{ .hero-screen .chart svg rect {{ animation:none; }} }}
-  .cue {{ position:absolute; bottom:18px; left:0; font:.7rem/1 ui-monospace,Menlo,monospace; letter-spacing:.18em;
+  .cue {{ margin-top:auto; padding-top:26px; font:.7rem/1 ui-monospace,Menlo,monospace; letter-spacing:.18em;
           text-transform:uppercase; color:#6f7b8a; }}
   @media (max-width:900px) {{ .hero-grid {{ grid-template-columns:1fr; gap:20px; }} .hl {{ max-width:none; }} }}
   @media (max-width:700px) {{ .hero-screen {{ min-height:100svh; padding:16px 0 44px; }}
@@ -655,8 +655,8 @@ HTML = f"""<!doctype html>
     .build .row {{ flex-direction:column; gap:6px; }}
   }}
   /* motion: everything below is additive and every rule falls back to the final state */
-  html.js-motion .sec.reveal {{ opacity:0; transform:translateY(16px); }}
-  html.js-motion .sec.reveal.in {{ opacity:1; transform:none;
+  html.js-motion .sec.reveal, html.js-motion .sechead.reveal {{ opacity:0; transform:translateY(16px); }}
+  html.js-motion .sec.reveal.in, html.js-motion .sechead.reveal.in {{ opacity:1; transform:none;
       transition:opacity .55s ease, transform .55s cubic-bezier(.2,.85,.25,1); }}
   .chart svg.grow rect.svg-bar, .chart svg.grow rect.svg-bar2,
   .chartcard svg.grow rect.svg-bar, .chartcard svg.grow rect.svg-bar2 {{
@@ -674,7 +674,7 @@ HTML = f"""<!doctype html>
   .btn:active {{ transform:translateY(0) scale(.99); }}
   .finding .num, .sbar i {{ transition:width .8s cubic-bezier(.2,.85,.25,1); }}
   @media (prefers-reduced-motion:reduce) {{
-    html.js-motion .sec.reveal {{ opacity:1; transform:none; }}
+    html.js-motion .sec.reveal, html.js-motion .sechead.reveal {{ opacity:1; transform:none; }}
     .chart svg.grow rect.svg-bar, .chart svg.grow rect.svg-bar2,
     .chartcard svg.grow rect.svg-bar, .chartcard svg.grow rect.svg-bar2 {{ transform:none; transition:none; }}
     .flash {{ animation:none; }} .build:hover, .toolcard:hover, .btn:hover {{ transform:none; }}
@@ -956,7 +956,7 @@ HTML = f"""<!doctype html>
 
   var nums = [].slice.call(document.querySelectorAll('.hero-screen .fig .n, .finding .num'));
   var charts = [].slice.call(document.querySelectorAll('.chart svg, .chartcard svg'));
-  var secs = [].slice.call(document.querySelectorAll('.sec'));
+  var secs = [].slice.call(document.querySelectorAll('.sec, .sechead'));
 
   function fmtFor(el) {{
     var raw = el.getAttribute('data-count') || el.textContent.trim();
