@@ -280,19 +280,19 @@ def svg_hero_bands(w=480, rowh=38, labelw=74):
 HERO_BANDS = svg_hero_bands()
 
 
-def svg_hero_outcomes(w=480, rowh=40, labelw=104):
-    items = [("applied, no action", 1156091, "81.8%"), ("rejected", 101080, "7.2%"),
+def svg_hero_outcomes(w=480, rowh=40, labelw=96):
+    items = [("no action", 1156091, "81.8%"), ("rejected", 101080, "7.2%"),
              ("viewed", 94560, "6.7%"), ("shortlisted", 22144, "1.6%")]
     mx = 1156091
     h = rowh * len(items) + 8
     out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img">']
     for i, (lab, v, pct) in enumerate(items):
         y = i * rowh + 6
-        bw = max(3, round((w - labelw - 132) * v / mx))
+        bw = max(3, round((w - labelw - 96) * v / mx))
         cls = "svg-bar" if lab == "shortlisted" else "svg-bar2"
         out.append(f'<text x="0" y="{y+18}" class="svg-lab">{esc(lab)}</text>')
         out.append(f'<rect x="{labelw}" y="{y+7}" width="{bw}" height="13" rx="3" class="{cls}"/>')
-        out.append(f'<text x="{labelw+bw+8}" y="{y+18}" class="svg-val">{v:,} &middot; {pct}</text>')
+        out.append(f'<text x="{labelw+bw+8}" y="{y+18}" class="svg-val">{pct}</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -487,6 +487,7 @@ HTML = f"""<!doctype html>
   .setup {{ margin:14px 0 0; font-size:.95rem; line-height:1.5; color:#cfdae6; max-width:520px; }}
   .hero-screen .figs {{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:24px; }}
   .hero-screen .fig .l {{ max-width:none; font-size:.6rem; letter-spacing:.07em; }}
+  .hero-screen .fig .n {{ font-size:clamp(1.5rem,3vw,2.3rem); letter-spacing:-.05em; }}
   .hero-screen .cta {{ margin-top:24px; }}
   .say.invalid {{ border-left-color:#f0b45a; color:#f3d9b0; }}
   .caveat-line {{ color:var(--muted); font-size:.8rem; line-height:1.5; margin:10px 0 0; max-width:520px; }}
@@ -509,6 +510,7 @@ HTML = f"""<!doctype html>
       .hero-screen .chart svg {{ height:auto; max-height:150px; }} .hl {{ font-size:1.12rem; }}
       .chartcard .cap, .chartcard .foot {{ font-size:.6rem; }} .chartcard {{ padding:12px 12px 8px; }}
       .setup {{ font-size:.88rem; margin-top:10px; }}
+      .hero-screen .fig .n {{ font-size:1.45rem; }} .hero-screen .fig .l {{ font-size:.55rem; }}
       .hero-screen .figs {{ margin-top:18px; }} .caveat-line {{ font-size:.86rem; }} }}
   .figs {{ display:flex; align-items:flex-end; gap:clamp(18px,5vw,56px); flex-wrap:wrap; margin:34px 0 6px; }}
   .fig .n {{ font:800 clamp(2.6rem,8vw,4rem)/.92 ui-monospace,Menlo,monospace; letter-spacing:-.045em; }}
@@ -742,7 +744,7 @@ HTML = f"""<!doctype html>
       <figure class="chartcard">
         <div class="cap">hirist MCP, 19 December 2026 &middot; every recorded application, by what the employer did next</div>
         {HERO_OUTCOMES}
-        <div class="foot">1,413,004 applications. The remaining 3.6% are saved, downloaded or another status.</div>
+        <div class="foot">1,413,004 applications: 1,156,091 no action, 101,080 rejected, 94,560 viewed, 22,144 shortlisted. The rest are saved, downloaded or another status.</div>
       </figure>
     </div>
     <div class="cue" aria-hidden="true">&darr; scroll</div>
