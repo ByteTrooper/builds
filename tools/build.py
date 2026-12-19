@@ -475,26 +475,24 @@ HTML = f"""<!doctype html>
   never sees an error. The recorded result is labelled as recorded.</div>
 
   <div class="tool">
-    <h3>3. The posting, spoken in four Indian languages</h3>
-    <p class="hint">One posting's own line, read out in Hindi, Tamil, Telugu and Kannada with ElevenLabs. The audio below
-    was generated with the key and is committed with this page, so it plays whether the key works or not. Typing any
-    line and hearing it back is the live path, and that one needs the proxy.</p>
-    <div class="audio-grid">
-      <div class="audio-cell"><div class="lang">Hindi</div>
-        <audio controls preload="none" src="audio/spoken-hi.mp3"></audio>
-        <div class="line">This role pays 10 to 16.9 lakh a year. The average candidate asks 6.1.</div></div>
-      <div class="audio-cell"><div class="lang">Tamil</div>
-        <audio controls preload="none" src="audio/spoken-ta.mp3"></audio>
-        <div class="line">Same line, Tamil.</div></div>
-      <div class="audio-cell"><div class="lang">Telugu</div>
-        <audio controls preload="none" src="audio/spoken-te.mp3"></audio>
-        <div class="line">Same line, Telugu.</div></div>
-      <div class="audio-cell"><div class="lang">Kannada</div>
-        <audio controls preload="none" src="audio/spoken-kn.mp3"></audio>
-        <div class="line">Same line, Kannada.</div></div>
+    <h3>3. The posting, spoken in five languages</h3>
+    <p class="hint">Three real postings, each written as a short plain summary from its own fields and its own
+    job-description lines, then spoken in English, Hindi, Tamil, Telugu and Kannada. Most of the board is English-only
+    text, and a candidate who reads Tamil but not English cannot use a posting at all.</p>
+    <p class="hint">The clips are on <a href="https://bytetrooper.github.io/sixtysecond-voice/spoken.html"
+    style="color:var(--accent)">sixtysecond voice: spoken postings</a>. Fourteen clips are on that page and every one was
+    transcribed back with Scribe and checked for the right language before it shipped. One Kannada clip never passed and
+    was left off that page rather than shipped broken.</p>
+    <div class="audio-cell" style="margin-top:6px">
+      <div class="lang">Kannada, verified</div>
+      <audio controls preload="none" src="https://bytetrooper.github.io/sixtysecond-voice/audio/spoken-123984-kn.mp3"></audio>
+      <div class="line">The Magnatech Group posting, Software Developer (Python/Django/Flask), published band 7 to 10
+      LPA, read in Kannada. Transcribed back as Kannada at 99.8%, and the pay it reads out matches the posting.</div>
     </div>
-    <div class="meta">Generated with ElevenLabs on 19 December 2026 and committed as mp3. No key is in this repo; the
-    key stays behind the proxy.</div>
+    <div class="meta">Generated with ElevenLabs, committed with that page, and played from it here. No key is in this
+    repo. An earlier set of four clips I made for this card was pulled after the same transcription check: the Telugu
+    numbers came back mangled and the Kannada one read out a different posting's pay, so they are gone rather than
+    shipped with a caption that does not match the audio.</div>
   </div>
 
   <div class="tool">
