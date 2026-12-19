@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builds | Harshith C</title>
+<meta name="description" content="Four working builds on the hiring problem: proof over PDFs, rejection before you apply, a voice screen, and the market behind the postings.">
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --panel-2:#161b22; --line:#232a33; --text:#e6edf3;
+          --muted:#8b96a5; --accent:#58a6ff; --green:#3fb950; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width: 880px; margin:0 auto; padding:56px 22px 90px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:36px; line-height:1.12; margin:16px 0 12px; letter-spacing:-.02em; }
+  .sub { color:var(--muted); max-width:640px; font-size:16px; }
+  .list { margin-top:34px; display:grid; gap:12px; }
+  .build { display:block; border:1px solid var(--line); background:var(--panel); border-radius:12px;
+           padding:18px 20px; text-decoration:none; color:inherit; transition:border-color .12s; }
+  .build:hover { border-color:#3d4a5a; background:var(--panel-2); }
+  .build .row { display:flex; justify-content:space-between; align-items:baseline; gap:14px; }
+  .build .name { font-size:18px; font-weight:600; letter-spacing:-.01em; }
+  .build .tag { font:600 10px/1 ui-monospace,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase;
+                color:var(--green); border:1px solid #1c4429; background:#10251a; padding:4px 7px; border-radius:5px; }
+  .build p { margin:8px 0 0; color:var(--muted); font-size:14px; max-width:660px; }
+  .build .links { margin-top:10px; font:11px/1.4 ui-monospace,Menlo,monospace; color:#5f6b7a; }
+  .build .links a { color:var(--accent); text-decoration:none; }
+  .build .links a:hover { text-decoration:underline; }
+  footer { margin-top:46px; padding-top:18px; border-top:1px solid var(--line);
+           font:12px/1.8 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+  footer a { color:var(--accent); text-decoration:none; }
+  @media (max-width:640px){ h1{font-size:28px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Builds</div>
+  <h1>The hiring problem, taken apart into four working pieces.</h1>
+  <p class="sub">Every link below is a public repo with a live page, tests that run without a network, and a README that says plainly what is real and what is mocked. No API keys, no model calls in the demos.</p>
+
+  <div class="list">
+    <a class="build" href="https://bytetrooper.github.io/hireproof/">
+      <div class="row"><span class="name">hireproof</span><span class="tag">live</span></div>
+      <p>A candidate profile built from artifacts a reader can open. Every claim is marked verified, unverified or contradicted, and the contradicted one is the demo: a claim of TypeScript as a primary language against a public record that is 0.1% TypeScript.</p>
+      <div class="links">demo https://bytetrooper.github.io/hireproof/ &nbsp;/&nbsp; code <a href="https://github.com/ByteTrooper/hireproof">github.com/ByteTrooper/hireproof</a></div>
+    </a>
+
+    <a class="build" href="https://bytetrooper.github.io/rejectme/">
+      <div class="row"><span class="name">rejectme</span><span class="tag">live</span></div>
+      <p>The reasons you would be rejected, before you apply. Nine deterministic rules over a posting and a resume, each reason carrying the exact line from the posting that causes it and the smallest fix that removes it.</p>
+      <div class="links">demo https://bytetrooper.github.io/rejectme/ &nbsp;/&nbsp; code <a href="https://github.com/ByteTrooper/rejectme">github.com/ByteTrooper/rejectme</a></div>
+    </a>
+
+    <a class="build" href="https://bytetrooper.github.io/sixtysecond/">
+      <div class="row"><span class="name">sixtysecond</span><span class="tag">live</span></div>
+      <p>A 60 second voice screen: three questions generated from the role, five scored criteria including pace and structure, and a recruiter card with a verdict and the one answer that decided it.</p>
+      <div class="links">demo https://bytetrooper.github.io/sixtysecond/ &nbsp;/&nbsp; code <a href="https://github.com/ByteTrooper/sixtysecond">github.com/ByteTrooper/sixtysecond</a></div>
+    </a>
+
+    <a class="build" href="https://bytetrooper.github.io/jobtruth/">
+      <div class="row"><span class="name">jobtruth</span><span class="tag">live</span></div>
+      <p>The market behind the posting: a salary band inferred from comparable postings that do publish one, whether the job is actually still open, and the postings whose title asks for more than their requirements do. Every band shows its evidence and says it is an inference.</p>
+      <div class="links">demo https://bytetrooper.github.io/jobtruth/ &nbsp;/&nbsp; code <a href="https://github.com/ByteTrooper/jobtruth">github.com/ByteTrooper/jobtruth</a></div>
+    </a>
+  </div>
+
+  <footer>
+    Built on 19 December 2026 at the hirist techground hackathon, on the theme of replacing the PDF and the portal.
+    Each repo is MIT. Start with <a href="https://github.com/ByteTrooper/hireproof">hireproof</a> for the argument and <a href="https://github.com/ByteTrooper/rejectme">rejectme</a> for the one a room understands fastest.
+    <br>Harshith C, <a href="https://github.com/ByteTrooper">@ByteTrooper</a>.
+  </footer>
+</div>
+</body>
+</html>
