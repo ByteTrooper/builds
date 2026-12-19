@@ -485,7 +485,7 @@ HTML = f"""<!doctype html>
   .cue {{ margin-top:auto; padding-top:12px; font:.7rem/1 ui-monospace,Menlo,monospace; letter-spacing:.18em;
           text-transform:uppercase; color:#6f7b8a; }}
   @media (max-width:900px) {{ .hero-grid {{ grid-template-columns:1fr; gap:20px; }} .hl {{ max-width:none; }} }}
-  @media (max-width:700px) {{ .hero-screen {{ min-height:calc(100svh - 92px); padding:12px 0 18px; }}
+  @media (max-width:700px) {{ .hero-screen {{ min-height:calc(100svh - 74px); padding:12px 0 18px; }}
       .hero-screen .chart svg {{ height:auto; max-height:150px; }} .hl {{ font-size:1.12rem; }}
       .chartcard .cap, .chartcard .foot {{ font-size:.6rem; }} .chartcard {{ padding:12px 12px 8px; }}
       .setup {{ font-size:.88rem; margin-top:10px; }}
@@ -1066,19 +1066,18 @@ HTML = f"""<!doctype html>
   // nav: mark the section you are in, so the top bar tells you where you are
   var links = [].slice.call(document.querySelectorAll('.snav a[href^="#"]'));
   var marks = links.map(function (a) {{ return document.querySelector(a.getAttribute('href')); }});
-  if ('IntersectionObserver' in window) {{
-    var spy = new IntersectionObserver(function (entries) {{
-      entries.forEach(function (en) {{
-        if (!en.isIntersecting) return;
-        links.forEach(function (a, i) {{
-          var here = marks[i] === en.target;
-          a.classList.toggle('on', here);
-          if (here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-        }});
-      }});
-    }}, {{ rootMargin: '-84px 0px -70% 0px' }});
-    marks.forEach(function (m) {{ if (m) spy.observe(m); }});
+  function markNav() {{
+    var at = 0;
+    marks.forEach(function (m, i) {{ if (m && m.getBoundingClientRect().top <= 140) at = i; }});
+    links.forEach(function (a, i) {{
+      var here = i === at;
+      a.classList.toggle('on', here);
+      if (here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    }});
   }}
+  window.addEventListener('scroll', markNav, {{ passive: true }});
+  window.addEventListener('hashchange', markNav);
+  markNav();
 }})();
 </script>
 </body>
