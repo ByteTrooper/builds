@@ -266,7 +266,7 @@ def esc(t):
     return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def svg_bars(items, unit="", fmt=None, w=560, rowh=28, labelw=190):
+def svg_bars(items, unit="", fmt=None, w=640, rowh=42, labelw=210):
     fmt = fmt or (lambda v: f"{v:g}{unit}")
     mx = max(v for _, v in items) or 1
     h = rowh * len(items) + 6
@@ -281,7 +281,7 @@ def svg_bars(items, unit="", fmt=None, w=560, rowh=28, labelw=190):
     return "".join(out)
 
 
-def svg_pairs(items, unit=" LPA", w=560, rowh=34, labelw=150):
+def svg_pairs(items, unit=" LPA", w=640, rowh=50, labelw=170):
     mx = max(max(a, b) for _, a, b in items) or 1
     h = rowh * len(items) + 22
     out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img">']
@@ -301,7 +301,7 @@ def svg_pairs(items, unit=" LPA", w=560, rowh=34, labelw=150):
     return "".join(out)
 
 
-def svg_funnel(steps, w=560, rowh=40, labelw=0):
+def svg_funnel(steps, w=640, rowh=56, labelw=0):
     mx = steps[0][1]
     h = rowh * len(steps) + 6
     out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img">']
@@ -404,7 +404,7 @@ def apps_html():
     counters = ('<div class="calc-grid">' + cells_work + '</div>'
                 + (f'<ul class="caveats">{methods}</ul>' if methods else ""))
     return f"""
-  <h3 class="track" id="mine">Track 4, one candidate, sixteen days <span>method: his own mail and portal notifications</span></h3>
+  <h3 class="track" id="mine">One candidate, sixteen days, 677 applications <span>Track 4, the candidate. Method: his own mail and portal notifications.</span></h3>
   <p class="sub">{APPS["headline"]}</p>
   <div class="chart">{funnel}</div>
   <p class="sub">{APPS["method"]}</p>
@@ -468,155 +468,219 @@ HTML = f"""<!doctype html>
 <meta name="twitter:card" content="summary">
 <meta name="description" content="The hiring problem, measured: 1,413,004 real applications, 95,715 postings, and the tools built on them. No key needed for the tools.">
 <style>
-  :root {{ --bg:#0b0d10; --panel:#12161b; --panel-2:#161b22; --line:#232a33; --text:#e6edf3;
-          --muted:#8b96a5; --accent:#58a6ff; --green:#3fb950; --amber:#d29922; }}
+  :root {{ --bg:#08090b; --panel:#0e1116; --panel-2:#131820; --line:#1d232d; --text:#eef2f6;
+          --muted:#a7b1bd; --accent:#4c8dff; --green:#3fb950; --amber:#d29922; }}
   * {{ box-sizing: border-box; }}
+  html {{ scroll-behavior: smooth; }}
   body {{ margin:0; background:var(--bg); color:var(--text);
-         font:15px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }}
-  .wrap {{ max-width: 900px; margin:0 auto; padding:52px 22px 90px; }}
-  .eyebrow {{ font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
-             text-transform:uppercase; color:var(--accent); }}
-  h1 {{ font-size:38px; line-height:1.12; margin:16px 0 14px; letter-spacing:-.02em; }}
-  h2 {{ font-size:24px; margin:52px 0 8px; letter-spacing:-.01em; }}
-  h2 .kicker {{ display:block; font:600 11px/1 ui-monospace,Menlo,monospace; letter-spacing:.14em;
-                text-transform:uppercase; color:var(--accent); margin-bottom:8px; }}
-  .sub {{ color:var(--muted); max-width:680px; font-size:16px; }}
-  .sub b {{ color:#cfd8e3; }}
-  code {{ font:12px/1.5 ui-monospace,Menlo,monospace; background:#161b22; border:1px solid var(--line);
-          border-radius:4px; padding:1px 4px; color:#c9d6e3; }}
-  .band {{ margin-top:22px; border:1px solid #1b3557; background:#0f1c2e; color:#bcd6f2;
-          border-radius:10px; padding:14px 16px; font-size:14px; line-height:1.6; max-width:720px; }}
-  .band b {{ color:#e6f0fb; }}
-  .cta {{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }}
-  .btn {{ display:inline-block; text-decoration:none; font-weight:600; font-size:14px; padding:10px 16px;
-          border-radius:8px; background:#1f6feb; color:#fff; border:0; cursor:pointer; }}
-  .btn.ghost {{ background:transparent; border:1px solid var(--line); color:#cfd8e3; }}
+         font:1rem/1.65 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         -webkit-font-smoothing:antialiased; }}
+  .wrap {{ max-width:960px; margin:0 auto; padding:72px 24px 130px; }}
+
+  /* sticky section nav */
+  .snav {{ position:sticky; top:0; z-index:20; display:flex; gap:22px; padding:12px 0 11px;
+          background:rgba(8,9,11,.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+          font:600 .72rem/1 ui-monospace,Menlo,monospace; letter-spacing:.13em; text-transform:uppercase; }}
+  .snav a {{ color:#7d8899; text-decoration:none; }}
+  .snav a:hover {{ color:var(--text); }}
+  .snav .brand {{ color:var(--text); margin-right:auto; letter-spacing:.16em; }}
+
+  .eyebrow {{ font:600 .72rem/1 ui-monospace,Menlo,monospace; letter-spacing:.18em; text-transform:uppercase;
+             color:var(--accent); }}
+  h1 {{ font-size:clamp(2.2rem,5.4vw,3.4rem); line-height:1.04; letter-spacing:-.03em; margin:18px 0 0; }}
+  h2 {{ font-size:clamp(1.55rem,3.2vw,2.4rem); line-height:1.12; letter-spacing:-.022em; margin:0; }}
+  h3 {{ font-size:1.15rem; line-height:1.3; letter-spacing:-.01em; margin:0 0 6px; }}
+
+  /* hero figures */
+  .figs {{ display:flex; align-items:flex-end; gap:clamp(18px,5vw,56px); flex-wrap:wrap; margin:34px 0 6px; }}
+  .fig .n {{ font:800 clamp(2.6rem,8vw,4rem)/.92 ui-monospace,Menlo,monospace; letter-spacing:-.045em; }}
+  .fig .l {{ margin-top:10px; font:600 .72rem/1.35 ui-monospace,Menlo,monospace; letter-spacing:.1em;
+            text-transform:uppercase; color:var(--muted); max-width:170px; }}
+  .fig.gap .n {{ color:var(--accent); }}
+  .fig.gap .l {{ color:#8fb6ff; }}
+  .lead {{ font-size:1.25rem; line-height:1.5; color:#dbe3ec; max-width:640px; margin:26px 0 0; }}
+  .sub {{ color:var(--muted); max-width:660px; font-size:1rem; margin:12px 0 0; }}
+  .sub b {{ color:#e7eef6; }}
+  code {{ font:.8rem/1.5 ui-monospace,Menlo,monospace; background:#141a22; border:1px solid var(--line);
+         border-radius:4px; padding:1px 5px; color:#c9d6e3; }}
+  .cta {{ display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; }}
+  .btn {{ display:inline-flex; align-items:center; min-height:44px; text-decoration:none; font-weight:600;
+         font-size:.9rem; padding:0 18px; border-radius:9px; background:var(--accent); color:#04080f; border:0;
+         cursor:pointer; }}
+  .btn.ghost {{ background:transparent; border:1px solid var(--line); color:#d5dde6; }}
   .btn:hover {{ filter:brightness(1.08); }}
-  .findings {{ margin-top:18px; display:grid; gap:12px; }}
-  .finding {{ display:grid; grid-template-columns:120px 1fr; gap:18px; align-items:start;
-              border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:16px 18px; }}
-  .finding .num {{ font:700 26px/1.1 ui-monospace,Menlo,monospace; color:#e6edf3; letter-spacing:-.02em; }}
-  .finding .claim {{ font-size:15px; color:#e6edf3; }}
-  .finding .caveat {{ margin-top:7px; color:var(--muted); font-size:13.5px; }}
-  .finding .src {{ margin-top:8px; font:11px/1.5 ui-monospace,Menlo,monospace; color:#5f6b7a; }}
+  .btn.small {{ min-height:38px; font-size:.8rem; padding:0 13px; }}
+
+  /* bands */
+  .band {{ margin-top:34px; border-left:2px solid var(--accent); background:#0b0f16; color:#c4d2e2;
+          border-radius:0 8px 8px 0; padding:16px 20px; font-size:.95rem; line-height:1.65; max-width:720px; }}
+  .band b {{ color:#eaf2fb; }}
+  .band a {{ color:#8fb6ff; }}
+
+  /* sections */
+  .sec {{ margin-top:96px; }}
+  .sechead {{ display:flex; align-items:baseline; gap:16px; }}
+  .sechead .no {{ font:700 .85rem/1 ui-monospace,Menlo,monospace; color:var(--accent); letter-spacing:.1em; }}
+  .sechead h2 {{ flex:1; }}
+  .secsub {{ margin:12px 0 0; font:.78rem/1.6 ui-monospace,Menlo,monospace; color:#6f7b8a; max-width:660px; }}
+  .track {{ margin:64px 0 0; font-size:clamp(1.3rem,2.4vw,1.7rem); letter-spacing:-.02em; }}
+  .track span {{ display:block; margin-top:8px; font:.78rem/1.55 ui-monospace,Menlo,monospace; color:#6f7b8a;
+                letter-spacing:0; text-transform:none; font-weight:400; }}
+  .sub2 {{ margin:32px 0 4px; font:600 .72rem/1.4 ui-monospace,Menlo,monospace; letter-spacing:.13em;
+          text-transform:uppercase; color:#8b96a5; }}
+
+  /* findings: hairlines, not boxes */
+  .findings {{ margin-top:26px; }}
+  .finding {{ display:grid; grid-template-columns:150px 1fr; gap:26px; align-items:start;
+             border-top:1px solid var(--line); padding:26px 0 8px; }}
+  .finding .num {{ font:700 2rem/1 ui-monospace,Menlo,monospace; letter-spacing:-.04em; color:#fff; }}
+  .finding .claim {{ font-size:1.05rem; color:#e9eff6; }}
+  .finding .caveat {{ margin-top:10px; color:var(--muted); font-size:.92rem; }}
+  .finding .src {{ margin-top:12px; font:.72rem/1.6 ui-monospace,Menlo,monospace; color:#5f6b7a; }}
   .finding .src a {{ color:var(--accent); text-decoration:none; }}
-  .list {{ margin-top:18px; display:grid; gap:12px; }}
-  .build {{ border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:18px 20px;
-            transition:border-color .12s; }}
-  .build:hover {{ border-color:#3d4a5a; background:var(--panel-2); }}
-  .build .row {{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; }}
-  .build .name {{ font-size:18px; font-weight:600; letter-spacing:-.01em; color:var(--text); text-decoration:none; }}
-  .build .name:hover {{ color:var(--accent); }}
-  .build .tag {{ font:600 10px/1 ui-monospace,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase;
-                color:var(--green); border:1px solid #1c4429; background:#10251a; padding:4px 7px; border-radius:5px; }}
-  .build p {{ margin:8px 0 0; color:var(--muted); font-size:14px; max-width:680px; }}
-  .build .links {{ margin-top:10px; font:11px/1.4 ui-monospace,Menlo,monospace; color:#5f6b7a; }}
-  .build .links a {{ color:var(--accent); text-decoration:none; }}
-  .build .links a:hover {{ text-decoration:underline; }}
-  .lane {{ margin-top:14px; border-radius:12px; padding:16px 18px; font-size:13px; line-height:1.6; }}
-  .lane.static {{ border:1px solid #1c4429; background:#0d1c13; color:#a8d8b9; }}
-  .lane.live {{ border:1px solid #4a3a12; background:#1c1708; color:#e8cf9a; }}
+
+  /* charts */
+  .chart {{ margin:20px 0 6px; max-width:720px; }}
+  .svg-lab {{ fill:#8b96a5; font:13px ui-monospace,Menlo,monospace; }}
+  .svg-val {{ fill:#f2f6fa; font:700 13px ui-monospace,Menlo,monospace; }}
+  .svg-bar {{ fill:var(--accent); }}
+  .svg-bar2 {{ fill:#2f3945; }}
+
+  /* lists */
+  ul.bullets {{ margin:20px 0 0; padding-left:20px; color:var(--muted); font-size:1rem; max-width:700px; }}
+  ul.bullets li {{ margin-bottom:12px; }}
+  ul.bullets b {{ color:#e7eef6; }}
+  ul.bullets a {{ color:var(--accent); text-decoration:none; }}
+  ul.caveats {{ margin:12px 0 0; padding-left:20px; color:var(--muted); font-size:.92rem; max-width:700px; }}
+  ul.caveats li {{ margin-bottom:8px; }}
+
+  /* survey */
+  .survey {{ margin-top:24px; display:grid; gap:12px; }}
+  .srow {{ display:grid; grid-template-columns:220px 1fr 150px; gap:16px; align-items:center; }}
+  .sname {{ font-size:.95rem; color:#dde5ee; }}
+  .sbar {{ height:12px; background:#12161d; border-radius:6px; overflow:hidden; }}
+  .sbar i {{ display:block; height:100%; background:var(--accent); border-radius:6px; }}
+  .snum {{ font:.76rem/1.4 ui-monospace,Menlo,monospace; color:#8b96a5; text-align:right; }}
+  .quotes {{ margin-top:24px; display:grid; gap:14px; }}
+  .quote {{ border-left:2px solid var(--line); padding:4px 0 4px 18px; }}
+  .quote .qtext {{ font-size:1rem; color:#dfe7ef; }}
+  .quote .qwho {{ margin-top:8px; font:.74rem/1.4 ui-monospace,Menlo,monospace; color:#7d8899; }}
+  .qtag {{ display:inline-block; margin-left:8px; padding:2px 7px; border-radius:4px;
+          background:#0d2317; color:var(--green); font-size:.62rem; letter-spacing:.09em; text-transform:uppercase; }}
+
+  /* tables */
+  table {{ width:100%; border-collapse:collapse; margin-top:20px; font-size:.92rem; }}
+  th, td {{ text-align:left; padding:11px 8px; border-bottom:1px solid var(--line); }}
+  th {{ font:600 .72rem/1.4 ui-monospace,Menlo,monospace; letter-spacing:.09em; text-transform:uppercase; color:#8b96a5; }}
+  td.money {{ font-family:ui-monospace,Menlo,monospace; }}
+
+  /* tools */
+  .lane {{ margin-top:22px; border-radius:10px; padding:16px 20px; font-size:.9rem; line-height:1.65; }}
+  .lane.static {{ background:#0a1a12; color:#a8d8b9; }}
+  .lane.live {{ background:#191407; color:#e8cf9a; }}
   .lane b {{ color:#f2f7f4; }}
-  .lane .chip {{ display:inline-block; font:600 10px/1 ui-monospace,Menlo,monospace; letter-spacing:.12em;
-                 text-transform:uppercase; padding:4px 7px; border-radius:5px; margin-right:8px; }}
-  .lane.static .chip {{ background:#10251a; border:1px solid #1c4429; color:var(--green); }}
-  .lane.live .chip {{ background:#241d08; border:1px solid #4a3a12; color:var(--amber); }}
-  .tool {{ margin-top:16px; border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:18px; }}
-  .tool h3 {{ margin:0 0 4px; font-size:16px; }}
-  .tool .hint {{ color:var(--muted); font-size:13px; margin:0 0 14px; }}
-  .calc-row {{ display:flex; gap:16px; flex-wrap:wrap; align-items:flex-end; }}
-  label {{ display:block; font:600 11px/1 ui-monospace,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase;
-           color:var(--muted); }}
-  select, input[type=number], textarea {{ margin-top:7px; background:#0d1117; color:var(--text);
-        border:1px solid #30363d; border-radius:7px; padding:9px 10px; font:14px/1.4 inherit; }}
-  select, input[type=number] {{ min-width:150px; }}
+  .lane .chip {{ display:inline-block; font:600 .62rem/1 ui-monospace,Menlo,monospace; letter-spacing:.13em;
+                text-transform:uppercase; padding:4px 8px; border-radius:4px; margin-right:10px; }}
+  .lane.static .chip {{ background:#0f2a1a; color:var(--green); }}
+  .lane.live .chip {{ background:#2a2109; color:var(--amber); }}
+  .runbar {{ margin-top:22px; border:1px solid var(--line); background:var(--panel); border-radius:10px;
+            padding:14px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+            color:var(--muted); font-size:.9rem; }}
+  .tool {{ margin-top:22px; border-top:1px solid var(--line); padding-top:24px; }}
+  .tool h3 {{ font-size:1.15rem; }}
+  .tool .hint {{ color:var(--muted); font-size:.95rem; margin:6px 0 18px; max-width:700px; }}
+  .calc-row {{ display:flex; gap:18px; flex-wrap:wrap; align-items:flex-end; }}
+  label {{ display:block; font:600 .7rem/1 ui-monospace,Menlo,monospace; letter-spacing:.11em; text-transform:uppercase;
+          color:#8b96a5; }}
+  select, input[type=number], textarea {{ margin-top:8px; background:#0b0f15; color:var(--text);
+        border:1px solid #29313c; border-radius:8px; padding:11px 12px; font:.95rem/1.45 inherit; min-height:44px; }}
+  select, input[type=number] {{ min-width:170px; }}
   textarea {{ width:100%; resize:vertical; }}
-  .calc-out {{ margin-top:16px; }}
-  .calc-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }}
-  .cell {{ border:1px solid var(--line); background:#0d1117; border-radius:9px; padding:12px 14px; }}
-  .cell .n {{ font:700 22px/1.1 ui-monospace,Menlo,monospace; color:#e6edf3; }}
+  .calc-out {{ margin-top:20px; }}
+  .calc-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; }}
+  .cell {{ padding:2px 0 2px 14px; border-left:2px solid var(--line); }}
+  .cell .n {{ font:700 1.5rem/1.1 ui-monospace,Menlo,monospace; color:#fff; }}
   .cell .n.bad {{ color:#f85149; }}
   .cell .n.mid {{ color:var(--green); }}
-  .cell .l {{ margin-top:5px; font-size:12px; color:var(--muted); }}
-  .say {{ margin-top:12px; border:1px solid #1b3557; background:#0f1c2e; color:#cfe3fb;
-          border-radius:9px; padding:12px 14px; font-size:14px; }}
-  .say b {{ color:#e6f0fb; }}
-  .meta {{ margin-top:6px; font:12px/1.5 ui-monospace,Menlo,monospace; color:#7d8899; }}
-  .q {{ margin-top:14px; border-top:1px solid var(--line); padding-top:12px; }}
-  .qh {{ font-size:14px; color:#e6edf3; }}
-  .listen {{ margin:6px 0 8px; font:11.5px/1.5 ui-monospace,Menlo,monospace; color:#6f7b8a; }}
-  .grid4 {{ margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }}
-  .toolcard {{ display:block; text-decoration:none; border:1px solid var(--line); background:var(--panel);
-               border-radius:12px; padding:16px 18px; }}
-  .toolcard:hover {{ border-color:#3d4a5a; background:var(--panel-2); }}
-  .toolcard .tname {{ font-size:16px; font-weight:600; color:var(--text); }}
-  .toolcard .ttext {{ margin-top:6px; color:var(--muted); font-size:13.5px; }}
-  .toolcard .tgo {{ margin-top:10px; font:11px/1 ui-monospace,Menlo,monospace; color:var(--accent); }}
-  .survey {{ margin-top:14px; display:grid; gap:8px; }}
-  .srow {{ display:grid; grid-template-columns:200px 1fr 130px; gap:12px; align-items:center; }}
-  .sname {{ font-size:13.5px; color:#cfd8e3; }}
-  .sbar {{ height:14px; background:#0d1117; border:1px solid var(--line); border-radius:4px; overflow:hidden; }}
-  .sbar i {{ display:block; height:100%; background:linear-gradient(90deg,#1f6feb,#58a6ff); }}
-  .snum {{ font:11.5px/1.4 ui-monospace,Menlo,monospace; color:#7d8899; text-align:right; }}
-  .quotes {{ margin-top:14px; display:grid; gap:10px; }}
-  .quote {{ border:1px solid var(--line); background:var(--panel); border-left:3px solid #1f6feb;
-            border-radius:9px; padding:12px 14px; }}
-  .quote .qtext {{ font-size:14px; color:#dfe7ef; }}
-  .quote .qwho {{ margin-top:6px; font:11.5px/1.4 ui-monospace,Menlo,monospace; color:#7d8899; }}
-  .qtag {{ display:inline-block; margin-left:8px; padding:2px 6px; border-radius:4px;
-           background:#10251a; border:1px solid #1c4429; color:var(--green); font-size:10px;
-           letter-spacing:.08em; text-transform:uppercase; }}
-  .chart {{ margin:12px 0 4px; max-width:620px; }}
-  .svg-lab {{ fill:#8b96a5; font:11px ui-monospace,Menlo,monospace; }}
-  .svg-val {{ fill:#e6edf3; font:600 11px ui-monospace,Menlo,monospace; }}
-  .svg-bar {{ fill:#1f6feb; }}
-  .svg-bar2 {{ fill:#3fb950; }}
-  .track {{ margin:38px 0 8px; font-size:19px; letter-spacing:-.01em; }}
-  .track span {{ display:block; margin-top:5px; font:11.5px/1.5 ui-monospace,Menlo,monospace; color:#6f7b8a; }}
-  .sub2 {{ margin:20px 0 4px; font:600 11px/1.4 ui-monospace,Menlo,monospace; letter-spacing:.1em;
-           text-transform:uppercase; color:#8b96a5; }}
-  ul.bullets {{ margin:12px 0 0; padding-left:18px; color:var(--muted); font-size:14.5px; max-width:700px; }}
-  ul.bullets li {{ margin-bottom:8px; }}
-  ul.bullets b {{ color:#cfd8e3; }}
-  ul.bullets a {{ color:var(--accent); text-decoration:none; }}
-  .runbar {{ margin-top:16px; border:1px solid #1c4429; background:#0d1c13; border-radius:10px; padding:12px 14px;
-             display:flex; flex-wrap:wrap; gap:10px; align-items:center; color:#a8d8b9; font-size:13px; }}
-  .btn.small {{ font-size:12.5px; padding:7px 11px; }}
   .cell .n.dim {{ color:#4b5563; }}
-  ul.caveats {{ margin:8px 0 0; padding-left:18px; color:var(--muted); font-size:13.5px; max-width:680px; }}
-  ul.caveats li {{ margin-bottom:6px; }}
-  table {{ width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }}
-  th, td {{ text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }}
-  th {{ font:600 11px/1.4 ui-monospace,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:#7d8899; }}
-  td.money {{ font-family:ui-monospace,Menlo,monospace; }}
-  audio {{ width:100%; margin-top:8px; }}
-  .audio-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:14px; }}
-  .audio-cell {{ border:1px solid var(--line); background:#0d1117; border-radius:9px; padding:12px 14px; }}
-  .audio-cell .lang {{ font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase;
-                       color:#cfd8e3; }}
-  .audio-cell .line {{ margin-top:6px; font-size:12.5px; color:var(--muted); }}
-  .llm-ex {{ margin-top:12px; border:1px solid var(--line); background:#0d1117; border-radius:9px; padding:12px 14px; }}
-  .llm-ex .posting {{ font:11.5px/1.5 ui-monospace,Menlo,monospace; color:#6f7b8a; }}
-  .llm-ex .before {{ margin-top:8px; color:#c9a8a8; font-size:13.5px; }}
-  .llm-ex .after {{ margin-top:6px; color:#a8d8b9; font-size:13.5px; }}
-  footer {{ margin-top:52px; padding-top:18px; border-top:1px solid var(--line);
-            font:12px/1.8 ui-monospace,Menlo,monospace; color:#6f7b8a; }}
+  .cell .l {{ margin-top:6px; font-size:.78rem; color:var(--muted); }}
+  .say {{ margin-top:18px; border-left:2px solid var(--accent); padding:12px 0 12px 16px; color:#cfe3fb; font-size:.98rem; }}
+  .say b {{ color:#fff; }}
+  .meta {{ margin-top:12px; font:.76rem/1.6 ui-monospace,Menlo,monospace; color:#7d8899; }}
+  .q {{ margin-top:20px; border-top:1px solid var(--line); padding-top:16px; }}
+  .qh {{ font-size:.98rem; color:#e9eff6; }}
+  .listen {{ margin:8px 0 10px; font:.75rem/1.6 ui-monospace,Menlo,monospace; color:#6f7b8a; }}
+  .grid4 {{ margin-top:26px; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:26px; }}
+  .toolcard {{ display:block; text-decoration:none; padding-top:14px; border-top:1px solid var(--line); }}
+  .toolcard .tname {{ font-size:1.02rem; font-weight:600; color:var(--text); }}
+  .toolcard .ttext {{ margin-top:8px; color:var(--muted); font-size:.9rem; }}
+  .toolcard .tgo {{ margin-top:12px; font:.72rem/1 ui-monospace,Menlo,monospace; color:var(--accent); }}
+  audio {{ width:100%; margin-top:10px; }}
+  .audio-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:20px; margin-top:18px; }}
+  .audio-cell {{ padding-top:12px; border-top:1px solid var(--line); }}
+  .audio-cell .lang {{ font:600 .72rem/1 ui-monospace,Menlo,monospace; letter-spacing:.12em; text-transform:uppercase;
+                      color:#d5dde6; }}
+  .audio-cell .line {{ margin-top:10px; font-size:.85rem; color:var(--muted); }}
+
+  /* builds */
+  .list {{ margin-top:26px; }}
+  .build {{ border-top:1px solid var(--line); padding:26px 0 10px; }}
+  .build .row {{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; }}
+  .build .name {{ font-size:1.15rem; font-weight:600; letter-spacing:-.01em; color:var(--text); text-decoration:none; }}
+  .build .name:hover {{ color:var(--accent); }}
+  .build .tag {{ font:600 .6rem/1 ui-monospace,Menlo,monospace; letter-spacing:.12em; text-transform:uppercase;
+                color:var(--green); }}
+  .build p {{ margin:10px 0 0; color:var(--muted); font-size:.95rem; max-width:700px; }}
+  .build .links {{ margin-top:12px; font:.74rem/1.5 ui-monospace,Menlo,monospace; color:#5f6b7a; }}
+  .build .links a {{ color:var(--accent); text-decoration:none; }}
+
+  footer {{ margin-top:96px; padding-top:24px; border-top:1px solid var(--line);
+           font:.76rem/1.9 ui-monospace,Menlo,monospace; color:#6f7b8a; }}
   footer a {{ color:var(--accent); text-decoration:none; }}
-  @media (max-width:640px){{ h1{{font-size:29px}} .finding{{grid-template-columns:1fr}} }}
+
+  /* motion */
+  .reveal {{ opacity:0; transform:translateY(8px); transition:opacity .15s ease, transform .15s ease; }}
+  .reveal.in {{ opacity:1; transform:none; }}
+  @media (prefers-reduced-motion: reduce) {{ .reveal {{ opacity:1; transform:none; transition:none; }}
+    html {{ scroll-behavior:auto; }} }}
+
+  @media (max-width:700px) {{
+    .wrap {{ padding:44px 18px 80px; }}
+    .snav {{ display:none; }}
+    .sec {{ margin-top:56px; }}
+    .track {{ margin-top:44px; }}
+    .finding {{ grid-template-columns:1fr; gap:10px; padding:22px 0 6px; }}
+    .finding .num {{ font-size:1.7rem; }}
+    .srow {{ grid-template-columns:1fr; gap:6px; }}
+    .snum {{ text-align:left; }}
+    .figs {{ gap:22px; }}
+    .fig .l {{ max-width:none; }}
+    .grid4 {{ grid-template-columns:1fr; gap:22px; }}
+    .audio-grid {{ grid-template-columns:1fr; }}
+    .build .row {{ flex-direction:column; gap:6px; }}
+  }}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="snav">
+    <span class="brand">Builds</span>
+    <a href="#research">Research</a>
+    <a href="#static">Tools</a>
+    <a href="#builds">Builds</a>
+    <a href="#live">Spoken</a>
+  </nav>
   <div class="eyebrow">hirist techground &middot; 19 December 2026</div>
-  <h1>A fresher on hirist asks 6.1 LPA. The postings that want them publish a floor of 10.</h1>
-  <p class="sub">That is 3.9 lakh a year, left on the table by the people with the least practice at asking.</p>
-  <ul class="bullets hero">
-    <li><b>Four tracks of research:</b> the platform, the public market, eleven people he asked, and his own sixteen
-    days of applications.</li>
-    <li><b>Eight tools</b> reachable from this page, six of them with no key and no model. Two run right here with one
-    click.</li>
-    <li><b>Nine public repos</b>, all MIT, every one with a live page and tests that run without a network.</li>
-  </ul>
+  <h1>The fresher number nobody is asking for.</h1>
+  <div class="figs">
+    <div class="fig"><div class="n">6.1</div><div class="l">lakh a year, what a fresher asks</div></div>
+    <div class="fig gap"><div class="n">3.9</div><div class="l">lakh a year left on the table</div></div>
+    <div class="fig"><div class="n">10.0</div><div class="l">lakh, the floor the postings publish</div></div>
+  </div>
+  <p class="lead">On hirist, candidates with under a year of experience ask 6.1 LPA. The postings that want them publish
+  a floor of 10.0. That gap is 3.9 lakh a year, and it is widest at the bottom.</p>
+  <p class="sub">Four tracks of research, eight tools, nine public repos. Two of the tools run in this page with one
+  click and no key.</p>
   <div class="cta">
     <a class="btn" href="https://bytetrooper.github.io/applywindow/">Open Apply Window, the live half</a>
     <a class="btn ghost" href="{L}/labs/junior.html">The pricing page</a>
@@ -640,10 +704,10 @@ HTML = f"""<!doctype html>
     the key does or not.
   </div>
 
-  <h2 id="research"><span class="kicker">The research</span>Four tracks, four methods</h2>
-  <p class="sub"><b>The one sentence that matters:</b> we scanned the platform, we read the public market, we asked
-  eleven people he knows, and then we watched what happened to his own 677 applications. No other team in the room has
-  the fourth one.</p>
+  <section class="sec reveal" id="research">
+  <div class="sechead"><span class="no">01</span><h2>The market is measurable, so we measured it</h2></div>
+  <p class="lead" style="font-size:1.1rem">We scanned the platform, read the public market, asked eleven people he
+  knows, and then watched what happened to his own 677 applications. No other team in the room has the fourth one.</p>
   <ul class="bullets">
     <li><b>Track 1, the platform.</b> 95,715 active postings, 1,413,004 applications and 100,000 candidate profiles,
     queried through the hirist MCP on 19 December 2026.</li>
@@ -654,7 +718,7 @@ HTML = f"""<!doctype html>
     <li><b>Track 4, the candidate.</b> His own sixteen days of applications, counted from his mail.</li>
   </ul>
 
-  <h3 class="track">Track 1, the platform <span>method: run_sql and get_job over the hirist MCP, 19 December 2026</span></h3>
+  <h3 class="track">Nobody is shortlisting <span>Track 1, the platform. Method: run_sql and get_job over the hirist MCP, 19 December 2026.</span></h3>
   <p class="sub">Eight findings, each with its number, the caveat that belongs next to the number, and the query that
   produced it. Seven are platform-wide aggregates over 95,715 postings, 1,413,004 applications and 100,000 candidate
   profiles. The eighth is a 318-posting read and is labelled as a sample. <b>Jobs, skills, salaries and application
@@ -662,14 +726,14 @@ HTML = f"""<!doctype html>
   they came back. The only real company names we hold are jobtruth's four Lever boards.</p>
   <div class="findings">{''.join(finding_html(i, *f) for i, f in enumerate(FINDINGS))}
   </div>
-  <h3 class="track">Track 2, the market <span>method: public reports we read today, each linked</span></h3>
+  <h3 class="track">Every board shows listings, none shows outcomes <span>Track 2, the market. Method: public reports we read today, each one linked.</span></h3>
   {market_html()}
   <p class="sub"><b>One thing we were told, not measured.</b> The hirist product head said
   today, in conversation, that other platforms pull job listings off the web rather than from employers, so the
   postings a candidate compares are not always real openings. That is his claim about the market, not one of our
   findings, and it is the reason a candidate-side tool belongs on hirist's own data.</p>
 
-  <h3 class="track" id="friends">Track 3, the people <span>method: one form, eleven answers, quoted as written</span></h3>
+  <h3 class="track" id="friends">Eleven people, one clear pick <span>Track 3, the people. Method: one form, eleven answers, quoted as written.</span></h3>
   <p class="sub">He sent one question to friends and classmates: which of these would you actually use, pick up to three.
   Eleven answered. Two ticked four anyway, which is its own kind of answer.</p>
   <div class="survey">{survey_html()}
@@ -684,17 +748,17 @@ HTML = f"""<!doctype html>
   on this page is what we could build without asking an employer for anything.</p>
   {apps_html()}
 
-  <h2><span class="kicker">The builds</span>What we made from it</h2>
+  <div class="sechead" id="builds"><span class="no">03</span><h2>Nine repos you can open right now</h2></div>
   <p class="sub">Each one is a public repo under <a href="https://github.com/ByteTrooper" style="color:var(--accent)">ByteTrooper</a>,
   MIT, with a live page, tests that run without a network, and a README that says plainly what is real and what is mocked.</p>
   <div class="list">{''.join(build_card(*b) for b in BUILDS)}
   </div>
 
-  <h2><span class="kicker">The rest</span>Two more, kept separate</h2>
+  <h3 class="track">Two more, kept separate <span>the voice build and the labs</span></h3>
   <div class="list">{''.join(build_card(*e) for e in EXTRA)}
   </div>
 
-  <h2 id="static"><span class="kicker">Band one</span>Six tools, no key, no model</h2>
+  <div class="sechead"><span class="no">02</span><h2>Six tools you can run with the LLM down</h2></div>
   <div class="lane static"><span class="chip">no key</span><b>Nothing here calls out to anything.</b> No model, no API,
   no server: the page reads a JSON file that was committed with it. These work when the LLM is down, when a key
   expires, and when the wifi is off with the page already open. Two of them run right here.</div>
@@ -745,7 +809,7 @@ HTML = f"""<!doctype html>
   <div class="grid4">{''.join(static_card(*s) for s in STATIC_LINKS)}
   </div>
 
-  <h2 id="live"><span class="kicker">Band two</span>One keyed tool, numbered 3 of three</h2>
+  <div class="sechead"><span class="no">04</span><h2>The same posting, spoken</h2></div>
   <div class="lane live"><span class="chip">uses a key</span><b>The one thing on this site made with an API key.</b>
   The clips were generated with ElevenLabs before the page shipped and are committed next to it, so nothing calls out
   when the page loads and they play whether the key works or not. The key is not in this page, this repo or any commit.
@@ -881,6 +945,16 @@ HTML = f"""<!doctype html>
     tout.scrollIntoView({{ block: 'center', behavior: 'smooth' }});
   }});
 
+}})();
+
+(function () {{
+  var els = document.querySelectorAll('.sec, .findings, .track, .runbar, .list, .tool');
+  if (!('IntersectionObserver' in window)) return;
+  els.forEach(function (el) {{ el.classList.add('reveal'); }});
+  var io = new IntersectionObserver(function (entries) {{
+    entries.forEach(function (e) {{ if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }} }});
+  }}, {{ rootMargin: '0px 0px -8% 0px', threshold: 0.05 }});
+  els.forEach(function (el) {{ io.observe(el); }});
 }})();
 </script>
 </body>
