@@ -736,7 +736,8 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js-motion');
 
-  var nums = [].slice.call(document.querySelectorAll('.hero-screen .fig .n, .finding .num'));
+  // The three headline figures are never animated: a card or link preview screenshot must not catch them mid-count.
+  var nums = [].slice.call(document.querySelectorAll('.finding .num'));
   var charts = [].slice.call(document.querySelectorAll('.chart svg, .chartcard svg'));
   var secs = [].slice.call(document.querySelectorAll('.sec, .sechead'));
 
