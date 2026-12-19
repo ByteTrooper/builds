@@ -108,6 +108,23 @@
   .qtag { display:inline-block; margin-left:8px; padding:2px 6px; border-radius:4px;
            background:#10251a; border:1px solid #1c4429; color:var(--green); font-size:10px;
            letter-spacing:.08em; text-transform:uppercase; }
+  .chart { margin:12px 0 4px; max-width:620px; }
+  .svg-lab { fill:#8b96a5; font:11px ui-monospace,Menlo,monospace; }
+  .svg-val { fill:#e6edf3; font:600 11px ui-monospace,Menlo,monospace; }
+  .svg-bar { fill:#1f6feb; }
+  .svg-bar2 { fill:#3fb950; }
+  .track { margin:38px 0 8px; font-size:19px; letter-spacing:-.01em; }
+  .track span { display:block; margin-top:5px; font:11.5px/1.5 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+  .sub2 { margin:20px 0 4px; font:600 11px/1.4 ui-monospace,Menlo,monospace; letter-spacing:.1em;
+           text-transform:uppercase; color:#8b96a5; }
+  ul.bullets { margin:12px 0 0; padding-left:18px; color:var(--muted); font-size:14.5px; max-width:700px; }
+  ul.bullets li { margin-bottom:8px; }
+  ul.bullets b { color:#cfd8e3; }
+  ul.bullets a { color:var(--accent); text-decoration:none; }
+  .runbar { margin-top:16px; border:1px solid #1c4429; background:#0d1c13; border-radius:10px; padding:12px 14px;
+             display:flex; flex-wrap:wrap; gap:10px; align-items:center; color:#a8d8b9; font-size:13px; }
+  .btn.small { font-size:12.5px; padding:7px 11px; }
+  .cell .n.dim { color:#4b5563; }
   ul.caveats { margin:8px 0 0; padding-left:18px; color:var(--muted); font-size:13.5px; max-width:680px; }
   ul.caveats li { margin-bottom:6px; }
   table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
@@ -160,18 +177,33 @@
     so a judge never sees an error when the LLM is down.
   </div>
 
-  <h2 id="research"><span class="kicker">The research</span>What the data actually says</h2>
+  <h2 id="research"><span class="kicker">The research</span>Four tracks, four methods</h2>
+  <p class="sub"><b>The one sentence that matters:</b> we scanned the platform, we read the public market, we asked
+  eleven people he knows, and then we watched what happened to his own 677 applications. No other team in the room has
+  the fourth one.</p>
+  <ul class="bullets">
+    <li><b>Track 1, the platform.</b> 95,715 active postings, 1,413,004 applications and 100,000 candidate profiles,
+    queried through the hirist MCP on 19 December 2026.</li>
+    <li><b>Track 2, the market.</b> Public research on what boards show and what candidates say is missing, each claim
+    linked to what we actually read.</li>
+    <li><b>Track 3, the people.</b> Eleven answers from friends and classmates, which is eleven people and not a sample
+    of anything larger.</li>
+    <li><b>Track 4, the candidate.</b> His own sixteen days of applications, counted from his mail.</li>
+  </ul>
+
+  <h3 class="track">Track 1, the platform <span>method: run_sql and get_job over the hirist MCP, 19 December 2026</span></h3>
   <p class="sub">Eight findings, each with its number, the caveat that belongs next to the number, and the query that
-  produced it. Seven of these are platform-wide aggregates over 95,715 postings, 1,413,004 applications and 100,000
-  candidate profiles, pulled on 19 December 2026. The eighth is a 318-posting read and is labelled as a sample. <b>Jobs, skills, salaries and application outcomes are real hirist data.
-  Company, institute and person names in that dataset are fictional</b> and are shown as they came back. The only real
-  company names we hold are jobtruth's four Lever boards.</p>
+  produced it. Seven are platform-wide aggregates over 95,715 postings, 1,413,004 applications and 100,000 candidate
+  profiles. The eighth is a 318-posting read and is labelled as a sample. <b>Jobs, skills, salaries and application
+  outcomes are real hirist data. Company, institute and person names in that dataset are fictional</b> and are shown as
+  they came back. The only real company names we hold are jobtruth's four Lever boards.</p>
   <div class="findings">
     <div class="finding">
       <div class="num">68.6%</div>
       <div>
         <div class="claim">of the 5,472 companies that received applications, 3,756 never shortlisted anyone</div>
         <div class="caveat">4,424 shortlisted fewer than one percent, and the 3,756 above never moved one person at all. Read the bands, not the headline: 80.2% of the 1,823 companies that took 50 to 99 applications shortlisted nobody, against 27.8% of the 36 that took 2,000 or more. Volume here tracks the kind of employer, not the quality of the queue, and the threshold behind each band is in the query.</div>
+        
         <div class="src">run_sql, companies grouped by application volume, committed in replyodds/fixtures/hirist.json under company_shortlists, pulled 2026-12-19T09:48:09Z &middot; <a href="https://bytetrooper.github.io/replyodds/">see the card on replyodds</a></div>
       </div>
     </div>
@@ -180,6 +212,7 @@
       <div>
         <div class="claim">is the median number of applications an active posting receives. Over the same 95,715 active postings the mean is 11.65, the 90th percentile is 25 and the 99th is 116</div>
         <div class="caveat">The mean is three times the median because the distribution is a long tail: the 2,376 application posting everyone quotes sits above 99.98% of the market. Quote the median and the mean together or the picture is wrong, and do not quote an average alone.</div>
+        <div class="chart"><svg viewBox="0 0 560 118" width="100%" height="118" role="img"><text x="0" y="19" class="svg-lab">1 to 50 applications</text><rect x="190" y="7" width="14" height="15" rx="3" class="svg-bar"/><text x="212" y="19" class="svg-val">0.93%</text><text x="0" y="47" class="svg-lab">51 to 200</text><rect x="190" y="35" width="17" height="15" rx="3" class="svg-bar"/><text x="215" y="47" class="svg-val">1.14%</text><text x="0" y="75" class="svg-lab">201 to 1,000</text><rect x="190" y="63" width="43" height="15" rx="3" class="svg-bar"/><text x="241" y="75" class="svg-val">2.82%</text><text x="0" y="103" class="svg-lab">1,000 or more</text><rect x="190" y="91" width="296" height="15" rx="3" class="svg-bar"/><text x="494" y="103" class="svg-val">19.39%</text></svg></div>
         <div class="src">run_sql over 95,715 active postings, percentile offsets and a CASE bucket group by, pulled 2026-12-19 &middot; <a href="https://bytetrooper.github.io/replyodds/">the distribution on replyodds</a></div>
       </div>
     </div>
@@ -188,6 +221,7 @@
       <div>
         <div class="claim">candidates for every posting asking for a year of experience or less: 2,205 postings against 31,789 candidates</div>
         <div class="caveat">Those 2,205 postings average 98.4 applications each and publish a floor of 10.0 LPA, while the average candidate in that band asks 6.1. A separate file reports a mean of 96.5 applications, but that mean is over the 2,090 postings that disclose a band, so the two are not interchangeable and this page uses the 2,205 figure. 2,090 of the 2,205 postings at this level publish a band, so the floor and the top are computed over those 2,090 and not over all 2,205. Expected CTC is self reported, so read 6.1 as what candidates say, not as what they are offered. At 9 or more years the gap is 0.1 LPA, which is why this is a junior problem and not a market problem.</div>
+        <div class="chart"><svg viewBox="0 0 560 118" width="100%" height="118" role="img"><text x="0" y="19" class="svg-lab">median</text><rect x="190" y="7" width="10" height="15" rx="3" class="svg-bar"/><text x="208" y="19" class="svg-val">4</text><text x="0" y="47" class="svg-lab">mean</text><rect x="190" y="35" width="30" height="15" rx="3" class="svg-bar"/><text x="228" y="47" class="svg-val">11.65</text><text x="0" y="75" class="svg-lab">90th percentile</text><rect x="190" y="63" width="64" height="15" rx="3" class="svg-bar"/><text x="262" y="75" class="svg-val">25</text><text x="0" y="103" class="svg-lab">99th percentile</text><rect x="190" y="91" width="296" height="15" rx="3" class="svg-bar"/><text x="494" y="103" class="svg-val">116</text></svg></div>
         <div class="src">run_sql, postings and candidates grouped by experience band, pulled 2026-12-19T09:57:38Z &middot; <a href="https://bytetrooper.github.io/labs/junior.html">the whole table on the pricing page</a></div>
       </div>
     </div>
@@ -196,6 +230,7 @@
       <div>
         <div class="claim">of active postings publish a salary band</div>
         <div class="caveat">So this is not a pay transparency problem. The band is on the posting, and the average junior still asks 3.9 lakh below its floor. Do not use this data to claim hirist hides pay, because it does not.</div>
+        <div class="chart"><svg viewBox="0 0 560 192" width="100%" height="192" role="img"><rect x="150" y="2" width="10" height="8" rx="2" class="svg-bar"/><text x="166" y="10" class="svg-lab">published floor</text><rect x="280" y="2" width="10" height="8" rx="2" class="svg-bar2"/><text x="296" y="10" class="svg-lab">average ask</text><text x="0" y="30" class="svg-lab">0 to 1</text><rect x="150" y="20" width="94" height="11" rx="3" class="svg-bar"/><rect x="150" y="33" width="57" height="11" rx="3" class="svg-bar2"/><text x="252" y="36" class="svg-val">10 / 6.1</text><text x="0" y="64" class="svg-lab">2 to 3</text><rect x="150" y="54" width="119" height="11" rx="3" class="svg-bar"/><rect x="150" y="67" width="89" height="11" rx="3" class="svg-bar2"/><text x="277" y="70" class="svg-val">12.7 / 9.5</text><text x="0" y="98" class="svg-lab">4 to 5</text><rect x="150" y="88" width="156" height="11" rx="3" class="svg-bar"/><rect x="150" y="101" width="129" height="11" rx="3" class="svg-bar2"/><text x="314" y="104" class="svg-val">16.6 / 13.7</text><text x="0" y="132" class="svg-lab">6 to 8</text><rect x="150" y="122" width="217" height="11" rx="3" class="svg-bar"/><rect x="150" y="135" width="193" height="11" rx="3" class="svg-bar2"/><text x="375" y="138" class="svg-val">23.1 / 20.5</text><text x="0" y="166" class="svg-lab">9 or more</text><rect x="150" y="156" width="330" height="11" rx="3" class="svg-bar"/><rect x="150" y="169" width="329" height="11" rx="3" class="svg-bar2"/><text x="488" y="172" class="svg-val">35.1 / 35</text></svg></div>
         <div class="src">run_sql, disclosed min and max salary over 95,715 active postings, pulled 2026-12-19 &middot; <a href="https://bytetrooper.github.io/jobtruth/">jobtruth builds bands for the postings that do not</a></div>
       </div>
     </div>
@@ -204,6 +239,7 @@
       <div>
         <div class="claim">active postings have never received a single application, and 8,337 of those have been live for more than a year</div>
         <div class="caveat">An empty posting is a posting nobody opened, which is not the same as a posting that would read you. The ghost check sorts them by fit; it does not promise an answer.</div>
+        <div class="chart"><svg viewBox="0 0 560 146" width="100%" height="146" role="img"><text x="0" y="19" class="svg-lab">0 to 1 yrs</text><rect x="190" y="7" width="296" height="15" rx="3" class="svg-bar"/><text x="494" y="19" class="svg-val">14.42</text><text x="0" y="47" class="svg-lab">2 to 3</text><rect x="190" y="35" width="25" height="15" rx="3" class="svg-bar"/><text x="223" y="47" class="svg-val">1.24</text><text x="0" y="75" class="svg-lab">4 to 5</text><rect x="190" y="63" width="12" height="15" rx="3" class="svg-bar"/><text x="210" y="75" class="svg-val">0.59</text><text x="0" y="103" class="svg-lab">6 to 8</text><rect x="190" y="91" width="8" height="15" rx="3" class="svg-bar"/><text x="206" y="103" class="svg-val">0.39</text><text x="0" y="131" class="svg-lab">9 or more</text><rect x="190" y="119" width="22" height="15" rx="3" class="svg-bar"/><text x="220" y="131" class="svg-val">1.08</text></svg></div>
         <div class="src">run_sql, active postings with applications_count = 0, bucketed by age, pulled 2026-12-19 &middot; <a href="https://bytetrooper.github.io/labs/ghost.html">the ghost check</a></div>
       </div>
     </div>
@@ -212,6 +248,7 @@
       <div>
         <div class="claim">is how far the shortlist rate rises between postings taking 1 to 50 applications and postings taking 1,000 or more</div>
         <div class="caveat">Volume is probably standing in for employer type. The 1,000 plus postings are mass hiring funnels where shortlisting is a screening step, not a choice between people. This is a correlation to show, not advice to apply only to the busiest posting.</div>
+        
         <div class="src">run_sql, applications joined to jobs and bucketed on applications_count, 1,413,004 rows, pulled 2026-12-19 &middot; <a href="https://bytetrooper.github.io/replyodds/">the funnel on replyodds</a></div>
       </div>
     </div>
@@ -220,6 +257,7 @@
       <div>
         <div class="claim">postings in Bangalore for a python or backend java role mention a notice period at all</div>
         <div class="caveat">318 postings in one role in one city is a sample, not the platform. It is on the site because the honest size of a finding is part of the finding, and because the same file carries the platform totals next to it.</div>
+        
         <div class="src">search_jobs then get_job per posting, with run_sql for the platform totals, pulled 2026-12-19T10:05:40Z &middot; <a href="https://bytetrooper.github.io/labs/notice.html">the notice filter, labelled evidence</a></div>
       </div>
     </div>
@@ -228,16 +266,19 @@
       <div>
         <div class="claim">is the shortlist rate in Pune against Chennai. Bengaluru, where most of the applications are, sits at 1.71%</div>
         <div class="caveat">Shortlist rates vary by an order of magnitude across cities, and that is mostly which employers hire there, not the candidate. Supply is lopsided in the same direction: Delhi has 1,218 active jobs for 19,577 candidates who want it, while Bengaluru has 31,942 jobs for 49,694 candidates and carries 543,149 of the 1,413,004 applications. This is a correlation with employer mix, not a claim that a city changes your odds.</div>
+        
         <div class="src">run_sql, applications to jobs to cities, HAVING more than 20,000 applications, pulled 2026-12-19 &middot; <a href="https://bytetrooper.github.io/replyodds/">replyodds</a></div>
       </div>
     </div>
   </div>
-  <p class="sub" style="margin-top:16px"><b>One thing we were told, not measured.</b> The hirist product head said
+  <h3 class="track">Track 2, the market <span>method: public reports we read today, each linked</span></h3>
+  <ul class="bullets market"><li>Applicants per open role in India have more than doubled since early 2022, according to LinkedIn research, while 84% of Indian professionals say they feel unprepared to look for a new job in 2026. <a href="https://www.peoplematters.in/news/recruiting-and-onboarding/applicants-per-job-double-in-india-intensifying-job-search-pressure-linkedin-47949">People Matters, 8 January 2026, on LinkedIn's research</a></li><li>63% of candidates say they are left in the dark after interviews, and 61% report being ghosted after an interview at some point, across 2,200 job seekers in the US, UK and Ireland. <a href="https://www.prnewswire.com/news-releases/only-7-of-candidates-say-the-job-market-favors-them-amidst-challenges-of-ageism-ai-cheating-and-ghosting-302507370.html">Greenhouse 2025 Workforce and Hiring Report, 17 July 2025</a></li><li>Every board shows listings. None of them shows what happened after someone applied, which is the number a candidate actually needs, and which hirist holds in its own database. <i>our own reading of Naukri, LinkedIn, Indeed and Wellfound, and the reason we built on hirist</i></li></ul>
+  <p class="sub"><b>One thing we were told, not measured.</b> The hirist product head said
   today, in conversation, that other platforms pull job listings off the web rather than from employers, so the
   postings a candidate compares are not always real openings. That is his claim about the market, not one of our
   findings, and it is the reason a candidate-side tool belongs on hirist's own data.</p>
 
-  <h2 id="friends"><span class="kicker">What his friends said</span>Eleven people he asked before we built anything</h2>
+  <h3 class="track" id="friends">Track 3, the people <span>method: one form, eleven answers, quoted as written</span></h3>
   <p class="sub">He sent one question to friends and classmates: which of these would you actually use, pick up to three.
   Eleven answered. Two ticked four anyway, which is its own kind of answer.</p>
   <div class="survey"><div class="srow"><div class="sname">Test Me On The Real Job</div><div class="sbar"><i style="width:54.5%"></i></div><div class="snum">6 of 11 &middot; 54.5%</div></div><div class="srow"><div class="sname">ReplyOdds</div><div class="sbar"><i style="width:36.4%"></i></div><div class="snum">4 of 11 &middot; 36.4%</div></div><div class="srow"><div class="sname">GhostCheck</div><div class="sbar"><i style="width:36.4%"></i></div><div class="snum">4 of 11 &middot; 36.4%</div></div><div class="srow"><div class="sname">The One-Line Fix</div><div class="sbar"><i style="width:36.4%"></i></div><div class="snum">4 of 11 &middot; 36.4%</div></div><div class="srow"><div class="sname">RejectMe</div><div class="sbar"><i style="width:27.3%"></i></div><div class="snum">3 of 11 &middot; 27.3%</div></div><div class="srow"><div class="sname">HireProof</div><div class="sbar"><i style="width:27.3%"></i></div><div class="snum">3 of 11 &middot; 27.3%</div></div><div class="srow"><div class="sname">JobTruth</div><div class="sbar"><i style="width:27.3%"></i></div><div class="snum">3 of 11 &middot; 27.3%</div></div><div class="srow"><div class="sname">SixtySecond</div><div class="sbar"><i style="width:27.3%"></i></div><div class="snum">3 of 11 &middot; 27.3%</div></div><div class="srow"><div class="sname">Fit Without The Title</div><div class="sbar"><i style="width:0.6%"></i></div><div class="snum">0 of 11 &middot; 0%</div></div><div class="srow"><div class="sname">Counter-Offer Card</div><div class="sbar"><i style="width:0.6%"></i></div><div class="snum">0 of 11 &middot; 0%</div></div>
@@ -251,15 +292,21 @@
   It is also the hardest, because the employer holds the only evidence and has no reason to share it. Everything else
   on this page is what we could build without asking an employer for anything.</p>
   
-  <h2 id="mine"><span class="kicker">What happened to his own applications</span>677 applications in 16 days. 20 rejections, 6 real conversations, and 651 that have not said anything at all.</h2>
+  <h3 class="track" id="mine">Track 4, the candidate <span>method: his own mail and portal notifications, sixteen days</span></h3>
+  <p class="sub">677 applications in 16 days. 20 rejections, 6 real conversations, and 651 that have not said anything at all.</p>
+  <div class="chart"><svg viewBox="0 0 560 166" width="100%" height="166" role="img"><rect x="0" y="4" width="350" height="26" rx="4" class="svg-bar" opacity="1.00"/><text x="360" y="15" class="svg-val">677</text><text x="360" y="28" class="svg-lab">applications</text><text x="556" y="21" text-anchor="end" class="svg-lab">since 3 December</text><rect x="0" y="44" width="24" height="26" rx="4" class="svg-bar" opacity="0.88"/><text x="34" y="55" class="svg-val">20</text><text x="34" y="68" class="svg-lab">rejections</text><text x="556" y="61" text-anchor="end" class="svg-lab">about 3 percent</text><rect x="0" y="84" width="24" height="26" rx="4" class="svg-bar" opacity="0.76"/><text x="34" y="95" class="svg-val">6</text><text x="34" y="108" class="svg-lab">real conversations</text><text x="556" y="101" text-anchor="end" class="svg-lab">about 0.9 percent</text><rect x="0" y="124" width="24" height="26" rx="4" class="svg-bar" opacity="0.64"/><text x="34" y="135" class="svg-val">3</text><text x="34" y="148" class="svg-lab">still live</text><text x="556" y="141" text-anchor="end" class="svg-lab">named by stage only</text></svg></div>
   <p class="sub">Counted from his own mail and portal notifications: 677 application records since 3 December. Say records rather than jobs, because the same company can appear more than once, and 34 records have no recorded source.</p>
   <div class="calc-grid"><div class="cell"><div class="n">677</div><div class="l">application records since 3 December</div></div><div class="cell"><div class="n">20</div><div class="l">rejections, about 3 percent</div></div><div class="cell"><div class="n">6</div><div class="l">real next steps, about 0.9 percent</div></div><div class="cell"><div class="n">651</div><div class="l">no answer yet</div></div></div>
   <p class="sub" style="margin-top:14px">Of the 20 rejections, 13 came as
   employer mail and 7 only through LinkedIn notifications. By the system that sent them: LinkedIn 7, Ashby 6, company direct 4, Workday 2, Greenhouse 1.</p>
   <p class="sub">The 6 real next steps are named by stage only: a recruiter interview with a technical round booked; an interview discussion with the outcome unknown; an HR screening call. The other
   3 have ended or are waiting on him.</p>
+  <h4 class="sub2">Where they went</h4>
+  <div class="chart"><svg viewBox="0 0 560 174" width="100%" height="174" role="img"><text x="0" y="19" class="svg-lab">Hirist</text><rect x="190" y="7" width="296" height="15" rx="3" class="svg-bar"/><text x="494" y="19" class="svg-val">166 apps</text><text x="0" y="47" class="svg-lab">foundit</text><rect x="190" y="35" width="203" height="15" rx="3" class="svg-bar"/><text x="401" y="47" class="svg-val">114 apps</text><text x="0" y="75" class="svg-lab">Naukri</text><rect x="190" y="63" width="123" height="15" rx="3" class="svg-bar"/><text x="321" y="75" class="svg-val">69 apps</text><text x="0" y="103" class="svg-lab">Wellfound</text><rect x="190" y="91" width="53" height="15" rx="3" class="svg-bar"/><text x="251" y="103" class="svg-val">30 apps</text><text x="0" y="131" class="svg-lab">Cutshort</text><rect x="190" y="119" width="21" height="15" rx="3" class="svg-bar"/><text x="219" y="131" class="svg-val">12 apps</text><text x="0" y="159" class="svg-lab">Instahyre</text><rect x="190" y="147" width="14" height="15" rx="3" class="svg-bar"/><text x="212" y="159" class="svg-val">8 apps</text></svg></div>
   <table><thead><tr><th>portal</th><th>applications</th><th>any outcome</th></tr></thead><tbody><tr><td>Hirist</td><td class="money">166</td><td class="money">1</td></tr><tr><td>foundit</td><td class="money">114</td><td class="money">0</td></tr><tr><td>Naukri</td><td class="money">69</td><td class="money">1</td></tr><tr><td>Wellfound</td><td class="money">30</td><td class="money">0</td></tr><tr><td>Cutshort</td><td class="money">12</td><td class="money">0</td></tr><tr><td>Instahyre</td><td class="money">8</td><td class="money">0</td></tr></tbody></table>
-  <p class="sub" style="margin-top:12px"><b>The caveats, next to the numbers.</b></p>
+  <h4 class="sub2">The rest of the work</h4>
+  <div class="calc-grid"><div class="cell"><div class="n dim">&mdash;</div><div class="l">cold emails sent and replies</div></div><div class="cell"><div class="n dim">&mdash;</div><div class="l">LinkedIn connection requests</div></div><div class="cell"><div class="n dim">&mdash;</div><div class="l">DMs and comments</div></div><div class="cell"><div class="n dim">&mdash;</div><div class="l">blog posts</div></div><div class="cell"><div class="n dim">&mdash;</div><div class="l">repos</div></div><div class="cell"><div class="n dim">&mdash;</div><div class="l">live pages</div></div></div><div class="meta">These counters are being counted from his own logs and land before 18:00. The ones above are final.</div>
+  <h4 class="sub2">The caveats, next to the numbers</h4>
   <ul class="caveats"><li>Sixteen days is short. Most of the 651 are not yet, not rejections, and anything that arrives after today is invisible here.</li><li>Rejections were found by searching the usual wording and by reading, so one phrased unusually would be missed. The true count is a floor, not a ceiling.</li><li>Most applications went through boards, and boards do not forward employer decisions. A hirist or foundit application can be rejected without a single mail arriving.</li><li>Seven of the twenty rejections were only visible because of a marker in LinkedIn notification mail. A candidate would not have known they were rejections.</li></ul>
   <p class="sub">That last point is the finding: the silence is not personal, and most of it is not even a decision he was told about.</p>
 
@@ -317,6 +364,12 @@
   <div class="lane static"><span class="chip">no key</span><b>Nothing here calls out to anything.</b> No model, no API,
   no server: the page reads a JSON file that was committed with it. These work when the LLM is down, when a key
   expires, and when the wifi is off with the page already open. Two of them run right here.</div>
+
+  <div class="runbar">
+    <b>Run one now, no typing:</b>
+    <button class="btn small" id="run-calc" type="button">Pricing calculator, 0 to 1 years at 6.1 LPA</button>
+    <button class="btn small ghost" id="run-test" type="button">Keyword test, a sample answer on the Selaverse posting</button>
+  </div>
 
   <div class="tool">
     <h3>1. The junior pricing calculator</h3>
@@ -498,6 +551,21 @@
   job.addEventListener('change', renderQ);
   document.getElementById('score').addEventListener('click', score);
   renderQ();
+
+  var runCalc = document.getElementById('run-calc');
+  if (runCalc) runCalc.addEventListener('click', function () {
+    yrs.value = '0 to 1'; cur.value = '6.1'; render();
+    out.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+  var runTest = document.getElementById('run-test');
+  if (runTest) runTest.addEventListener('click', function () {
+    job.value = 0; renderQ();
+    var boxes = document.querySelectorAll('.ans');
+    if (boxes[0]) boxes[0].value = 'I cut retrieval latency from 2.1s to 0.87s on a postgres query, with sql indexes and a before and after measurement.';
+    if (boxes[1]) boxes[1].value = 'I wrote a group by over the applications table, filtered on status, and found 12,575 postings nobody ever opened.';
+    score();
+    tout.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
 
 })();
 </script>

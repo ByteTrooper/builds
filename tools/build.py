@@ -262,6 +262,96 @@ STATIC_LINKS = [
 ]
 
 
+def esc(t):
+    return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def svg_bars(items, unit="", fmt=None, w=560, rowh=28, labelw=190):
+    fmt = fmt or (lambda v: f"{v:g}{unit}")
+    mx = max(v for _, v in items) or 1
+    h = rowh * len(items) + 6
+    out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img">']
+    for i, (lab, v) in enumerate(items):
+        y = i * rowh + 4
+        bw = max(3, round((w - labelw - 74) * (v / mx)))
+        out.append(f'<text x="0" y="{y+15}" class="svg-lab">{esc(lab)}</text>')
+        out.append(f'<rect x="{labelw}" y="{y+3}" width="{bw}" height="15" rx="3" class="svg-bar"/>')
+        out.append(f'<text x="{labelw+bw+8}" y="{y+15}" class="svg-val">{esc(fmt(v))}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def svg_pairs(items, unit=" LPA", w=560, rowh=34, labelw=150):
+    mx = max(max(a, b) for _, a, b in items) or 1
+    h = rowh * len(items) + 22
+    out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img">']
+    out.append(f'<rect x="{labelw}" y="2" width="10" height="8" rx="2" class="svg-bar"/>'
+               f'<text x="{labelw+16}" y="10" class="svg-lab">published floor</text>'
+               f'<rect x="{labelw+130}" y="2" width="10" height="8" rx="2" class="svg-bar2"/>'
+               f'<text x="{labelw+146}" y="10" class="svg-lab">average ask</text>')
+    for i, (lab, floor, ask) in enumerate(items):
+        y = i * rowh + 18
+        bw1 = max(2, round((w - labelw - 80) * floor / mx))
+        bw2 = max(2, round((w - labelw - 80) * ask / mx))
+        out.append(f'<text x="0" y="{y+12}" class="svg-lab">{esc(lab)}</text>')
+        out.append(f'<rect x="{labelw}" y="{y+2}" width="{bw1}" height="11" rx="3" class="svg-bar"/>')
+        out.append(f'<rect x="{labelw}" y="{y+15}" width="{bw2}" height="11" rx="3" class="svg-bar2"/>')
+        out.append(f'<text x="{labelw+max(bw1,bw2)+8}" y="{y+18}" class="svg-val">{floor:g} / {ask:g}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def svg_funnel(steps, w=560, rowh=40, labelw=0):
+    mx = steps[0][1]
+    h = rowh * len(steps) + 6
+    out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img">']
+    for i, (lab, v, note) in enumerate(steps):
+        y = i * rowh + 4
+        bw = max(24, round((w - 210) * (v / mx)))
+        out.append(f'<rect x="0" y="{y}" width="{bw}" height="26" rx="4" class="svg-bar" opacity="{1 - i*0.12:.2f}"/>')
+        out.append(f'<text x="{bw+10}" y="{y+11}" class="svg-val">{v}</text>')
+        out.append(f'<text x="{bw+10}" y="{y+24}" class="svg-lab">{esc(lab)}</text>')
+        if note:
+            out.append(f'<text x="{w-4}" y="{y+17}" text-anchor="end" class="svg-lab">{esc(note)}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+CHART_VOLUME = svg_bars([("1 to 50 applications", 0.93), ("51 to 200", 1.14),
+                         ("201 to 1,000", 2.82), ("1,000 or more", 19.39)], unit="%",
+                        fmt=lambda v: f"{v:g}%")
+CHART_DIST = svg_bars([("median", 4), ("mean", 11.65), ("90th percentile", 25),
+                       ("99th percentile", 116)], unit=" apps", fmt=lambda v: f"{v:g}")
+CHART_BANDS = svg_pairs([("0 to 1", 10.0, 6.1), ("2 to 3", 12.7, 9.5), ("4 to 5", 16.6, 13.7),
+                         ("6 to 8", 23.1, 20.5), ("9 or more", 35.1, 35.0)])
+CHART_QUEUE = svg_bars([("0 to 1 yrs", 14.42), ("2 to 3", 1.24), ("4 to 5", 0.59),
+                        ("6 to 8", 0.39), ("9 or more", 1.08)], fmt=lambda v: f"{v:g}")
+
+CHART_FOR = {1: CHART_VOLUME, 2: CHART_DIST, 3: CHART_BANDS, 4: CHART_QUEUE}
+
+MARKET = [
+    ("Applicants per open role in India have more than doubled since early 2022, according to LinkedIn research, "
+     "while 84% of Indian professionals say they feel unprepared to look for a new job in 2026.",
+     "https://www.peoplematters.in/news/recruiting-and-onboarding/applicants-per-job-double-in-india-intensifying-job-search-pressure-linkedin-47949",
+     "People Matters, 8 January 2026, on LinkedIn's research"),
+    ("63% of candidates say they are left in the dark after interviews, and 61% report being ghosted after an "
+     "interview at some point, across 2,200 job seekers in the US, UK and Ireland.",
+     "https://www.prnewswire.com/news-releases/only-7-of-candidates-say-the-job-market-favors-them-amidst-challenges-of-ageism-ai-cheating-and-ghosting-302507370.html",
+     "Greenhouse 2025 Workforce and Hiring Report, 17 July 2025"),
+    ("Every board shows listings. None of them shows what happened after someone applied, which is the number a "
+     "candidate actually needs, and which hirist holds in its own database.",
+     "",
+     "our own reading of Naukri, LinkedIn, Indeed and Wellfound, and the reason we built on hirist"),
+]
+
+def market_html():
+    items = []
+    for claim, url, label in MARKET:
+        link = f'<a href="{url}">{label}</a>' if url else f'<i>{label}</i>'
+        items.append(f"<li>{claim} {link}</li>")
+    return '<ul class="bullets market">' + "".join(items) + "</ul>"
+
+
 def survey_html():
     rows = []
     for name, n in SURVEY:
@@ -291,35 +381,64 @@ def apps_html():
         f'<div class="cell"><div class="n">{c["count"]}</div><div class="l">{c["label"]}</div></div>'
         for c in APPS["counts"]
     )
+    funnel = svg_funnel([
+        ("applications", 677, "since 3 December"),
+        ("rejections", 20, "about 3 percent"),
+        ("real conversations", 6, "about 0.9 percent"),
+        ("still live", 3, "named by stage only"),
+    ])
     prow = "".join(
         f'<tr><td>{r["portal"]}</td><td class="money">{r["applied"]}</td><td class="money">{r["outcomes"]}</td></tr>'
         for r in APPS["by_portal"]
     )
+    portal_bars = svg_bars([(r["portal"], r["applied"]) for r in APPS["by_portal"]],
+                           fmt=lambda v: f"{v:g} apps")
     ch = APPS["rejections"]["by_channel"]
     sy = APPS["rejections"]["by_system"]
     stages = "; ".join(APPS["steps"]["live"])
     caveats = "".join(f"<li>{c}</li>" for c in APPS["caveats"])
+    counters = ""
+    if APPS.get("work"):
+        counters = '<div class="calc-grid">' + "".join(
+            f'<div class="cell"><div class="n">{w["count"]}</div><div class="l">{w["label"]}</div></div>'
+            for w in APPS["work"]) + '</div>'
+    else:
+        counters = ('<div class="calc-grid">' + "".join(
+            f'<div class="cell"><div class="n dim">&mdash;</div><div class="l">{lab}</div></div>'
+            for lab in ["cold emails sent and replies", "LinkedIn connection requests", "DMs and comments",
+                        "blog posts", "repos", "live pages"]) + '</div>'
+            '<div class="meta">These counters are being counted from his own logs and land before 18:00. The ones above '
+            'are final.</div>')
     return f"""
-  <h2 id="mine"><span class="kicker">What happened to his own applications</span>{APPS["headline"]}</h2>
+  <h3 class="track" id="mine">Track 4, the candidate <span>method: his own mail and portal notifications, sixteen days</span></h3>
+  <p class="sub">{APPS["headline"]}</p>
+  <div class="chart">{funnel}</div>
   <p class="sub">{APPS["method"]}</p>
   <div class="calc-grid">{cells}</div>
   <p class="sub" style="margin-top:14px">Of the {APPS["rejections"]["total"]} rejections, {ch[0]["count"]} came as
   employer mail and {ch[1]["count"]} only through LinkedIn notifications. By the system that sent them: {", ".join(f'{x["system"]} {x["count"]}' for x in sy)}.</p>
   <p class="sub">The {APPS["steps"]["total"]} real next steps are named by stage only: {stages}. The other
   {APPS["steps"]["ended_or_waiting"]} have ended or are waiting on him.</p>
+  <h4 class="sub2">Where they went</h4>
+  <div class="chart">{portal_bars}</div>
   <table><thead><tr><th>portal</th><th>applications</th><th>any outcome</th></tr></thead><tbody>{prow}</tbody></table>
-  <p class="sub" style="margin-top:12px"><b>The caveats, next to the numbers.</b></p>
+  <h4 class="sub2">The rest of the work</h4>
+  {counters}
+  <h4 class="sub2">The caveats, next to the numbers</h4>
   <ul class="caveats">{caveats}</ul>
   <p class="sub">{APPS["finding"]}</p>"""
 
 
-def finding_html(num, claim, caveat, src, href, label):
+def finding_html(idx, num, claim, caveat, src, href, label):
+    chart = CHART_FOR.get(idx, "")
+    chart_html = f'<div class="chart">{chart}</div>' if chart else ""
     return f"""
     <div class="finding">
       <div class="num">{num}</div>
       <div>
         <div class="claim">{claim}</div>
         <div class="caveat">{caveat}</div>
+        {chart_html}
         <div class="src">{src} &middot; <a href="{href}">{label}</a></div>
       </div>
     </div>"""
@@ -453,6 +572,23 @@ HTML = f"""<!doctype html>
   .qtag {{ display:inline-block; margin-left:8px; padding:2px 6px; border-radius:4px;
            background:#10251a; border:1px solid #1c4429; color:var(--green); font-size:10px;
            letter-spacing:.08em; text-transform:uppercase; }}
+  .chart {{ margin:12px 0 4px; max-width:620px; }}
+  .svg-lab {{ fill:#8b96a5; font:11px ui-monospace,Menlo,monospace; }}
+  .svg-val {{ fill:#e6edf3; font:600 11px ui-monospace,Menlo,monospace; }}
+  .svg-bar {{ fill:#1f6feb; }}
+  .svg-bar2 {{ fill:#3fb950; }}
+  .track {{ margin:38px 0 8px; font-size:19px; letter-spacing:-.01em; }}
+  .track span {{ display:block; margin-top:5px; font:11.5px/1.5 ui-monospace,Menlo,monospace; color:#6f7b8a; }}
+  .sub2 {{ margin:20px 0 4px; font:600 11px/1.4 ui-monospace,Menlo,monospace; letter-spacing:.1em;
+           text-transform:uppercase; color:#8b96a5; }}
+  ul.bullets {{ margin:12px 0 0; padding-left:18px; color:var(--muted); font-size:14.5px; max-width:700px; }}
+  ul.bullets li {{ margin-bottom:8px; }}
+  ul.bullets b {{ color:#cfd8e3; }}
+  ul.bullets a {{ color:var(--accent); text-decoration:none; }}
+  .runbar {{ margin-top:16px; border:1px solid #1c4429; background:#0d1c13; border-radius:10px; padding:12px 14px;
+             display:flex; flex-wrap:wrap; gap:10px; align-items:center; color:#a8d8b9; font-size:13px; }}
+  .btn.small {{ font-size:12.5px; padding:7px 11px; }}
+  .cell .n.dim {{ color:#4b5563; }}
   ul.caveats {{ margin:8px 0 0; padding-left:18px; color:var(--muted); font-size:13.5px; max-width:680px; }}
   ul.caveats li {{ margin-bottom:6px; }}
   table {{ width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }}
@@ -505,20 +641,36 @@ HTML = f"""<!doctype html>
     so a judge never sees an error when the LLM is down.
   </div>
 
-  <h2 id="research"><span class="kicker">The research</span>What the data actually says</h2>
+  <h2 id="research"><span class="kicker">The research</span>Four tracks, four methods</h2>
+  <p class="sub"><b>The one sentence that matters:</b> we scanned the platform, we read the public market, we asked
+  eleven people he knows, and then we watched what happened to his own 677 applications. No other team in the room has
+  the fourth one.</p>
+  <ul class="bullets">
+    <li><b>Track 1, the platform.</b> 95,715 active postings, 1,413,004 applications and 100,000 candidate profiles,
+    queried through the hirist MCP on 19 December 2026.</li>
+    <li><b>Track 2, the market.</b> Public research on what boards show and what candidates say is missing, each claim
+    linked to what we actually read.</li>
+    <li><b>Track 3, the people.</b> Eleven answers from friends and classmates, which is eleven people and not a sample
+    of anything larger.</li>
+    <li><b>Track 4, the candidate.</b> His own sixteen days of applications, counted from his mail.</li>
+  </ul>
+
+  <h3 class="track">Track 1, the platform <span>method: run_sql and get_job over the hirist MCP, 19 December 2026</span></h3>
   <p class="sub">Eight findings, each with its number, the caveat that belongs next to the number, and the query that
-  produced it. Seven of these are platform-wide aggregates over 95,715 postings, 1,413,004 applications and 100,000
-  candidate profiles, pulled on 19 December 2026. The eighth is a 318-posting read and is labelled as a sample. <b>Jobs, skills, salaries and application outcomes are real hirist data.
-  Company, institute and person names in that dataset are fictional</b> and are shown as they came back. The only real
-  company names we hold are jobtruth's four Lever boards.</p>
-  <div class="findings">{''.join(finding_html(*f) for f in FINDINGS)}
+  produced it. Seven are platform-wide aggregates over 95,715 postings, 1,413,004 applications and 100,000 candidate
+  profiles. The eighth is a 318-posting read and is labelled as a sample. <b>Jobs, skills, salaries and application
+  outcomes are real hirist data. Company, institute and person names in that dataset are fictional</b> and are shown as
+  they came back. The only real company names we hold are jobtruth's four Lever boards.</p>
+  <div class="findings">{''.join(finding_html(i, *f) for i, f in enumerate(FINDINGS))}
   </div>
-  <p class="sub" style="margin-top:16px"><b>One thing we were told, not measured.</b> The hirist product head said
+  <h3 class="track">Track 2, the market <span>method: public reports we read today, each linked</span></h3>
+  {market_html()}
+  <p class="sub"><b>One thing we were told, not measured.</b> The hirist product head said
   today, in conversation, that other platforms pull job listings off the web rather than from employers, so the
   postings a candidate compares are not always real openings. That is his claim about the market, not one of our
   findings, and it is the reason a candidate-side tool belongs on hirist's own data.</p>
 
-  <h2 id="friends"><span class="kicker">What his friends said</span>Eleven people he asked before we built anything</h2>
+  <h3 class="track" id="friends">Track 3, the people <span>method: one form, eleven answers, quoted as written</span></h3>
   <p class="sub">He sent one question to friends and classmates: which of these would you actually use, pick up to three.
   Eleven answered. Two ticked four anyway, which is its own kind of answer.</p>
   <div class="survey">{survey_html()}
@@ -547,6 +699,12 @@ HTML = f"""<!doctype html>
   <div class="lane static"><span class="chip">no key</span><b>Nothing here calls out to anything.</b> No model, no API,
   no server: the page reads a JSON file that was committed with it. These work when the LLM is down, when a key
   expires, and when the wifi is off with the page already open. Two of them run right here.</div>
+
+  <div class="runbar">
+    <b>Run one now, no typing:</b>
+    <button class="btn small" id="run-calc" type="button">Pricing calculator, 0 to 1 years at 6.1 LPA</button>
+    <button class="btn small ghost" id="run-test" type="button">Keyword test, a sample answer on the Selaverse posting</button>
+  </div>
 
   <div class="tool">
     <h3>1. The junior pricing calculator</h3>
@@ -708,6 +866,21 @@ HTML = f"""<!doctype html>
   job.addEventListener('change', renderQ);
   document.getElementById('score').addEventListener('click', score);
   renderQ();
+
+  var runCalc = document.getElementById('run-calc');
+  if (runCalc) runCalc.addEventListener('click', function () {{
+    yrs.value = '0 to 1'; cur.value = '6.1'; render();
+    out.scrollIntoView({{ block: 'center', behavior: 'smooth' }});
+  }});
+  var runTest = document.getElementById('run-test');
+  if (runTest) runTest.addEventListener('click', function () {{
+    job.value = 0; renderQ();
+    var boxes = document.querySelectorAll('.ans');
+    if (boxes[0]) boxes[0].value = 'I cut retrieval latency from 2.1s to 0.87s on a postgres query, with sql indexes and a before and after measurement.';
+    if (boxes[1]) boxes[1].value = 'I wrote a group by over the applications table, filtered on status, and found 12,575 postings nobody ever opened.';
+    score();
+    tout.scrollIntoView({{ block: 'center', behavior: 'smooth' }});
+  }});
 
 }})();
 </script>
