@@ -279,6 +279,26 @@ def svg_hero_bands(w=480, rowh=38, labelw=74):
 
 HERO_BANDS = svg_hero_bands()
 
+
+def svg_hero_outcomes(w=480, rowh=40, labelw=104):
+    items = [("applied, no action", 1156091, "81.8%"), ("rejected", 101080, "7.2%"),
+             ("viewed", 94560, "6.7%"), ("shortlisted", 22144, "1.6%")]
+    mx = 1156091
+    h = rowh * len(items) + 8
+    out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img">']
+    for i, (lab, v, pct) in enumerate(items):
+        y = i * rowh + 6
+        bw = max(3, round((w - labelw - 132) * v / mx))
+        cls = "svg-bar" if lab == "shortlisted" else "svg-bar2"
+        out.append(f'<text x="0" y="{y+18}" class="svg-lab">{esc(lab)}</text>')
+        out.append(f'<rect x="{labelw}" y="{y+7}" width="{bw}" height="13" rx="3" class="{cls}"/>')
+        out.append(f'<text x="{labelw+bw+8}" y="{y+18}" class="svg-val">{v:,} &middot; {pct}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+HERO_OUTCOMES = svg_hero_outcomes()
+
 CHART_QUEUE = svg_bars([("0 to 1 yrs", 14.42), ("2 to 3", 1.24), ("4 to 5", 0.59),
                         ("6 to 8", 0.39), ("9 or more", 1.08)], fmt=lambda v: f"{v:g}")
 
@@ -707,22 +727,22 @@ HTML = f"""<!doctype html>
       <div>
         <h1 class="hl">Almost nobody is shortlisted: 1.6% of 1,413,004 applications</h1>
         <div class="figs">
-          <div class="fig"><div class="n" data-count="6.1">6.1</div><div class="l">lakh, the average expected CTC of candidates with under a year</div></div>
-          <div class="fig gap"><div class="n" data-count="3.9">3.9</div><div class="l">lakh below the published floor</div></div>
-          <div class="fig"><div class="n" data-count="10.0">10.0</div><div class="l">lakh, the floor the postings publish</div></div>
+          <div class="fig"><div class="n">22,144</div><div class="l">shortlisted, out of 1,413,004 applications. 1.6%</div></div>
+          <div class="fig gap"><div class="n">68.6%</div><div class="l">of the 5,472 companies with 50 or more applications shortlisted nobody</div></div>
+          <div class="fig"><div class="n">651</div><div class="l">of Harshith's 677 applications got no reply at all</div></div>
         </div>
         <p class="setup">Hirist already knows what happens to every application. Nobody shows the candidate.</p>
-        <p class="caveat-line">The 3.9 is a gap, not a loss: on average candidates ask below a floor the employer already
-        published, and this data cannot tell us whether a low ask hurts.</p>
+        <p class="caveat-line">Jobs, skills, salaries and application outcomes are real hirist data. Company, institute and
+        person names are fictional. The salary gap has its own section below.</p>
         <div class="cta">
           <a class="btn" href="https://bytetrooper.github.io/applywindow/">Open Apply Window</a>
           <a class="btn ghost" href="#research">Read the evidence</a>
         </div>
       </div>
       <figure class="chartcard">
-        <div class="cap">hirist MCP, 19 December 2026 &middot; published floor against the average ask, by years of experience</div>
-        {HERO_BANDS}
-        <div class="foot">92,483 postings that disclose a band. The gap narrows from 3.9 lakh under a year to 0.1 at 9 or more.</div>
+        <div class="cap">hirist MCP, 19 December 2026 &middot; every recorded application, by what the employer did next</div>
+        {HERO_OUTCOMES}
+        <div class="foot">1,413,004 applications. The remaining 3.6% are saved, downloaded or another status.</div>
       </figure>
     </div>
     <div class="cue" aria-hidden="true">&darr; scroll</div>
