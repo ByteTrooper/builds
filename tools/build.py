@@ -400,11 +400,9 @@ def apps_html():
     cells_work = "".join(
         f'<div class="cell"><div class="n">{w["count"]}</div><div class="l">{w["label"]}</div></div>'
         for w in APPS.get("work", []))
-    cells_pending = "".join(
-        f'<div class="cell"><div class="n dim">&mdash;</div><div class="l">{lab}, being counted</div></div>'
-        for lab in APPS.get("work_pending", []))
-    counters = ('<div class="calc-grid">' + cells_work + cells_pending + '</div>'
-                + (f'<div class="meta">{APPS["work_method"]}</div>' if APPS.get("work_method") else ""))
+    methods = "".join(f"<li>{m}</li>" for m in APPS.get("work_methods", []))
+    counters = ('<div class="calc-grid">' + cells_work + '</div>'
+                + (f'<ul class="caveats">{methods}</ul>' if methods else ""))
     return f"""
   <h3 class="track" id="mine">Track 4, the candidate <span>method: his own mail and portal notifications, sixteen days</span></h3>
   <p class="sub">{APPS["headline"]}</p>

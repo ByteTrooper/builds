@@ -1,6 +1,6 @@
 {
  "headline": "677 applications in 16 days. 20 rejections, 6 real conversations, and 651 that have not said anything at all.",
- "method": "Counted from his own mail and portal notifications: 677 application records since 3 December. Say records rather than jobs, because the same company can appear more than once, and 34 records have no recorded source.",
+ "method": "Counted from his own mail and portal notifications: 677 application records across 14 portals since 3 December. Say records rather than jobs, because the same company can appear more than once, and 34 records have no recorded source.",
  "counts": [
   {
    "label": "application records since 3 December",
@@ -105,12 +105,25 @@
  "work": [
   {
    "count": "11 of 103",
-   "label": "companies that replied to cold outreach, from 113 first-touch emails since 3 December"
+   "label": "companies that replied to cold outreach, from 113 first-touch emails"
+  },
+  {
+   "count": "20",
+   "label": "blog posts published, 16 on dev.to and 4 on Medium"
+  },
+  {
+   "count": "17 / 14 / 25",
+   "label": "LinkedIn in the last five days: connection requests, DMs, comments"
+  },
+  {
+   "count": "100",
+   "label": "public repos on GitHub, 21 of them with a live page"
   }
  ],
- "work_pending": [
-  "LinkedIn connection requests, DMs and comments",
-  "blog posts"
- ],
- "work_method": "Cold outreach counted from his sent mail, deduped by message id, excluding replies inside existing threads and operational mail."
+ "work_methods": [
+  "Cold outreach counted from his sent mail, deduped by message id, excluding replies inside existing threads and operational mail.",
+  "LinkedIn counted from that lane's journal of actions actually sent, not from page state. The journal starts on 14 December, so those three numbers cover five days, not sixteen.",
+  "Blog posts confirmed live on his dev.to profile, plus four on Medium.",
+  "Repos counted on his GitHub profile; live page means a URL that answered when checked."
+ ]
 }
