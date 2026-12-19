@@ -327,7 +327,7 @@ CHART_BANDS = svg_pairs([("0 to 1", 10.0, 6.1), ("2 to 3", 12.7, 9.5), ("4 to 5"
 CHART_QUEUE = svg_bars([("0 to 1 yrs", 14.42), ("2 to 3", 1.24), ("4 to 5", 0.59),
                         ("6 to 8", 0.39), ("9 or more", 1.08)], fmt=lambda v: f"{v:g}")
 
-CHART_FOR = {1: CHART_VOLUME, 2: CHART_DIST, 3: CHART_BANDS, 4: CHART_QUEUE}
+CHART_FOR = {1: CHART_DIST, 2: CHART_QUEUE, 3: CHART_BANDS, 5: CHART_VOLUME}
 
 MARKET = [
     ("Applicants per open role in India have more than doubled since early 2022, according to LinkedIn research, "
