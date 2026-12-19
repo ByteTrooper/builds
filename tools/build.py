@@ -483,16 +483,15 @@ HTML = f"""<!doctype html>
     style="color:var(--accent)">sixtysecond voice: spoken postings</a>. Fourteen clips are on that page and every one was
     transcribed back with Scribe and checked for the right language before it shipped. One Kannada clip never passed and
     was left off that page rather than shipped broken.</p>
-    <div class="audio-cell" style="margin-top:6px">
-      <div class="lang">Kannada, verified</div>
-      <audio controls preload="none" src="https://bytetrooper.github.io/sixtysecond-voice/audio/spoken-123984-kn.mp3"></audio>
-      <div class="line">The Magnatech Group posting, Software Developer (Python/Django/Flask), published band 7 to 10
-      LPA, read in Kannada. Transcribed back as Kannada at 99.8%, and the pay it reads out matches the posting.</div>
-    </div>
-    <div class="meta">Generated with ElevenLabs, committed with that page, and played from it here. No key is in this
-    repo. An earlier set of four clips I made for this card was pulled after the same transcription check: the Telugu
-    numbers came back mangled and the Kannada one read out a different posting's pay, so they are gone rather than
-    shipped with a caption that does not match the audio.</div>
+    <p class="hint">Hindi and Tamil hold up when the audio is transcribed back: the figures come through intact on
+    repeat runs. Kannada and Telugu do not survive the same check, so we are not standing behind those two. The clips
+    are still there to hear, and the numbers in them should be checked by a speaker before anyone relies on them. The
+    page that holds them still labels all fourteen as verified; that label is wrong for Kannada and Telugu and is the
+    next thing to fix.</p>
+    <div class="meta">Generated with ElevenLabs and committed with that page. No key is in this repo. An earlier set of
+    four clips I made for this card was pulled after the same check: the Telugu numbers came back mangled and the
+    Kannada one read out pay that did not match its caption, so they are gone rather than shipped with a caption that
+    does not match the audio.</div>
   </div>
 
   <div class="tool">
