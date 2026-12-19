@@ -42,6 +42,31 @@ POSTINGS = [
 
 L = "https://bytetrooper.github.io"
 
+LLM_PATH = ROOT / "data/llm_rewrites.json"
+LLM = json.loads(LLM_PATH.read_text()) if LLM_PATH.exists() else None
+
+if LLM:
+    LLM_NOTE = (
+        f'<b>Model output.</b> These three rewrites came from {LLM["model"]} through the Divyam '
+        f'endpoint on {LLM["generated_at"]}, with the key held outside this repo. The widget below '
+        'runs the rule version in your browser, so it still works when the key or the cap does not.'
+    )
+    LLM_EXAMPLES = "".join(
+        f'<div class="llm-ex"><div class="posting">{e["title"]} / {e["company"]} &middot; '
+        f'requirement line: {e["requirement_line"][:150]}</div>'
+        f'<div class="before">Before: {LLM["bullet"]}</div>'
+        f'<div class="after">Model rewrite: {e["after"]}</div></div>'
+        for e in LLM["examples"]
+    )
+else:
+    LLM_NOTE = (
+        '<b>This build runs the rule version in your browser, so it works with the model down.</b> '
+        'The model path is the same widget calling a proxy that holds the key as a secret with a hard '
+        'daily cap; when the cap is hit it returns this same rule output and says so. That proxy is the '
+        'next pass, not this one, and the page says which one produced the line.'
+    )
+    LLM_EXAMPLES = ""
+
 FINDINGS = [
     (
         "68.6%",
@@ -477,10 +502,8 @@ HTML = f"""<!doctype html>
     <p class="hint">Paste a bullet and pick a posting. The rewrite leads with what you did, keeps your numbers, and
     names the posting's own requirement words that your line already supports, so the line answers what the posting
     asks instead of describing your job.</p>
-    <div class="lane live" style="margin:0 0 14px"><span class="chip">recorded</span><b>This build runs the rule
-    version in your browser, so it works with the model down.</b> The model path is the same widget calling a proxy
-    that holds the key as a secret with a hard daily cap; when the cap is hit it returns this same rule output and says
-    so. That proxy is the next pass, not this one, and the page says which one produced the line.</div>
+    <div class="lane live" style="margin:0 0 14px"><span class="chip">recorded</span>{LLM_NOTE}</div>
+    {LLM_EXAMPLES}
     <label>Posting
       <select id="llm-job"></select>
     </label>
