@@ -7,7 +7,7 @@ The front door: all the research, every build, and the tools, on one static site
 ## What is on it
 
 1. **The number it opens on.** A fresher on hirist asks 6.1 LPA while the postings that want them publish a floor of
-   10.0, which is 3.9 lakh a year left on the table.
+   10.0, which is 3.9 lakh below the published floor.
 2. **The research.** Eight findings from the hirist MCP, each with its number, the caveat that belongs next to it, and
    the query that produced it.
 3. **Every build.** replyodds, hireproof, rejectme, sixtysecond, jobtruth, the ElevenLabs voice page, and the labs.
