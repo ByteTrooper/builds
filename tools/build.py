@@ -162,9 +162,12 @@ BUILDS = [
         "replyodds",
         f"{L}/replyodds/",
         "https://github.com/ByteTrooper/replyodds",
-        "What actually happens after you apply, measured across 1,413,004 applications on hirist: 18.2% ever get a "
-        "recruiter action, 1.6% get shortlisted, and 81.8% sit untouched. Plus the jobs with the most applicants, each "
-        "with its own funnel, and the pay band against what candidates ask.",
+        "What actually happens after you apply, measured across all 1,413,004 applications on hirist: 81.8% have had "
+        "no recruiter action since they were made, 18.2% got one, and 1.6% were shortlisted. Over the last twelve "
+        "months the never-opened share is higher, 85.6% of 779,569 applications, because a recent application has had "
+        "less time to be read. Of the 690 companies that took 300 or more applications in those twelve months, 90 "
+        "opened none of them. Plus the jobs with the most applicants, each with its own funnel, and the pay band "
+        "against what candidates ask.",
     ),
     (
         "hireproof",
