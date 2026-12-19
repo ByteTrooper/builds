@@ -656,6 +656,9 @@ HTML = f"""<!doctype html>
     .figs {{ gap:22px; }}
     .fig .l {{ max-width:none; }}
     .grid4 {{ grid-template-columns:1fr; gap:22px; }}
+    .calc-row {{ display:block; }}
+    .calc-row label {{ margin-bottom:16px; }}
+    select, input[type=number] {{ min-width:0; width:100%; max-width:100%; }}
     .audio-grid {{ grid-template-columns:1fr; }}
     .build .row {{ flex-direction:column; gap:6px; }}
   }}
