@@ -68,7 +68,7 @@ FINDINGS = [
         "Those postings average 98.4 applications and publish a 10.0 LPA floor; the average candidate asks 6.1. "
         "Another file's 96.5 mean covers only the 2,090 that publish a band, so this page uses 2,205; floor and top "
         "are computed over those 2,090. Expected CTC is self reported: 6.1 is what candidates say, not what they are "
-        "offered. At 9 or more years the gap is 0.1 LPA: a junior problem, not a market problem.",
+        "offered. The gap narrows with experience: 2.6 LPA at 6 to 8 years and 0.1 LPA at 9 plus.",
         "run_sql, postings and candidates by experience band, 2026-12-19T09:57:38Z",
         f"{L}/labs/junior.html",
         "pricing page",
@@ -125,8 +125,8 @@ BUILDS = [
      "the ones to skip, your edge, ghost index, career GPS, skill radar, remote edge. No backend, no model; the key "
      "stays in the tab."),
     ("replyodds", f"{L}/replyodds/", "https://github.com/ByteTrooper/replyodds",
-     "After you apply, across all 1,413,004 applications: 81.8% no recruiter action, 18.2% got one, 1.6% shortlisted. "
-     "Last twelve months: 85.6% of 779,569 unopened (recent ones had less time). Of 692 companies with 300 or more, "
+     "After you apply, across all 1,413,004 applications: 81.8% still marked Applied, no recruiter action recorded; 18.2% got one, 1.6% shortlisted. "
+     "Last twelve months: 85.6% of 787,378 still marked Applied, no recruiter action recorded (recent ones had less time). Of 692 companies with 300 or more, "
      "91 opened none; at 500 or more, 19 of 293. Counts move by one or two at the window edge. Plus top jobs with "
      "funnels, band vs ask."),
     ("hireproof", f"{L}/hireproof/", "https://github.com/ByteTrooper/hireproof",
@@ -612,13 +612,13 @@ HTML = f"""<!doctype html>
   <div class="eyebrow">hirist techground &middot; 19 December 2026</div>
   <h1>The fresher number nobody is asking for.</h1>
   <div class="figs">
-    <div class="fig"><div class="n">6.1</div><div class="l">lakh a year, what a fresher asks</div></div>
+    <div class="fig"><div class="n">6.1</div><div class="l">lakh, the average expected CTC of candidates with under a year</div></div>
     <div class="fig gap"><div class="n">3.9</div><div class="l">lakh below the published floor</div></div>
     <div class="fig"><div class="n">10.0</div><div class="l">lakh, the floor the postings publish</div></div>
   </div>
   <p class="lead">Under a year of experience, candidates ask 6.1 LPA. Their postings publish a 10.0 floor.</p>
-  <p class="sub">Nobody loses 3.9 lakh: the band is published but not reaching them. At 14 candidates per posting,
-  asking far under the floor reads as not understanding the role, a filter, not a discount.</p>
+  <p class="sub">Nobody loses 3.9 lakh here. On average, candidates ask below a floor the employer already published.
+  This data cannot tell us whether a low ask hurts.</p>
   <div class="cta">
     <a class="btn" href="https://bytetrooper.github.io/applywindow/">Open Apply Window</a>
     <a class="btn ghost" href="#research">Research</a>
@@ -644,7 +644,7 @@ HTML = f"""<!doctype html>
     <li><b>Candidate:</b> his own sixteen days of applications, from his mail.</li>
   </ul>
 
-  <h3 class="track">Nobody is shortlisting <span>Track 1 &middot; run_sql, get_job, 19 December 2026</span></h3>
+  <h3 class="track">Almost nobody is shortlisted: 1.6% of 1,413,004 applications <span>Track 1 &middot; run_sql, get_job, 19 December 2026</span></h3>
   <p class="sub foot">Seven platform-wide aggregates; the eighth is a 318-posting sample. Jobs, skills, salaries and
   outcomes are real hirist data; company, institute and person names are fictional, as returned. Only real names:
   jobtruth's four Lever boards.</p>
@@ -665,7 +665,7 @@ HTML = f"""<!doctype html>
   <p class="sub">Not built: feedback after a rejection. The employer holds the only evidence and has no reason to share it.</p>
   {apps_html()}
 
-  <div class="sechead" id="builds"><span class="no">03</span><h2>Nine repos</h2></div>
+  <div class="sechead" id="builds"><span class="no">02</span><h2>Eight builds</h2></div>
   <p class="sub">Public under <a href="https://github.com/ByteTrooper">ByteTrooper</a>, MIT: a live page, offline tests, a README saying what is real and what is mocked.</p>
   <div class="list">{''.join(build_card(*b) for b in BUILDS)}
   </div>
@@ -674,7 +674,7 @@ HTML = f"""<!doctype html>
   <div class="list">{''.join(build_card(*e) for e in EXTRA)}
   </div>
 
-  <div class="sechead" id="static"><span class="no">02</span><h2>Six tools, LLM down</h2></div>
+  <div class="sechead" id="static"><span class="no">03</span><h2>Six tools, LLM down</h2></div>
   <div class="lane static"><span class="chip">no key</span><b>No model, no API, no server.</b> Reads committed JSON; works with the LLM down, a key expired or wifi off.</div>
 
   <div class="runbar">
@@ -691,12 +691,12 @@ HTML = f"""<!doctype html>
         <select id="yrs">{''.join(f'<option value="{b["label"]}">{b["label"]}</option>' for b in BANDS)}
         </select>
       </label>
-      <label>Your current salary, LPA
+      <label>The salary you are asking for, LPA
         <input id="cur" type="number" min="0" step="0.5" value="6.1" inputmode="decimal">
       </label>
     </div>
     <div class="calc-out" id="out"></div>
-    <div class="meta">hirist MCP, 2026-12-19T09:57:38Z. Full table: <a href="{L}/labs/junior.html">pricing page</a>.</div>
+    <div class="meta">The floor is an average over 2,090 postings at this level, not this posting; check the posting you apply to. hirist MCP, 2026-12-19T09:57:38Z. Full table: <a href="{L}/labs/junior.html">pricing page</a>.</div>
   </div>
 
   <div class="tool">
@@ -835,7 +835,7 @@ HTML = f"""<!doctype html>
     job.value = 0; renderQ();
     var boxes = document.querySelectorAll('.ans');
     if (boxes[0]) boxes[0].value = 'I cut retrieval latency from 2.1s to 0.87s on a postgres query, with sql indexes and a before and after measurement.';
-    if (boxes[1]) boxes[1].value = 'I wrote a group by over the applications table, filtered on status, and found 12,575 postings nobody ever opened.';
+    if (boxes[1]) boxes[1].value = 'I wrote a group by over the applications table, filtered on status, and found 12,575 postings nobody has applied to.';
     score();
     tout.scrollIntoView({{ block: 'center', behavior: 'smooth' }});
   }});
