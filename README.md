@@ -27,9 +27,10 @@ The front door: all the research, every build, and the tools, on one static site
   reason.
 - **Fictional:** company, institute and person names in the hirist dataset. They are shown as they came back. The only
   real company names we hold anywhere are jobtruth's four Lever boards.
-- **Rule based, not a model:** the bullet rewrite in this build. It runs in the browser and needs no key. The model
-  path is the same widget calling a proxy that holds the key as a secret with a hard daily cap; that proxy is not in
-  this build, and the page says which path produced the line.
+- **Not on the site any more:** the model bullet rewrite. It was cut on 19 December after hirist's product head said
+  their filter is built to catch resumes tailored by AI, which is the wrong thing to pitch to the people who built the
+  filter. The keyword test in band one stays: it tells a candidate which of the posting's own words they never said and
+  does not invent experience.
 - **Not claimed:** that hirist hides pay. 96.6% of active postings publish a band.
 
 No key, token or secret is in this repo, any page, or any commit.
