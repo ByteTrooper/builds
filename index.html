@@ -124,16 +124,16 @@
     <a class="btn ghost" href="#live">The keyed tools</a>
   </div>
   <div class="band">
-    <b>Built to survive 6pm.</b> No model call in any page, no server, no key. Every number came from the hirist MCP
-    through a script run locally, was saved as JSON, and is rendered from that file. The key is not in this page, this
-    repo or any commit. With the LLM down, everything on the no-key band still opens and still shows the same numbers.
+    <b>Built to survive 6pm.</b> No model call in any of the six no-key tools, no server, no key. Every number came
+    from the hirist MCP through a script run locally, was saved as JSON, and is rendered from that file. The key is not
+    in this page, this repo or any commit. The two keyed tools fall back to a recorded result and label it as recorded,
+    so a judge never sees an error when the LLM is down.
   </div>
 
   <h2 id="research"><span class="kicker">The research</span>What the data actually says</h2>
   <p class="sub">Eight findings, each with its number, the caveat that belongs next to the number, and the query that
-  produced it. The findings come from run_sql aggregates over the hirist platform on 19 December 2026: 95,715 active
-  postings, 1,413,004 applications and 100,000 candidate profiles. One finding is not an aggregate, and its card says
-  so: the notice block is a 318-posting sample in one role and one city, read one posting at a time. <b>Jobs, skills, salaries and application outcomes are real hirist data.
+  produced it. Seven of these are platform-wide aggregates over 95,715 postings, 1,413,004 applications and 100,000
+  candidate profiles, pulled on 19 December 2026. The eighth is a 318-posting read and is labelled as a sample. <b>Jobs, skills, salaries and application outcomes are real hirist data.
   Company, institute and person names in that dataset are fictional</b> and are shown as they came back. The only real
   company names we hold are jobtruth's four Lever boards.</p>
   <div class="findings">
@@ -141,8 +141,8 @@
       <div class="num">68.6%</div>
       <div>
         <div class="claim">of the 5,472 companies that received applications, 3,756 never shortlisted anyone</div>
-        <div class="caveat">Another 668 moved under 1%, so four out of five companies with a queue moved almost nobody. Read the bands, not the headline: 80.2% of the 1,823 companies that took 50 to 99 applications shortlisted nobody, against 27.8% of the 36 that took 2,000 or more. Volume here tracks the kind of employer, not the quality of the queue, and the threshold behind each band is in the query.</div>
-        <div class="src">run_sql, companies grouped by application volume, pulled 2026-12-19T09:48:09Z &middot; <a href="https://bytetrooper.github.io/replyodds/">see the card on replyodds</a></div>
+        <div class="caveat">4,424 shortlisted fewer than one percent, and the 3,756 above never moved one person at all. Read the bands, not the headline: 80.2% of the 1,823 companies that took 50 to 99 applications shortlisted nobody, against 27.8% of the 36 that took 2,000 or more. Volume here tracks the kind of employer, not the quality of the queue, and the threshold behind each band is in the query.</div>
+        <div class="src">run_sql, companies grouped by application volume, committed in replyodds/fixtures/hirist.json under company_shortlists, pulled 2026-12-19T09:48:09Z &middot; <a href="https://bytetrooper.github.io/replyodds/">see the card on replyodds</a></div>
       </div>
     </div>
     <div class="finding">
@@ -311,7 +311,7 @@
     </a>
   </div>
 
-  <h2 id="live"><span class="kicker">Band two</span>Two tools that use our keys</h2>
+  <h2 id="live"><span class="kicker">Band two</span>Two more tools, numbered 3 and 4 of four</h2>
   <div class="lane live"><span class="chip">needs a connection</span><b>These are the only things on the site that call
   out.</b> They need the network and they need a key, so they sit behind a proxy that holds the key as a secret and
   caps calls per day and per address. Every one of them falls back to a recorded result when the cap is hit, so a judge
