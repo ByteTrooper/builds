@@ -196,6 +196,36 @@ EXTRA = [
     ),
 ]
 
+SURVEY = [
+    ("Test Me On The Real Job", 6),
+    ("ReplyOdds", 4),
+    ("GhostCheck", 4),
+    ("The One-Line Fix", 4),
+    ("RejectMe", 3),
+    ("HireProof", 3),
+    ("JobTruth", 3),
+    ("SixtySecond", 3),
+    ("Fit Without The Title", 0),
+    ("Counter-Offer Card", 0),
+]
+SURVEY_N = 11
+
+QUOTES = [
+    ("P", "Round-by-round signal tracker: what each stage actually tests (coding vs. system design vs. product sense) "
+          "and the exact prep gap that caused rejections in past loops.", True),
+    ("no name given",
+     "Sometimes, even after preparing well and performing confidently in an interview, I still get rejected. This makes "
+     "me question whether I actually performed poorly or whether the company overlooked my potential. What if I had an "
+     "interview performance score backed by evidence from my actual answers? I could confidently share that report with "
+     "others and have something objective to support my experience instead of silently blaming myself.", True),
+    ("S", "Auto follow up, trackboard for all my own application it's statuses.", False),
+    ("V", "Know more about the company kind of one.", False),
+    ("no name given", "Psychology analysis of recruiter and candidate.", False),
+]
+
+APPS_PATH = ROOT / "data/applications.json"
+APPS = json.loads(APPS_PATH.read_text()) if APPS_PATH.exists() else None
+
 STATIC_LINKS = [
     (
         "Who actually answers",
@@ -221,6 +251,53 @@ STATIC_LINKS = [
         "zero applications.",
     ),
 ]
+
+
+def survey_html():
+    rows = []
+    for name, n in SURVEY:
+        pct = round(100.0 * n / SURVEY_N, 1)
+        width = max(pct, 0.6)
+        rows.append(
+            f'<div class="srow"><div class="sname">{name}</div>'
+            f'<div class="sbar"><i style="width:{width}%"></i></div>'
+            f'<div class="snum">{n} of {SURVEY_N} &middot; {pct:g}%</div></div>'
+        )
+    return "".join(rows)
+
+
+def quotes_html():
+    out = []
+    for who, text, post in QUOTES:
+        tag = '<span class="qtag">after a rejection</span>' if post else ""
+        out.append(f'<div class="quote"><div class="qtext">"{text}"</div>'
+                   f'<div class="qwho">{who} {tag}</div></div>')
+    return "".join(out)
+
+
+def apps_html():
+    if not APPS:
+        return ""
+    rows = "".join(
+        f'<div class="cell"><div class="n">{r["count"]}</div><div class="l">{r["label"]}</div></div>'
+        for r in APPS["counts"]
+    )
+    portal = ""
+    if APPS.get("by_portal"):
+        prow = "".join(
+            f'<tr><td>{r["portal"]}</td><td class="money">{r["applied"]}</td>'
+            f'<td class="money">{r["rejected"]}</td><td class="money">{r["moved"]}</td>'
+            f'<td class="money">{r["silent"]}</td></tr>'
+            for r in APPS["by_portal"]
+        )
+        portal = (f'<table><thead><tr><th>portal</th><th>applications</th><th>rejections</th>'
+                  f'<th>test, call or round one</th><th>nothing back</th></tr></thead><tbody>{prow}</tbody></table>')
+    return f"""
+  <h2 id="mine"><span class="kicker">What happened to his own applications</span>{APPS["headline"]}</h2>
+  <p class="sub">{APPS["method"]}</p>
+  <div class="calc-grid">{rows}</div>
+  {portal}
+  <p class="sub" style="margin-top:12px">{APPS["caveat"]}</p>"""
 
 
 def finding_html(num, claim, caveat, src, href, label):
@@ -349,6 +426,24 @@ HTML = f"""<!doctype html>
   .toolcard .tname {{ font-size:16px; font-weight:600; color:var(--text); }}
   .toolcard .ttext {{ margin-top:6px; color:var(--muted); font-size:13.5px; }}
   .toolcard .tgo {{ margin-top:10px; font:11px/1 ui-monospace,Menlo,monospace; color:var(--accent); }}
+  .survey {{ margin-top:14px; display:grid; gap:8px; }}
+  .srow {{ display:grid; grid-template-columns:200px 1fr 130px; gap:12px; align-items:center; }}
+  .sname {{ font-size:13.5px; color:#cfd8e3; }}
+  .sbar {{ height:14px; background:#0d1117; border:1px solid var(--line); border-radius:4px; overflow:hidden; }}
+  .sbar i {{ display:block; height:100%; background:linear-gradient(90deg,#1f6feb,#58a6ff); }}
+  .snum {{ font:11.5px/1.4 ui-monospace,Menlo,monospace; color:#7d8899; text-align:right; }}
+  .quotes {{ margin-top:14px; display:grid; gap:10px; }}
+  .quote {{ border:1px solid var(--line); background:var(--panel); border-left:3px solid #1f6feb;
+            border-radius:9px; padding:12px 14px; }}
+  .quote .qtext {{ font-size:14px; color:#dfe7ef; }}
+  .quote .qwho {{ margin-top:6px; font:11.5px/1.4 ui-monospace,Menlo,monospace; color:#7d8899; }}
+  .qtag {{ display:inline-block; margin-left:8px; padding:2px 6px; border-radius:4px;
+           background:#10251a; border:1px solid #1c4429; color:var(--green); font-size:10px;
+           letter-spacing:.08em; text-transform:uppercase; }}
+  table {{ width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }}
+  th, td {{ text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }}
+  th {{ font:600 11px/1.4 ui-monospace,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:#7d8899; }}
+  td.money {{ font-family:ui-monospace,Menlo,monospace; }}
   audio {{ width:100%; margin-top:8px; }}
   .audio-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:14px; }}
   .audio-cell {{ border:1px solid var(--line); background:#0d1117; border-radius:9px; padding:12px 14px; }}
@@ -397,6 +492,21 @@ HTML = f"""<!doctype html>
   today, in conversation, that other platforms pull job listings off the web rather than from employers, so the
   postings a candidate compares are not always real openings. That is his claim about the market, not one of our
   findings, and it is the reason a candidate-side tool belongs on hirist's own data.</p>
+
+  <h2 id="friends"><span class="kicker">What his friends said</span>Eleven people he asked before we built anything</h2>
+  <p class="sub">He sent one question to friends and classmates: which of these would you actually use, pick up to three.
+  Eleven answered. Two ticked four anyway, which is its own kind of answer.</p>
+  <div class="survey">{survey_html()}
+  </div>
+  <p class="sub">Test Me On The Real Job is the only idea more than half of them picked, and two ideas got nothing at
+  all. The free text is where the surprise is: what people asked for most was something after the rejection, not
+  something before the application.</p>
+  <div class="quotes">{quotes_html()}
+  </div>
+  <p class="sub">That is the one thing they asked for that we have not built: feedback after a rejection, in any form.
+  It is also the hardest, because the employer holds the only evidence and has no reason to share it. Everything else
+  on this page is what we could build without asking an employer for anything.</p>
+  {apps_html()}
 
   <h2><span class="kicker">The builds</span>What we made from it</h2>
   <p class="sub">Each one is a public repo under <a href="https://github.com/ByteTrooper" style="color:var(--accent)">ByteTrooper</a>,

@@ -94,6 +94,24 @@
   .toolcard .tname { font-size:16px; font-weight:600; color:var(--text); }
   .toolcard .ttext { margin-top:6px; color:var(--muted); font-size:13.5px; }
   .toolcard .tgo { margin-top:10px; font:11px/1 ui-monospace,Menlo,monospace; color:var(--accent); }
+  .survey { margin-top:14px; display:grid; gap:8px; }
+  .srow { display:grid; grid-template-columns:200px 1fr 130px; gap:12px; align-items:center; }
+  .sname { font-size:13.5px; color:#cfd8e3; }
+  .sbar { height:14px; background:#0d1117; border:1px solid var(--line); border-radius:4px; overflow:hidden; }
+  .sbar i { display:block; height:100%; background:linear-gradient(90deg,#1f6feb,#58a6ff); }
+  .snum { font:11.5px/1.4 ui-monospace,Menlo,monospace; color:#7d8899; text-align:right; }
+  .quotes { margin-top:14px; display:grid; gap:10px; }
+  .quote { border:1px solid var(--line); background:var(--panel); border-left:3px solid #1f6feb;
+            border-radius:9px; padding:12px 14px; }
+  .quote .qtext { font-size:14px; color:#dfe7ef; }
+  .quote .qwho { margin-top:6px; font:11.5px/1.4 ui-monospace,Menlo,monospace; color:#7d8899; }
+  .qtag { display:inline-block; margin-left:8px; padding:2px 6px; border-radius:4px;
+           background:#10251a; border:1px solid #1c4429; color:var(--green); font-size:10px;
+           letter-spacing:.08em; text-transform:uppercase; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+  th { font:600 11px/1.4 ui-monospace,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:#7d8899; }
+  td.money { font-family:ui-monospace,Menlo,monospace; }
   audio { width:100%; margin-top:8px; }
   .audio-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:14px; }
   .audio-cell { border:1px solid var(--line); background:#0d1117; border-radius:9px; padding:12px 14px; }
@@ -206,6 +224,21 @@
   today, in conversation, that other platforms pull job listings off the web rather than from employers, so the
   postings a candidate compares are not always real openings. That is his claim about the market, not one of our
   findings, and it is the reason a candidate-side tool belongs on hirist's own data.</p>
+
+  <h2 id="friends"><span class="kicker">What his friends said</span>Eleven people he asked before we built anything</h2>
+  <p class="sub">He sent one question to friends and classmates: which of these would you actually use, pick up to three.
+  Eleven answered. Two ticked four anyway, which is its own kind of answer.</p>
+  <div class="survey"><div class="srow"><div class="sname">Test Me On The Real Job</div><div class="sbar"><i style="width:54.5%"></i></div><div class="snum">6 of 11 &middot; 54.5%</div></div><div class="srow"><div class="sname">ReplyOdds</div><div class="sbar"><i style="width:36.4%"></i></div><div class="snum">4 of 11 &middot; 36.4%</div></div><div class="srow"><div class="sname">GhostCheck</div><div class="sbar"><i style="width:36.4%"></i></div><div class="snum">4 of 11 &middot; 36.4%</div></div><div class="srow"><div class="sname">The One-Line Fix</div><div class="sbar"><i style="width:36.4%"></i></div><div class="snum">4 of 11 &middot; 36.4%</div></div><div class="srow"><div class="sname">RejectMe</div><div class="sbar"><i style="width:27.3%"></i></div><div class="snum">3 of 11 &middot; 27.3%</div></div><div class="srow"><div class="sname">HireProof</div><div class="sbar"><i style="width:27.3%"></i></div><div class="snum">3 of 11 &middot; 27.3%</div></div><div class="srow"><div class="sname">JobTruth</div><div class="sbar"><i style="width:27.3%"></i></div><div class="snum">3 of 11 &middot; 27.3%</div></div><div class="srow"><div class="sname">SixtySecond</div><div class="sbar"><i style="width:27.3%"></i></div><div class="snum">3 of 11 &middot; 27.3%</div></div><div class="srow"><div class="sname">Fit Without The Title</div><div class="sbar"><i style="width:0.6%"></i></div><div class="snum">0 of 11 &middot; 0%</div></div><div class="srow"><div class="sname">Counter-Offer Card</div><div class="sbar"><i style="width:0.6%"></i></div><div class="snum">0 of 11 &middot; 0%</div></div>
+  </div>
+  <p class="sub">Test Me On The Real Job is the only idea more than half of them picked, and two ideas got nothing at
+  all. The free text is where the surprise is: what people asked for most was something after the rejection, not
+  something before the application.</p>
+  <div class="quotes"><div class="quote"><div class="qtext">"Round-by-round signal tracker: what each stage actually tests (coding vs. system design vs. product sense) and the exact prep gap that caused rejections in past loops."</div><div class="qwho">P <span class="qtag">after a rejection</span></div></div><div class="quote"><div class="qtext">"Sometimes, even after preparing well and performing confidently in an interview, I still get rejected. This makes me question whether I actually performed poorly or whether the company overlooked my potential. What if I had an interview performance score backed by evidence from my actual answers? I could confidently share that report with others and have something objective to support my experience instead of silently blaming myself."</div><div class="qwho">no name given <span class="qtag">after a rejection</span></div></div><div class="quote"><div class="qtext">"Auto follow up, trackboard for all my own application it's statuses."</div><div class="qwho">S </div></div><div class="quote"><div class="qtext">"Know more about the company kind of one."</div><div class="qwho">V </div></div><div class="quote"><div class="qtext">"Psychology analysis of recruiter and candidate."</div><div class="qwho">no name given </div></div>
+  </div>
+  <p class="sub">That is the one thing they asked for that we have not built: feedback after a rejection, in any form.
+  It is also the hardest, because the employer holds the only evidence and has no reason to share it. Everything else
+  on this page is what we could build without asking an employer for anything.</p>
+  
 
   <h2><span class="kicker">The builds</span>What we made from it</h2>
   <p class="sub">Each one is a public repo under <a href="https://github.com/ByteTrooper" style="color:var(--accent)">ByteTrooper</a>,
