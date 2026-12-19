@@ -255,6 +255,30 @@ CHART_DIST = svg_bars([("median", 4), ("mean", 11.65), ("90th percentile", 25),
                        ("99th percentile", 116)], unit=" apps", fmt=lambda v: f"{v:g}")
 CHART_BANDS = svg_pairs([("0 to 1", 10.0, 6.1), ("2 to 3", 12.7, 9.5), ("4 to 5", 16.6, 13.7),
                          ("6 to 8", 23.1, 20.5), ("9 or more", 35.1, 35.0)])
+def svg_hero_bands(w=480, rowh=38, labelw=74):
+    items = [("0 to 1", 10.0, 6.1), ("2 to 3", 12.7, 9.5), ("4 to 5", 16.6, 13.7),
+             ("6 to 8", 23.1, 20.5), ("9 or more", 35.1, 35.0)]
+    mx = 35.1
+    h = rowh * len(items) + 32
+    out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img">']
+    out.append('<rect x="0" y="0" width="9" height="8" rx="2" class="svg-bar"/>'
+               '<text x="14" y="8" class="svg-lab">floor the posting publishes</text>')
+    out.append('<rect x="206" y="0" width="9" height="8" rx="2" class="svg-bar2"/>'
+               '<text x="220" y="8" class="svg-lab">the average ask</text>')
+    for i, (lab, fl, ask) in enumerate(items):
+        y = i * rowh + 22
+        bw = max(2, round((w - labelw - 86) * fl / mx))
+        bw2 = max(2, round((w - labelw - 86) * ask / mx))
+        out.append(f'<text x="0" y="{y+17}" class="svg-lab">{esc(lab)}</text>')
+        out.append(f'<rect x="{labelw}" y="{y+4}" width="{bw}" height="10" rx="3" class="svg-bar"/>')
+        out.append(f'<rect x="{labelw}" y="{y+16}" width="{bw2}" height="10" rx="3" class="svg-bar2"/>')
+        out.append(f'<text x="{labelw+max(bw,bw2)+8}" y="{y+18}" class="svg-val">{fl:g} / {ask:g}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+HERO_BANDS = svg_hero_bands()
+
 CHART_QUEUE = svg_bars([("0 to 1 yrs", 14.42), ("2 to 3", 1.24), ("4 to 5", 0.59),
                         ("6 to 8", 0.39), ("9 or more", 1.08)], fmt=lambda v: f"{v:g}")
 
@@ -430,11 +454,12 @@ HTML = f"""<!doctype html>
                   position:relative; padding:28px 0 56px; }}
   .hero-grid {{ display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:clamp(20px,4vw,54px);
                 align-items:center; }}
-  .hl {{ font:800 clamp(1.55rem,3vw,2.4rem)/1.14 ui-monospace,Menlo,monospace; letter-spacing:-.03em;
-         margin:0; color:#f4f8fc; max-width:20ch; }}
-  .hero-screen .figs {{ margin-top:26px; }}
+  .hl {{ font:800 clamp(1.3rem,2.2vw,1.85rem)/1.22 ui-monospace,Menlo,monospace; letter-spacing:-.02em;
+         margin:0; color:#f4f8fc; max-width:28ch; }}
+  .hero-screen .figs {{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:24px; }}
+  .hero-screen .fig .l {{ max-width:none; font-size:.6rem; letter-spacing:.07em; }}
   .hero-screen .cta {{ margin-top:24px; }}
-  .caveat-line {{ color:var(--muted); font-size:.92rem; line-height:1.55; margin:18px 0 0; max-width:520px; }}
+  .caveat-line {{ color:var(--muted); font-size:.85rem; line-height:1.5; margin:16px 0 0; max-width:520px; }}
   .chartcard {{ margin:0; border:1px solid var(--line); border-radius:12px; background:#0a0e14;
                 padding:16px 16px 10px; }}
   .chartcard .cap {{ margin:0 0 12px; font:.68rem/1.5 ui-monospace,Menlo,monospace; letter-spacing:.08em;
@@ -658,7 +683,7 @@ HTML = f"""<!doctype html>
       </div>
       <figure class="chartcard">
         <div class="cap">hirist MCP, 19 December 2026 &middot; published floor against the average ask, by years of experience</div>
-        {CHART_BANDS}
+        {HERO_BANDS}
         <div class="foot">92,483 postings that disclose a band. The gap narrows from 3.9 lakh under a year to 0.1 at 9 or more.</div>
       </figure>
     </div>

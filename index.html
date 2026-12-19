@@ -38,11 +38,12 @@
                   position:relative; padding:28px 0 56px; }
   .hero-grid { display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:clamp(20px,4vw,54px);
                 align-items:center; }
-  .hl { font:800 clamp(1.55rem,3vw,2.4rem)/1.14 ui-monospace,Menlo,monospace; letter-spacing:-.03em;
-         margin:0; color:#f4f8fc; max-width:20ch; }
-  .hero-screen .figs { margin-top:26px; }
+  .hl { font:800 clamp(1.3rem,2.2vw,1.85rem)/1.22 ui-monospace,Menlo,monospace; letter-spacing:-.02em;
+         margin:0; color:#f4f8fc; max-width:28ch; }
+  .hero-screen .figs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:24px; }
+  .hero-screen .fig .l { max-width:none; font-size:.6rem; letter-spacing:.07em; }
   .hero-screen .cta { margin-top:24px; }
-  .caveat-line { color:var(--muted); font-size:.92rem; line-height:1.55; margin:18px 0 0; max-width:520px; }
+  .caveat-line { color:var(--muted); font-size:.85rem; line-height:1.5; margin:16px 0 0; max-width:520px; }
   .chartcard { margin:0; border:1px solid var(--line); border-radius:12px; background:#0a0e14;
                 padding:16px 16px 10px; }
   .chartcard .cap { margin:0 0 12px; font:.68rem/1.5 ui-monospace,Menlo,monospace; letter-spacing:.08em;
@@ -266,7 +267,7 @@
       </div>
       <figure class="chartcard">
         <div class="cap">hirist MCP, 19 December 2026 &middot; published floor against the average ask, by years of experience</div>
-        <svg viewBox="0 0 640 272" width="100%" height="272" role="img"><rect x="170" y="2" width="10" height="8" rx="2" class="svg-bar"/><text x="186" y="10" class="svg-lab">published floor</text><rect x="300" y="2" width="10" height="8" rx="2" class="svg-bar2"/><text x="316" y="10" class="svg-lab">average ask</text><text x="0" y="30" class="svg-lab">0 to 1</text><rect x="170" y="20" width="111" height="11" rx="3" class="svg-bar"/><rect x="170" y="33" width="68" height="11" rx="3" class="svg-bar2"/><text x="289" y="36" class="svg-val">10 / 6.1</text><text x="0" y="80" class="svg-lab">2 to 3</text><rect x="170" y="70" width="141" height="11" rx="3" class="svg-bar"/><rect x="170" y="83" width="106" height="11" rx="3" class="svg-bar2"/><text x="319" y="86" class="svg-val">12.7 / 9.5</text><text x="0" y="130" class="svg-lab">4 to 5</text><rect x="170" y="120" width="184" height="11" rx="3" class="svg-bar"/><rect x="170" y="133" width="152" height="11" rx="3" class="svg-bar2"/><text x="362" y="136" class="svg-val">16.6 / 13.7</text><text x="0" y="180" class="svg-lab">6 to 8</text><rect x="170" y="170" width="257" height="11" rx="3" class="svg-bar"/><rect x="170" y="183" width="228" height="11" rx="3" class="svg-bar2"/><text x="435" y="186" class="svg-val">23.1 / 20.5</text><text x="0" y="230" class="svg-lab">9 or more</text><rect x="170" y="220" width="390" height="11" rx="3" class="svg-bar"/><rect x="170" y="233" width="389" height="11" rx="3" class="svg-bar2"/><text x="568" y="236" class="svg-val">35.1 / 35</text></svg>
+        <svg viewBox="0 0 480 222" width="100%" height="222" role="img"><rect x="0" y="0" width="9" height="8" rx="2" class="svg-bar"/><text x="14" y="8" class="svg-lab">floor the posting publishes</text><rect x="206" y="0" width="9" height="8" rx="2" class="svg-bar2"/><text x="220" y="8" class="svg-lab">the average ask</text><text x="0" y="39" class="svg-lab">0 to 1</text><rect x="74" y="26" width="91" height="10" rx="3" class="svg-bar"/><rect x="74" y="38" width="56" height="10" rx="3" class="svg-bar2"/><text x="173" y="40" class="svg-val">10 / 6.1</text><text x="0" y="77" class="svg-lab">2 to 3</text><rect x="74" y="64" width="116" height="10" rx="3" class="svg-bar"/><rect x="74" y="76" width="87" height="10" rx="3" class="svg-bar2"/><text x="198" y="78" class="svg-val">12.7 / 9.5</text><text x="0" y="115" class="svg-lab">4 to 5</text><rect x="74" y="102" width="151" height="10" rx="3" class="svg-bar"/><rect x="74" y="114" width="125" height="10" rx="3" class="svg-bar2"/><text x="233" y="116" class="svg-val">16.6 / 13.7</text><text x="0" y="153" class="svg-lab">6 to 8</text><rect x="74" y="140" width="211" height="10" rx="3" class="svg-bar"/><rect x="74" y="152" width="187" height="10" rx="3" class="svg-bar2"/><text x="293" y="154" class="svg-val">23.1 / 20.5</text><text x="0" y="191" class="svg-lab">9 or more</text><rect x="74" y="178" width="320" height="10" rx="3" class="svg-bar"/><rect x="74" y="190" width="319" height="10" rx="3" class="svg-bar2"/><text x="402" y="192" class="svg-val">35.1 / 35</text></svg>
         <div class="foot">92,483 postings that disclose a band. The gap narrows from 3.9 lakh under a year to 0.1 at 9 or more.</div>
       </figure>
     </div>
