@@ -419,12 +419,12 @@ HTML = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Builds | Harshith C</title>
-<meta property="og:title" content="A fresher asks 6.1 LPA. The postings that want them publish a floor of 10.">
-<meta property="og:description" content="Every finding we pulled out of the hirist platform in one afternoon, every build we made from it, and six tools that need no key at all.">
+<title>Almost nobody is shortlisted: 1.6% of 1,413,004 applications</title>
+<meta property="og:title" content="Almost nobody is shortlisted: 1.6% of 1,413,004 applications">
+<meta property="og:description" content="1.6% of 1,413,004 real hirist applications were shortlisted. The findings, the builds and six tools that need no key.">
 <meta property="og:url" content="{L}/builds/">
 <meta name="twitter:card" content="summary">
-<meta name="description" content="The hiring problem, measured: 1,413,004 real applications, 95,715 postings, and the tools built on them. No key needed for the tools.">
+<meta name="description" content="Almost nobody is shortlisted: 1.6% of 1,413,004 real applications. The findings, the builds and six tools that need no key.">
 <style>
   :root {{ --bg:#08090b; --panel:#0e1116; --panel-2:#131820; --line:#1d232d; --text:#eef2f6;
           --muted:#a7b1bd; --accent:#4c8dff; --green:var(--accent); --amber:var(--muted); }}
@@ -448,6 +448,7 @@ HTML = f"""<!doctype html>
              color:var(--accent); }}
   h1 {{ font-size:clamp(2.2rem,5.4vw,3.4rem); line-height:1.04; letter-spacing:-.03em; margin:18px 0 0; }}
   h2 {{ font-size:clamp(1.55rem,3.2vw,2.4rem); line-height:1.12; letter-spacing:-.022em; margin:0; }}
+  h2.lead-h {{ font-size:clamp(1.7rem,3.6vw,2.5rem); line-height:1.06; letter-spacing:-.03em; margin:18px 0 0; }}
   h3 {{ font-size:1.15rem; line-height:1.3; letter-spacing:-.01em; margin:0 0 6px; }}
 
   /* hero figures */
@@ -455,12 +456,13 @@ HTML = f"""<!doctype html>
                   position:relative; padding:20px 0 22px; }}
   .hero-grid {{ margin-block:auto; display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:clamp(20px,4vw,54px);
                 align-items:center; }}
-  .hl {{ font:800 clamp(1.3rem,2.2vw,1.85rem)/1.22 ui-monospace,Menlo,monospace; letter-spacing:-.02em;
-         margin:0; color:#f4f8fc; max-width:28ch; }}
+  .hl {{ font:800 clamp(1.15rem,1.85vw,1.6rem)/1.26 ui-monospace,Menlo,monospace; letter-spacing:-.02em;
+         margin:0; color:#f4f8fc; max-width:30ch; }}
+  .setup {{ margin:14px 0 0; font-size:.95rem; line-height:1.5; color:#cfdae6; max-width:520px; }}
   .hero-screen .figs {{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:24px; }}
   .hero-screen .fig .l {{ max-width:none; font-size:.6rem; letter-spacing:.07em; }}
   .hero-screen .cta {{ margin-top:24px; }}
-  .caveat-line {{ color:var(--muted); font-size:.85rem; line-height:1.5; margin:16px 0 0; max-width:520px; }}
+  .caveat-line {{ color:var(--muted); font-size:.8rem; line-height:1.5; margin:10px 0 0; max-width:520px; }}
   .chartcard {{ margin:0; border:1px solid var(--line); border-radius:12px; background:#0a0e14;
                 padding:16px 16px 10px; }}
   .chartcard .cap {{ margin:0 0 12px; font:.68rem/1.5 ui-monospace,Menlo,monospace; letter-spacing:.08em;
@@ -477,7 +479,9 @@ HTML = f"""<!doctype html>
           text-transform:uppercase; color:#6f7b8a; }}
   @media (max-width:900px) {{ .hero-grid {{ grid-template-columns:1fr; gap:20px; }} .hl {{ max-width:none; }} }}
   @media (max-width:700px) {{ .hero-screen {{ min-height:calc(100svh - 92px); padding:12px 0 18px; }}
-      .hero-screen .chart svg {{ height:auto; max-height:180px; }} .hl {{ font-size:1.45rem; }}
+      .hero-screen .chart svg {{ height:auto; max-height:150px; }} .hl {{ font-size:1.12rem; }}
+      .chartcard .cap, .chartcard .foot {{ font-size:.6rem; }} .chartcard {{ padding:12px 12px 8px; }}
+      .setup {{ font-size:.88rem; margin-top:10px; }}
       .hero-screen .figs {{ margin-top:18px; }} .caveat-line {{ font-size:.86rem; }} }}
   .figs {{ display:flex; align-items:flex-end; gap:clamp(18px,5vw,56px); flex-wrap:wrap; margin:34px 0 6px; }}
   .fig .n {{ font:800 clamp(2.6rem,8vw,4rem)/.92 ui-monospace,Menlo,monospace; letter-spacing:-.045em; }}
@@ -694,12 +698,13 @@ HTML = f"""<!doctype html>
   <section class="hero-screen">
     <div class="hero-grid">
       <div>
-        <p class="hl">Hirist already knows what happens to every application. Nobody shows the candidate.</p>
+        <h1 class="hl">Almost nobody is shortlisted: 1.6% of 1,413,004 applications</h1>
         <div class="figs">
           <div class="fig"><div class="n" data-count="6.1">6.1</div><div class="l">lakh, the average expected CTC of candidates with under a year</div></div>
           <div class="fig gap"><div class="n" data-count="3.9">3.9</div><div class="l">lakh below the published floor</div></div>
           <div class="fig"><div class="n" data-count="10.0">10.0</div><div class="l">lakh, the floor the postings publish</div></div>
         </div>
+        <p class="setup">Hirist already knows what happens to every application. Nobody shows the candidate.</p>
         <p class="caveat-line">The 3.9 is a gap, not a loss: on average candidates ask below a floor the employer already
         published, and this data cannot tell us whether a low ask hurts.</p>
         <div class="cta">
@@ -717,7 +722,7 @@ HTML = f"""<!doctype html>
   </section>
 
   <div class="eyebrow">hirist techground &middot; 19 December 2026</div>
-  <h1>The fresher number nobody is asking for.</h1>
+  <h2 class="lead-h">The fresher number nobody is asking for.</h2>
   <p class="lead">Under a year of experience, candidates ask 6.1 LPA. Their postings publish a 10.0 floor.</p>
   <p class="sub">Nobody loses 3.9 lakh here. On average, candidates ask below a floor the employer already published.
   This data cannot tell us whether a low ask hurts.</p>
