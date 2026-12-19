@@ -49,18 +49,22 @@
   .hl { font:800 clamp(1.15rem,1.85vw,1.6rem)/1.26 ui-monospace,Menlo,monospace; letter-spacing:-.02em;
          margin:0; color:#f4f8fc; max-width:30ch; }
   .setup { margin:14px 0 0; font-size:.95rem; line-height:1.5; color:#cfdae6; max-width:520px; }
-  .hero-screen .figs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:24px; }
-  .hero-screen .fig .l { max-width:none; font-size:.6rem; letter-spacing:.07em; }
+  .hero-screen .figs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,3vw,36px);
+                       margin-top:24px; align-items:start; }
+  .hero-screen .fig { min-width:0; }
+  .hero-screen .fig .l { max-width:none; font-size:.6rem; letter-spacing:.07em; line-height:1.45;
+                          overflow-wrap:break-word; }
+  .hero-screen .fig .n { white-space:nowrap; }
   .hero-screen .fig .n { font-size:clamp(1.5rem,3vw,2.3rem); letter-spacing:-.05em; }
   .hero-screen .cta { margin-top:24px; }
   .say.invalid { border-left-color:#f0b45a; color:#f3d9b0; }
   .caveat-line { color:var(--muted); font-size:.8rem; line-height:1.5; margin:10px 0 0; max-width:520px; }
   .chartcard { margin:0; border:1px solid var(--line); border-radius:12px; background:#0a0e14;
-                padding:16px 16px 10px; }
-  .chartcard .cap { margin:0 0 12px; font:.68rem/1.5 ui-monospace,Menlo,monospace; letter-spacing:.08em;
+                padding:18px 18px 16px; }
+  .chartcard .cap { margin:0 0 16px; font:.68rem/1.5 ui-monospace,Menlo,monospace; letter-spacing:.08em;
                      text-transform:uppercase; color:#6f7b8a; }
   .chartcard .chart { margin:0; max-width:none; }
-  .chartcard .foot { margin:10px 0 0; font:.68rem/1.5 ui-monospace,Menlo,monospace; color:#5f6b7a; }
+  .chartcard .foot { margin:16px 0 0; font:.68rem/1.5 ui-monospace,Menlo,monospace; color:#5f6b7a; }
   .hero-screen .chart svg rect.svg-bar, .hero-screen .chart svg rect.svg-bar2 {
       transform-box:fill-box; transform-origin:left center;
       animation:grow .85s cubic-bezier(.2,.85,.25,1) both; }
@@ -75,10 +79,11 @@
       .chartcard .cap, .chartcard .foot { font-size:.6rem; } .chartcard { padding:12px 12px 8px; }
       .setup { font-size:.88rem; margin-top:10px; }
       .hero-screen .fig .n { font-size:1.45rem; } .hero-screen .fig .l { font-size:.55rem; }
+      .hero-screen .figs { gap:14px; } .chartcard { padding:14px 14px 12px; }
       .hero-screen .figs { margin-top:18px; } .caveat-line { font-size:.86rem; } }
   .figs { display:flex; align-items:flex-end; gap:clamp(18px,5vw,56px); flex-wrap:wrap; margin:34px 0 6px; }
   .fig .n { font:800 clamp(2.6rem,8vw,4rem)/.92 ui-monospace,Menlo,monospace; letter-spacing:-.045em; }
-  .fig .l { margin-top:10px; font:600 .72rem/1.35 ui-monospace,Menlo,monospace; letter-spacing:.1em;
+  .fig .l { overflow-wrap:break-word; margin-top:10px; font:600 .72rem/1.35 ui-monospace,Menlo,monospace; letter-spacing:.1em;
             text-transform:uppercase; color:var(--muted); max-width:170px; }
   .fig.gap .n { color:var(--accent); }
   .fig.gap .l { color:#8fb6ff; }
