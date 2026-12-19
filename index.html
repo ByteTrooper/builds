@@ -16,6 +16,9 @@
              text-transform:uppercase; color:var(--accent); }
   h1 { font-size:36px; line-height:1.12; margin:16px 0 12px; letter-spacing:-.02em; }
   .sub { color:var(--muted); max-width:640px; font-size:16px; }
+  .band { margin-top:20px; border:1px solid #1b3557; background:#0f1c2e; color:#bcd6f2;
+          border-radius:10px; padding:14px 16px; font-size:14px; line-height:1.6; max-width:700px; }
+  .band b { color:#e6f0fb; }
   .list { margin-top:34px; display:grid; gap:12px; }
   .build { border:1px solid var(--line); background:var(--panel); border-radius:12px;
            padding:18px 20px; transition:border-color .12s; }
@@ -40,6 +43,10 @@
   <div class="eyebrow">Builds</div>
   <h1>The hiring problem, taken apart into five working pieces.</h1>
   <p class="sub">Every link below is a public repo with a live page, tests that run without a network, and a README that says plainly what is real and what is mocked. No model calls anywhere.</p>
+  <div class="band">
+    <b>Built to survive 6pm.</b> No LLM in any page, no server, no key. Every number is precomputed from the hirist MCP by a script run locally, committed as JSON, and each page names the tool and the timestamp that produced it. With the wifi off, every page still opens and still shows the same numbers.
+  </div>
+
   <p class="sub"><b>Every page renders real data, and none of them needs a key.</b> The hirist numbers were pulled once from the hirist MCP by a script run locally, saved as JSON in each repo, and the pages render from those files. The key is not in any page, any repo or any commit. Jobs, skills, salaries and application outcomes are real hirist data; company, institute and person names are fictional in that dataset and are shown as they came back.</p>
 
   <div class="list">
