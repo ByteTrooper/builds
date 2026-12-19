@@ -639,10 +639,12 @@ HTML = f"""<!doctype html>
   footer a {{ color:var(--accent); text-decoration:none; }}
 
   /* motion */
-  .reveal {{ opacity:0; transform:translateY(8px); transition:opacity .15s ease, transform .15s ease; }}
-  .reveal.in {{ opacity:1; transform:none; }}
-  @media (prefers-reduced-motion: reduce) {{ .reveal {{ opacity:1; transform:none; transition:none; }}
-    html {{ scroll-behavior:auto; }} }}
+  @keyframes rise {{ from {{ opacity:0; transform:translateY(8px); }} to {{ opacity:1; transform:none; }} }}
+  .sec, .findings, .track, .runbar, .list, .tool {{ animation:rise .15s ease both; }}
+  @media (prefers-reduced-motion: reduce) {{
+    .sec, .findings, .track, .runbar, .list, .tool {{ animation:none; }}
+    html {{ scroll-behavior:auto; }}
+  }}
 
   @media (max-width:700px) {{
     .wrap {{ padding:44px 18px 80px; }}
@@ -950,15 +952,6 @@ HTML = f"""<!doctype html>
 
 }})();
 
-(function () {{
-  var els = document.querySelectorAll('.sec, .findings, .track, .runbar, .list, .tool');
-  if (!('IntersectionObserver' in window)) return;
-  els.forEach(function (el) {{ el.classList.add('reveal'); }});
-  var io = new IntersectionObserver(function (entries) {{
-    entries.forEach(function (e) {{ if (e.isIntersecting) {{ e.target.classList.add('in'); io.unobserve(e.target); }} }});
-  }}, {{ rootMargin: '0px 0px -8% 0px', threshold: 0.05 }});
-  els.forEach(function (el) {{ io.observe(el); }});
-}})();
 </script>
 </body>
 </html>
