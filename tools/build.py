@@ -141,8 +141,9 @@ BUILDS = [
         "What actually happens after you apply, measured across all 1,413,004 applications on hirist: 81.8% have had "
         "no recruiter action since they were made, 18.2% got one, and 1.6% were shortlisted. Over the last twelve "
         "months the never-opened share is higher, 85.6% of 779,569 applications, because a recent application has had "
-        "less time to be read. Of the 690 companies that took 300 or more applications in those twelve months, 90 "
-        "opened none of them. Plus the jobs with the most applicants, each with its own funnel, and the pay band "
+        "less time to be read. Of the 692 companies that took 300 or more applications in those twelve months, 91 "
+        "opened none of them, and at 500 or more it is 293 companies and 19. The exact counts move by one or two with "
+        "the edge of the twelve-month window. Plus the jobs with the most applicants, each with its own funnel, and the pay band "
         "against what candidates ask.",
     ),
     (
@@ -278,26 +279,30 @@ def quotes_html():
 def apps_html():
     if not APPS:
         return ""
-    rows = "".join(
-        f'<div class="cell"><div class="n">{r["count"]}</div><div class="l">{r["label"]}</div></div>'
-        for r in APPS["counts"]
+    cells = "".join(
+        f'<div class="cell"><div class="n">{c["count"]}</div><div class="l">{c["label"]}</div></div>'
+        for c in APPS["counts"]
     )
-    portal = ""
-    if APPS.get("by_portal"):
-        prow = "".join(
-            f'<tr><td>{r["portal"]}</td><td class="money">{r["applied"]}</td>'
-            f'<td class="money">{r["rejected"]}</td><td class="money">{r["moved"]}</td>'
-            f'<td class="money">{r["silent"]}</td></tr>'
-            for r in APPS["by_portal"]
-        )
-        portal = (f'<table><thead><tr><th>portal</th><th>applications</th><th>rejections</th>'
-                  f'<th>test, call or round one</th><th>nothing back</th></tr></thead><tbody>{prow}</tbody></table>')
+    prow = "".join(
+        f'<tr><td>{r["portal"]}</td><td class="money">{r["applied"]}</td><td class="money">{r["outcomes"]}</td></tr>'
+        for r in APPS["by_portal"]
+    )
+    ch = APPS["rejections"]["by_channel"]
+    sy = APPS["rejections"]["by_system"]
+    stages = "; ".join(APPS["steps"]["live"])
+    caveats = "".join(f"<li>{c}</li>" for c in APPS["caveats"])
     return f"""
   <h2 id="mine"><span class="kicker">What happened to his own applications</span>{APPS["headline"]}</h2>
   <p class="sub">{APPS["method"]}</p>
-  <div class="calc-grid">{rows}</div>
-  {portal}
-  <p class="sub" style="margin-top:12px">{APPS["caveat"]}</p>"""
+  <div class="calc-grid">{cells}</div>
+  <p class="sub" style="margin-top:14px">Of the {APPS["rejections"]["total"]} rejections, {ch[0]["count"]} came as
+  employer mail and {ch[1]["count"]} only through LinkedIn notifications. By the system that sent them: {", ".join(f'{x["system"]} {x["count"]}' for x in sy)}.</p>
+  <p class="sub">The {APPS["steps"]["total"]} real next steps are named by stage only: {stages}. The other
+  {APPS["steps"]["ended_or_waiting"]} have ended or are waiting on him.</p>
+  <table><thead><tr><th>portal</th><th>applications</th><th>any outcome</th></tr></thead><tbody>{prow}</tbody></table>
+  <p class="sub" style="margin-top:12px"><b>The caveats, next to the numbers.</b></p>
+  <ul class="caveats">{caveats}</ul>
+  <p class="sub">{APPS["finding"]}</p>"""
 
 
 def finding_html(num, claim, caveat, src, href, label):
@@ -440,6 +445,8 @@ HTML = f"""<!doctype html>
   .qtag {{ display:inline-block; margin-left:8px; padding:2px 6px; border-radius:4px;
            background:#10251a; border:1px solid #1c4429; color:var(--green); font-size:10px;
            letter-spacing:.08em; text-transform:uppercase; }}
+  ul.caveats {{ margin:8px 0 0; padding-left:18px; color:var(--muted); font-size:13.5px; max-width:680px; }}
+  ul.caveats li {{ margin-bottom:6px; }}
   table {{ width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }}
   th, td {{ text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }}
   th {{ font:600 11px/1.4 ui-monospace,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:#7d8899; }}

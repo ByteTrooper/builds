@@ -1,0 +1,105 @@
+{
+ "headline": "677 applications in 16 days. 20 rejections, 6 real conversations, and 651 that have not said anything at all.",
+ "method": "Counted from his own mail and portal notifications: 677 application records since 3 December. Say records rather than jobs, because the same company can appear more than once, and 34 records have no recorded source.",
+ "counts": [
+  {
+   "label": "application records since 3 December",
+   "count": "677"
+  },
+  {
+   "label": "rejections, about 3 percent",
+   "count": "20"
+  },
+  {
+   "label": "real next steps, about 0.9 percent",
+   "count": "6"
+  },
+  {
+   "label": "no answer yet",
+   "count": "651"
+  }
+ ],
+ "rejections": {
+  "total": 20,
+  "by_channel": [
+   {
+    "channel": "employer mail",
+    "count": 13
+   },
+   {
+    "channel": "LinkedIn notifications only",
+    "count": 7
+   }
+  ],
+  "by_system": [
+   {
+    "system": "LinkedIn",
+    "count": 7
+   },
+   {
+    "system": "Ashby",
+    "count": 6
+   },
+   {
+    "system": "company direct",
+    "count": 4
+   },
+   {
+    "system": "Workday",
+    "count": 2
+   },
+   {
+    "system": "Greenhouse",
+    "count": 1
+   }
+  ]
+ },
+ "steps": {
+  "total": 6,
+  "live": [
+   "a recruiter interview with a technical round booked",
+   "an interview discussion with the outcome unknown",
+   "an HR screening call"
+  ],
+  "ended_or_waiting": 3
+ },
+ "by_portal": [
+  {
+   "portal": "Hirist",
+   "applied": 166,
+   "outcomes": 1
+  },
+  {
+   "portal": "foundit",
+   "applied": 114,
+   "outcomes": 0
+  },
+  {
+   "portal": "Naukri",
+   "applied": 69,
+   "outcomes": 1
+  },
+  {
+   "portal": "Wellfound",
+   "applied": 30,
+   "outcomes": 0
+  },
+  {
+   "portal": "Cutshort",
+   "applied": 12,
+   "outcomes": 0
+  },
+  {
+   "portal": "Instahyre",
+   "applied": 8,
+   "outcomes": 0
+  }
+ ],
+ "caveats": [
+  "Sixteen days is short. Most of the 651 are not yet, not rejections, and anything that arrives after today is invisible here.",
+  "Rejections were found by searching the usual wording and by reading, so one phrased unusually would be missed. The true count is a floor, not a ceiling.",
+  "Most applications went through boards, and boards do not forward employer decisions. A hirist or foundit application can be rejected without a single mail arriving.",
+  "Seven of the twenty rejections were only visible because of a marker in LinkedIn notification mail. A candidate would not have known they were rejections."
+ ],
+ "finding": "That last point is the finding: the silence is not personal, and most of it is not even a decision he was told about."
+}

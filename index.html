@@ -108,6 +108,8 @@
   .qtag { display:inline-block; margin-left:8px; padding:2px 6px; border-radius:4px;
            background:#10251a; border:1px solid #1c4429; color:var(--green); font-size:10px;
            letter-spacing:.08em; text-transform:uppercase; }
+  ul.caveats { margin:8px 0 0; padding-left:18px; color:var(--muted); font-size:13.5px; max-width:680px; }
+  ul.caveats li { margin-bottom:6px; }
   table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
   th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
   th { font:600 11px/1.4 ui-monospace,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:#7d8899; }
@@ -239,6 +241,17 @@
   It is also the hardest, because the employer holds the only evidence and has no reason to share it. Everything else
   on this page is what we could build without asking an employer for anything.</p>
   
+  <h2 id="mine"><span class="kicker">What happened to his own applications</span>677 applications in 16 days. 20 rejections, 6 real conversations, and 651 that have not said anything at all.</h2>
+  <p class="sub">Counted from his own mail and portal notifications: 677 application records since 3 December. Say records rather than jobs, because the same company can appear more than once, and 34 records have no recorded source.</p>
+  <div class="calc-grid"><div class="cell"><div class="n">677</div><div class="l">application records since 3 December</div></div><div class="cell"><div class="n">20</div><div class="l">rejections, about 3 percent</div></div><div class="cell"><div class="n">6</div><div class="l">real next steps, about 0.9 percent</div></div><div class="cell"><div class="n">651</div><div class="l">no answer yet</div></div></div>
+  <p class="sub" style="margin-top:14px">Of the 20 rejections, 13 came as
+  employer mail and 7 only through LinkedIn notifications. By the system that sent them: LinkedIn 7, Ashby 6, company direct 4, Workday 2, Greenhouse 1.</p>
+  <p class="sub">The 6 real next steps are named by stage only: a recruiter interview with a technical round booked; an interview discussion with the outcome unknown; an HR screening call. The other
+  3 have ended or are waiting on him.</p>
+  <table><thead><tr><th>portal</th><th>applications</th><th>any outcome</th></tr></thead><tbody><tr><td>Hirist</td><td class="money">166</td><td class="money">1</td></tr><tr><td>foundit</td><td class="money">114</td><td class="money">0</td></tr><tr><td>Naukri</td><td class="money">69</td><td class="money">1</td></tr><tr><td>Wellfound</td><td class="money">30</td><td class="money">0</td></tr><tr><td>Cutshort</td><td class="money">12</td><td class="money">0</td></tr><tr><td>Instahyre</td><td class="money">8</td><td class="money">0</td></tr></tbody></table>
+  <p class="sub" style="margin-top:12px"><b>The caveats, next to the numbers.</b></p>
+  <ul class="caveats"><li>Sixteen days is short. Most of the 651 are not yet, not rejections, and anything that arrives after today is invisible here.</li><li>Rejections were found by searching the usual wording and by reading, so one phrased unusually would be missed. The true count is a floor, not a ceiling.</li><li>Most applications went through boards, and boards do not forward employer decisions. A hirist or foundit application can be rejected without a single mail arriving.</li><li>Seven of the twenty rejections were only visible because of a marker in LinkedIn notification mail. A candidate would not have known they were rejections.</li></ul>
+  <p class="sub">That last point is the finding: the silence is not personal, and most of it is not even a decision he was told about.</p>
 
   <h2><span class="kicker">The builds</span>What we made from it</h2>
   <p class="sub">Each one is a public repo under <a href="https://github.com/ByteTrooper" style="color:var(--accent)">ByteTrooper</a>,
@@ -246,7 +259,7 @@
   <div class="list">
     <div class="build">
       <div class="row"><a class="name" href="https://bytetrooper.github.io/replyodds/">replyodds</a><span class="tag">live</span></div>
-      <p>What actually happens after you apply, measured across all 1,413,004 applications on hirist: 81.8% have had no recruiter action since they were made, 18.2% got one, and 1.6% were shortlisted. Over the last twelve months the never-opened share is higher, 85.6% of 779,569 applications, because a recent application has had less time to be read. Of the 690 companies that took 300 or more applications in those twelve months, 90 opened none of them. Plus the jobs with the most applicants, each with its own funnel, and the pay band against what candidates ask.</p>
+      <p>What actually happens after you apply, measured across all 1,413,004 applications on hirist: 81.8% have had no recruiter action since they were made, 18.2% got one, and 1.6% were shortlisted. Over the last twelve months the never-opened share is higher, 85.6% of 779,569 applications, because a recent application has had less time to be read. Of the 692 companies that took 300 or more applications in those twelve months, 91 opened none of them, and at 500 or more it is 293 companies and 19. The exact counts move by one or two with the edge of the twelve-month window. Plus the jobs with the most applicants, each with its own funnel, and the pay band against what candidates ask.</p>
       <div class="links"><a href="https://bytetrooper.github.io/replyodds/">open the demo</a> &nbsp;/&nbsp; <a href="https://github.com/ByteTrooper/replyodds">source</a></div>
     </div>
     <div class="build">
