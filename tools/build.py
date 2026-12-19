@@ -434,7 +434,9 @@ HTML = f"""<!doctype html>
   <div class="tool">
     <h3>2. Test me on the real job</h3>
     <p class="hint">Pick one of eight real postings. The questions come from that posting's own requirement lines, and
-    the score is against the words that posting uses. It is a keyword check and the page says so.</p>
+    the score is against the words that posting uses. It is a keyword check and the page says so: a keyword floor, not a
+    model of hirist's filter. hirist says their own screening does more than match words, and we take them at their
+    word. What this tells you is whether you have addressed what the posting explicitly asks for.</p>
     <label>Posting
       <select id="job"></select>
     </label>
