@@ -422,6 +422,13 @@ HTML = f"""<!doctype html>
   h3 {{ font-size:1.15rem; line-height:1.3; letter-spacing:-.01em; margin:0 0 6px; }}
 
   /* hero figures */
+  .hero-screen {{ min-height:100svh; display:flex; flex-direction:column; justify-content:center; gap:8px;
+                  position:relative; padding:24px 0 56px; }}
+  .hero-screen .figs {{ margin-top:0; }}
+  .hero-screen .cta {{ margin-top:26px; }}
+  .cue {{ position:absolute; bottom:18px; left:0; font:.7rem/1 ui-monospace,Menlo,monospace; letter-spacing:.18em;
+          text-transform:uppercase; color:#6f7b8a; }}
+  @media (max-width:700px) {{ .hero-screen {{ min-height:100svh; padding:16px 0 48px; }} }}
   .figs {{ display:flex; align-items:flex-end; gap:clamp(18px,5vw,56px); flex-wrap:wrap; margin:34px 0 6px; }}
   .fig .n {{ font:800 clamp(2.6rem,8vw,4rem)/.92 ui-monospace,Menlo,monospace; letter-spacing:-.045em; }}
   .fig .l {{ margin-top:10px; font:600 .72rem/1.35 ui-monospace,Menlo,monospace; letter-spacing:.1em;
@@ -609,13 +616,22 @@ HTML = f"""<!doctype html>
     <a href="#builds">Builds</a>
     <a href="#live">Spoken</a>
   </nav>
+  <section class="hero-screen">
+    <div class="figs">
+      <div class="fig"><div class="n">6.1</div><div class="l">lakh, the average expected CTC of candidates with under a year</div></div>
+      <div class="fig gap"><div class="n">3.9</div><div class="l">lakh below the published floor</div></div>
+      <div class="fig"><div class="n">10.0</div><div class="l">lakh, the floor the postings publish</div></div>
+    </div>
+    <p class="sub">Nobody loses 3.9 lakh here. Candidates ask below a floor the employer already published.</p>
+    <div class="cta">
+      <a class="btn" href="https://bytetrooper.github.io/applywindow/">Open Apply Window</a>
+      <a class="btn ghost" href="#research">Read the evidence</a>
+    </div>
+    <div class="cue" aria-hidden="true">&darr; scroll</div>
+  </section>
+
   <div class="eyebrow">hirist techground &middot; 19 December 2026</div>
   <h1>The fresher number nobody is asking for.</h1>
-  <div class="figs">
-    <div class="fig"><div class="n">6.1</div><div class="l">lakh, the average expected CTC of candidates with under a year</div></div>
-    <div class="fig gap"><div class="n">3.9</div><div class="l">lakh below the published floor</div></div>
-    <div class="fig"><div class="n">10.0</div><div class="l">lakh, the floor the postings publish</div></div>
-  </div>
   <p class="lead">Under a year of experience, candidates ask 6.1 LPA. Their postings publish a 10.0 floor.</p>
   <p class="sub">Nobody loses 3.9 lakh here. On average, candidates ask below a floor the employer already published.
   This data cannot tell us whether a low ask hurts.</p>
