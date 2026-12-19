@@ -452,10 +452,10 @@ HTML = f"""<!doctype html>
   </div>
 
   <h2 id="live"><span class="kicker">Band two</span>One keyed tool, numbered 3 of three</h2>
-  <div class="lane live"><span class="chip">needs a connection</span><b>These are the only things on the site that call
-  out.</b> They need the network and they need a key, so they sit behind a proxy that holds the key as a secret and
-  caps calls per day and per address. Every one of them falls back to a recorded result when the cap is hit, so a judge
-  never sees an error. The recorded result is labelled as recorded.</div>
+  <div class="lane live"><span class="chip">uses a key</span><b>The one thing on this site made with an API key.</b>
+  The clips were generated with ElevenLabs before the page shipped and are committed next to it, so nothing calls out
+  when the page loads and they play whether the key works or not. The key is not in this page, this repo or any commit.
+  If we ever let a visitor type a line and hear it, that path needs a proxy with a cap, and it is not here.</div>
 
   <div class="tool">
     <h3>3. The posting, spoken in Hindi, Tamil and Kannada</h3>
