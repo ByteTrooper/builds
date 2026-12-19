@@ -419,6 +419,10 @@ HTML = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0a0e14">
 <title>Almost nobody is shortlisted: 1.6% of 1,413,004 applications</title>
 <meta property="og:title" content="Almost nobody is shortlisted: 1.6% of 1,413,004 applications">
 <meta property="og:description" content="1.6% of 1,413,004 real hirist applications were shortlisted. The findings, the builds and six tools that need no key.">
@@ -442,7 +446,9 @@ HTML = f"""<!doctype html>
   .snav a.on {{ color:#eef4fb; }}
   .snav a {{ color:#7d8899; text-decoration:none; }}
   .snav a:hover {{ color:var(--text); }}
-  .snav .brand {{ color:var(--text); margin-right:auto; letter-spacing:.16em; }}
+  .snav .brand {{ color:var(--text); margin-right:auto; letter-spacing:.16em; display:inline-flex;
+                  align-items:center; gap:8px; }}
+  .snav .mark {{ width:22px; height:22px; border-radius:4px; display:block; }}
 
   .eyebrow {{ font:600 .72rem/1 ui-monospace,Menlo,monospace; letter-spacing:.18em; text-transform:uppercase;
              color:var(--accent); }}
@@ -690,7 +696,7 @@ HTML = f"""<!doctype html>
 <body>
 <div class="wrap">
   <nav class="snav">
-    <span class="brand">Builds</span>
+    <span class="brand"><img class="mark" src="helmet.png" alt="Harshith C, helmet mark" width="22" height="22">Builds</span>
     <a href="#research">Research</a>
     <a href="#static">Tools</a>
     <a href="#builds">Builds</a>
@@ -1070,7 +1076,7 @@ HTML = f"""<!doctype html>
           if (here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         }});
       }});
-    }}, {{ rootMargin: '-45% 0px -50% 0px' }});
+    }}, {{ rootMargin: '-84px 0px -70% 0px' }});
     marks.forEach(function (m) {{ if (m) spy.observe(m); }});
   }}
 }})();
