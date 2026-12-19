@@ -451,7 +451,7 @@ HTML = f"""<!doctype html>
   h3 {{ font-size:1.15rem; line-height:1.3; letter-spacing:-.01em; margin:0 0 6px; }}
 
   /* hero figures */
-  .hero-screen {{ min-height:100svh; display:flex; flex-direction:column; justify-content:center; gap:8px;
+  .hero-screen {{ min-height:calc(100svh - 128px); display:flex; flex-direction:column; justify-content:center; gap:8px;
                   position:relative; padding:20px 0 22px; }}
   .hero-grid {{ display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:clamp(20px,4vw,54px);
                 align-items:center; }}
@@ -476,7 +476,7 @@ HTML = f"""<!doctype html>
   .cue {{ margin-top:auto; padding-top:12px; font:.7rem/1 ui-monospace,Menlo,monospace; letter-spacing:.18em;
           text-transform:uppercase; color:#6f7b8a; }}
   @media (max-width:900px) {{ .hero-grid {{ grid-template-columns:1fr; gap:20px; }} .hl {{ max-width:none; }} }}
-  @media (max-width:700px) {{ .hero-screen {{ min-height:100svh; padding:12px 0 18px; }}
+  @media (max-width:700px) {{ .hero-screen {{ min-height:calc(100svh - 92px); padding:12px 0 18px; }}
       .hero-screen .chart svg {{ height:auto; max-height:180px; }} .hl {{ font-size:1.45rem; }}
       .hero-screen .figs {{ margin-top:18px; }} .caveat-line {{ font-size:.86rem; }} }}
   .figs {{ display:flex; align-items:flex-end; gap:clamp(18px,5vw,56px); flex-wrap:wrap; margin:34px 0 6px; }}
