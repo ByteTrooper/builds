@@ -825,9 +825,13 @@ HTML = f"""<!doctype html>
   document.getElementById('score').addEventListener('click', score);
   renderQ();
 
+  var touched = false;
+  yrs.addEventListener('change', function () {{ touched = true; }});
+  cur.addEventListener('input', function () {{ touched = true; }});
   var runCalc = document.getElementById('run-calc');
   if (runCalc) runCalc.addEventListener('click', function () {{
-    yrs.value = '0 to 1'; cur.value = '6.1'; render();
+    if (!touched) {{ yrs.value = '0 to 1'; cur.value = '6.1'; }}
+    render();
     out.scrollIntoView({{ block: 'center', behavior: 'smooth' }});
   }});
   var runTest = document.getElementById('run-test');
