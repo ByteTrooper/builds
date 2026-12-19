@@ -12,7 +12,7 @@ One front door for the hiring builds. Five links, one line each.
 | [jobtruth](https://github.com/ByteTrooper/jobtruth) | Salary bands inferred from postings that publish one, liveness checks, and title against requirements. |
 | [replyodds](https://github.com/ByteTrooper/replyodds) | Reply rates with intervals, silence, your rank in the applicant pool, and pay against the market ask. |
 
-This repo is one static HTML file and no build step. It exists because five links with no front door is a worse demo than four with one.
+This repo is one static HTML file and no build step. It exists because five links with no front door is a worse demo than five with one.
 
 ## Where the numbers come from
 
