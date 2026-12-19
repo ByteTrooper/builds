@@ -135,6 +135,14 @@ FINDINGS = [
 
 BUILDS = [
     (
+        "Apply Window",
+        "https://bytetrooper.github.io/applywindow/",
+        "https://github.com/ByteTrooper/applywindow",
+        "The live half: one page, six panels, every number computed live from the hirist MCP with the visitor's own key. "
+        "Five jobs to apply to today and the ones to skip, your edge against the real applicants, the ghost index, a "
+        "career GPS, a skill radar and a remote-edge panel. No backend, no model, key stays in the tab.",
+    ),
+    (
         "replyodds",
         f"{L}/replyodds/",
         "https://github.com/ByteTrooper/replyodds",
@@ -475,11 +483,21 @@ HTML = f"""<!doctype html>
   holds every number we pulled out of the hirist platform this afternoon, every build we made from it, and six tools
   that need no key at all. Two of those tools run in this page.</p>
   <div class="cta">
-    <a class="btn" href="{L}/labs/junior.html">Open the pricing page</a>
+    <a class="btn" href="https://bytetrooper.github.io/applywindow/">Open Apply Window, the live half</a>
+    <a class="btn ghost" href="{L}/labs/junior.html">The pricing page</a>
     <a class="btn ghost" href="#research">The research</a>
     <a class="btn ghost" href="#static">The no-key tools</a>
     <a class="btn ghost" href="#live">The keyed tools</a>
   </div>
+  <div class="band live-half" style="border-color:#2b4a6f;background:#0e1a2b">
+    <b>Apply Window is the live half.</b> One page, six panels, and every number on it computed live from the hirist
+    MCP with the visitor's own key: five jobs to apply to today and the ones to skip, your edge against the real
+    applicants on a job, the ghost index of employers that never open an application, a career GPS, a skill radar and a
+    remote-edge panel. No backend and no model: the page calls the MCP straight from the browser and the key stays in
+    that tab. Everything below is the offline half, and it still works when the MCP is down.
+    <a href="https://bytetrooper.github.io/applywindow/" style="color:#9cc7ff">open Apply Window</a>
+  </div>
+
   <div class="band">
     <b>Built to survive 6pm.</b> No model call in any of the six no-key tools, no server, no key. Every number came
     from the hirist MCP through a script run locally, was saved as JSON, and is rendered from that file. The key is not
