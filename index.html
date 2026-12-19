@@ -46,6 +46,7 @@
   .hero-screen .figs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:24px; }
   .hero-screen .fig .l { max-width:none; font-size:.6rem; letter-spacing:.07em; }
   .hero-screen .cta { margin-top:24px; }
+  .say.invalid { border-left-color:#f0b45a; color:#f3d9b0; }
   .caveat-line { color:var(--muted); font-size:.8rem; line-height:1.5; margin:10px 0 0; max-width:520px; }
   .chartcard { margin:0; border:1px solid var(--line); border-radius:12px; background:#0a0e14;
                 padding:16px 16px 10px; }
@@ -327,7 +328,7 @@
 
   <section class="sec reveal" id="research">
   <div class="sechead"><span class="no">01</span><h2>The market, measured</h2></div>
-  <p class="lead" style="font-size:1.1rem">Four tracks. No other team in the room has the fourth.</p>
+  <p class="lead" style="font-size:1.1rem">Four tracks: the platform's own data, the public web, a survey, and one candidate's mail.</p>
   <ul class="bullets">
     <li><b>hirist MCP scan:</b> 95,715 active postings, 1,413,004 applications, 100,000 candidates, pulled 19 December 2026.</li>
     <li><b>Reddit threads and Google research:</b> what candidates say in r/developersIndia and r/Indiajobs, plus
@@ -601,16 +602,28 @@
   function money(v) { return (Math.round(v * 10) / 10).toFixed(1); }
   function render() {
     var b = BANDS.filter(function (x) { return x.label === yrs.value; })[0];
-    var you = parseFloat(cur.value || '0');
-    var ask = Math.round(b.floor_lpa + 1.5);
+    var raw = (cur.value || '').trim();
+    var you = Number(raw);
+    if (raw === '' || !isFinite(you) || you < 0) {
+      out.innerHTML = '<div class="say invalid">Type the salary you are asking for as a number of LPA, 0 or more.' +
+        ' Nothing below is calculated from a value that is not a number. At ' + b.label + ' years the postings publish ' +
+        b.floor_lpa + ' to ' + b.top_lpa + ' LPA.</div>';
+      return;
+    }
+    var ask = Math.min(b.top_lpa, Math.max(b.floor_lpa, Math.round(you * 1.15 * 10) / 10));
     var sentence = 'I am at ' + money(you) + ' LPA on ' + b.label + ' years. The postings at this level publish a floor of ' +
-      b.floor_lpa + ' LPA and a top of ' + b.top_lpa + '. I am asking for ' + ask + ', which is inside the band you already published.';
+      b.floor_lpa + ' LPA and a top of ' + b.top_lpa + '. I am asking for ' + money(ask) + ', which is inside the band you already published.';
+    var side = you < b.floor_lpa ? 'below' : (you > b.floor_lpa ? 'above' : 'at');
+    var gap = you < b.floor_lpa ? money(b.floor_lpa - you) : money(you - b.floor_lpa);
+    var gapClass = you < b.floor_lpa ? 'bad' : 'mid';
+    var gapLabel = side === 'at' ? 'LPA exactly at the floor you are currently at'
+      : 'LPA ' + side + ' the floor you are currently at';
     out.innerHTML =
       '<div class="calc-grid">' +
       '<div class="cell"><div class="n">' + b.floor_lpa + ' to ' + b.top_lpa + '</div><div class="l">published band at ' + b.label + ' years, LPA</div></div>' +
       '<div class="cell"><div class="n">' + b.candidates_per_posting + '</div><div class="l">candidates per posting at this level</div></div>' +
       '<div class="cell"><div class="n">' + b.avg_apps + '</div><div class="l">applications on an average posting here</div></div>' +
-      '<div class="cell"><div class="n ' + (you < b.floor_lpa ? 'bad' : 'mid') + '">' + (you < b.floor_lpa ? money(b.floor_lpa - you) : '0.0') + '</div><div class="l">LPA below the floor you are currently at</div></div>' +
+      '<div class="cell"><div class="n ' + gapClass + '">' + gap + '</div><div class="l">' + gapLabel + '</div></div>' +
       '</div>' +
       '<div class="say"><b>Say this:</b> ' + sentence + '</div>';
   }
@@ -650,7 +663,10 @@
     var hasResult = /(reduced|cut|improved|increased|shipped|saved|from \d|to \d|%|percent|seconds|ms|latency)/.test(text);
     var coverage = p.tokens.length ? hit.length / p.tokens.length : 0;
     var s = Math.round(60 * coverage + (hasNumber ? 20 : 0) + (hasResult ? 20 : 0));
-    var verdict = s >= 75 ? 'strong for this posting' : s >= 45 ? 'partly answers this posting' : 'does not answer this posting yet';
+    var verdict = s >= 75 ? 'strong for this posting'
+      : s >= 45 ? 'partly answers this posting'
+      : s >= 25 ? 'names part of what this posting asks for, and leaves most of it unanswered'
+      : 'does not answer this posting yet';
     tout.innerHTML = '<div class="calc-grid">' +
       '<div class="cell"><div class="n ' + (s >= 75 ? 'mid' : s >= 45 ? '' : 'bad') + '">' + s + '</div><div class="l">out of 100 against this posting</div></div>' +
       '<div class="cell"><div class="n">' + hit.length + ' of ' + p.tokens.length + '</div><div class="l">requirement words you named</div></div>' +
@@ -781,7 +797,11 @@
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        links.forEach(function (a, i) { a.classList.toggle('on', marks[i] === en.target); });
+        links.forEach(function (a, i) {
+          var here = marks[i] === en.target;
+          a.classList.toggle('on', here);
+          if (here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     marks.forEach(function (m) { if (m) spy.observe(m); });
