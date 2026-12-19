@@ -262,9 +262,9 @@ def svg_hero_bands(w=480, rowh=38, labelw=74):
     h = rowh * len(items) + 32
     out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img">']
     out.append('<rect x="0" y="0" width="9" height="8" rx="2" class="svg-bar"/>'
-               '<text x="14" y="8" class="svg-lab">floor the posting publishes</text>')
-    out.append('<rect x="206" y="0" width="9" height="8" rx="2" class="svg-bar2"/>'
-               '<text x="220" y="8" class="svg-lab">the average ask</text>')
+               '<text x="14" y="8" class="svg-lab">published floor</text>')
+    out.append('<rect x="152" y="0" width="9" height="8" rx="2" class="svg-bar2"/>'
+               '<text x="166" y="8" class="svg-lab">average ask</text>')
     for i, (lab, fl, ask) in enumerate(items):
         y = i * rowh + 22
         bw = max(2, round((w - labelw - 86) * fl / mx))
