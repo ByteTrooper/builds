@@ -101,5 +101,16 @@
   "Most applications went through boards, and boards do not forward employer decisions. A hirist or foundit application can be rejected without a single mail arriving.",
   "Seven of the twenty rejections were only visible because of a marker in LinkedIn notification mail. A candidate would not have known they were rejections."
  ],
- "finding": "That last point is the finding: the silence is not personal, and most of it is not even a decision he was told about."
+ "finding": "That last point is the finding: the silence is not personal, and most of it is not even a decision he was told about.",
+ "work": [
+  {
+   "count": "11 of 103",
+   "label": "companies that replied to cold outreach, from 113 first-touch emails since 3 December"
+  }
+ ],
+ "work_pending": [
+  "LinkedIn connection requests, DMs and comments",
+  "blog posts"
+ ],
+ "work_method": "Cold outreach counted from his sent mail, deduped by message id, excluding replies inside existing threads and operational mail."
 }

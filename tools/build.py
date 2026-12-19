@@ -397,18 +397,14 @@ def apps_html():
     sy = APPS["rejections"]["by_system"]
     stages = "; ".join(APPS["steps"]["live"])
     caveats = "".join(f"<li>{c}</li>" for c in APPS["caveats"])
-    counters = ""
-    if APPS.get("work"):
-        counters = '<div class="calc-grid">' + "".join(
-            f'<div class="cell"><div class="n">{w["count"]}</div><div class="l">{w["label"]}</div></div>'
-            for w in APPS["work"]) + '</div>'
-    else:
-        counters = ('<div class="calc-grid">' + "".join(
-            f'<div class="cell"><div class="n dim">&mdash;</div><div class="l">{lab}</div></div>'
-            for lab in ["cold emails sent and replies", "LinkedIn connection requests", "DMs and comments",
-                        "blog posts", "repos", "live pages"]) + '</div>'
-            '<div class="meta">These counters are being counted from his own logs and land before 18:00. The ones above '
-            'are final.</div>')
+    cells_work = "".join(
+        f'<div class="cell"><div class="n">{w["count"]}</div><div class="l">{w["label"]}</div></div>'
+        for w in APPS.get("work", []))
+    cells_pending = "".join(
+        f'<div class="cell"><div class="n dim">&mdash;</div><div class="l">{lab}, being counted</div></div>'
+        for lab in APPS.get("work_pending", []))
+    counters = ('<div class="calc-grid">' + cells_work + cells_pending + '</div>'
+                + (f'<div class="meta">{APPS["work_method"]}</div>' if APPS.get("work_method") else ""))
     return f"""
   <h3 class="track" id="mine">Track 4, the candidate <span>method: his own mail and portal notifications, sixteen days</span></h3>
   <p class="sub">{APPS["headline"]}</p>
