@@ -261,6 +261,10 @@ CHART_QUEUE = svg_bars([("0 to 1 yrs", 14.42), ("2 to 3", 1.24), ("4 to 5", 0.59
 CHART_FOR = {1: CHART_DIST, 2: CHART_QUEUE, 3: CHART_BANDS, 5: CHART_VOLUME}
 
 MARKET = [
+    ("Developers describe the same thing in their own words: a 2.5-year .NET developer, one month of applying, "
+     "no responses at all.",
+     "https://www.reddit.com/r/developersIndia/comments/1mcestd/job_hunt_turned_into_a_nightmare_net_dev_25_yoe_0/",
+     "r/developersIndia, 29 July 2025"),
     ("Applicants per open role in India more than doubled since early 2022; 84% of Indian professionals feel "
      "unprepared to job hunt in 2026.",
      "https://www.peoplematters.in/news/recruiting-and-onboarding/applicants-per-job-double-in-india-intensifying-job-search-pressure-linkedin-47949",
@@ -334,7 +338,7 @@ def apps_html():
     counters = ('<div class="calc-grid">' + cells_work + '</div>'
                 + (f'<ul class="caveats">{methods}</ul>' if methods else ""))
     return f"""
-  <h3 class="track" id="mine">One candidate, sixteen days, 677 applications <span>Track 4 &middot; his mail</span></h3>
+  <h3 class="track" id="mine">Harshith, sixteen days, 677 applications <span>Track 4 &middot; Harshith's own mail</span></h3>
   <p class="sub">{APPS["headline"]}</p>
   <div class="chart">{funnel}</div>
   <p class="sub">{APPS["method"]}</p>
@@ -423,12 +427,32 @@ HTML = f"""<!doctype html>
 
   /* hero figures */
   .hero-screen {{ min-height:100svh; display:flex; flex-direction:column; justify-content:center; gap:8px;
-                  position:relative; padding:24px 0 56px; }}
-  .hero-screen .figs {{ margin-top:0; }}
-  .hero-screen .cta {{ margin-top:26px; }}
+                  position:relative; padding:28px 0 56px; }}
+  .hero-grid {{ display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:clamp(20px,4vw,54px);
+                align-items:center; }}
+  .hl {{ font:800 clamp(1.55rem,3vw,2.4rem)/1.14 ui-monospace,Menlo,monospace; letter-spacing:-.03em;
+         margin:0; color:#f4f8fc; max-width:20ch; }}
+  .hero-screen .figs {{ margin-top:26px; }}
+  .hero-screen .cta {{ margin-top:24px; }}
+  .caveat-line {{ color:var(--muted); font-size:.92rem; line-height:1.55; margin:18px 0 0; max-width:520px; }}
+  .chartcard {{ margin:0; border:1px solid var(--line); border-radius:12px; background:#0a0e14;
+                padding:16px 16px 10px; }}
+  .chartcard .cap {{ margin:0 0 12px; font:.68rem/1.5 ui-monospace,Menlo,monospace; letter-spacing:.08em;
+                     text-transform:uppercase; color:#6f7b8a; }}
+  .chartcard .chart {{ margin:0; max-width:none; }}
+  .chartcard .foot {{ margin:10px 0 0; font:.68rem/1.5 ui-monospace,Menlo,monospace; color:#5f6b7a; }}
+  .hero-screen .chart svg rect.svg-bar, .hero-screen .chart svg rect.svg-bar2 {{
+      transform-box:fill-box; transform-origin:left center;
+      animation:grow .85s cubic-bezier(.2,.85,.25,1) both; }}
+  .hero-screen .chart svg rect.svg-bar2 {{ animation-delay:.09s; }}
+  @keyframes grow {{ from {{ transform:scaleX(0); opacity:.25; }} to {{ transform:scaleX(1); opacity:1; }} }}
+  @media (prefers-reduced-motion:reduce) {{ .hero-screen .chart svg rect {{ animation:none; }} }}
   .cue {{ position:absolute; bottom:18px; left:0; font:.7rem/1 ui-monospace,Menlo,monospace; letter-spacing:.18em;
           text-transform:uppercase; color:#6f7b8a; }}
-  @media (max-width:700px) {{ .hero-screen {{ min-height:100svh; padding:16px 0 48px; }} }}
+  @media (max-width:900px) {{ .hero-grid {{ grid-template-columns:1fr; gap:20px; }} .hl {{ max-width:none; }} }}
+  @media (max-width:700px) {{ .hero-screen {{ min-height:100svh; padding:16px 0 44px; }}
+      .hero-screen .chart svg {{ height:auto; max-height:180px; }} .hl {{ font-size:1.45rem; }}
+      .hero-screen .figs {{ margin-top:18px; }} .caveat-line {{ font-size:.86rem; }} }}
   .figs {{ display:flex; align-items:flex-end; gap:clamp(18px,5vw,56px); flex-wrap:wrap; margin:34px 0 6px; }}
   .fig .n {{ font:800 clamp(2.6rem,8vw,4rem)/.92 ui-monospace,Menlo,monospace; letter-spacing:-.045em; }}
   .fig .l {{ margin-top:10px; font:600 .72rem/1.35 ui-monospace,Menlo,monospace; letter-spacing:.1em;
@@ -617,15 +641,26 @@ HTML = f"""<!doctype html>
     <a href="#live">Spoken</a>
   </nav>
   <section class="hero-screen">
-    <div class="figs">
-      <div class="fig"><div class="n">6.1</div><div class="l">lakh, the average expected CTC of candidates with under a year</div></div>
-      <div class="fig gap"><div class="n">3.9</div><div class="l">lakh below the published floor</div></div>
-      <div class="fig"><div class="n">10.0</div><div class="l">lakh, the floor the postings publish</div></div>
-    </div>
-    <p class="sub">Nobody loses 3.9 lakh here. Candidates ask below a floor the employer already published.</p>
-    <div class="cta">
-      <a class="btn" href="https://bytetrooper.github.io/applywindow/">Open Apply Window</a>
-      <a class="btn ghost" href="#research">Read the evidence</a>
+    <div class="hero-grid">
+      <div>
+        <p class="hl">Hirist already knows what happens to every application. Nobody shows the candidate.</p>
+        <div class="figs">
+          <div class="fig"><div class="n" data-count="6.1">6.1</div><div class="l">lakh, the average expected CTC of candidates with under a year</div></div>
+          <div class="fig gap"><div class="n" data-count="3.9">3.9</div><div class="l">lakh below the published floor</div></div>
+          <div class="fig"><div class="n" data-count="10.0">10.0</div><div class="l">lakh, the floor the postings publish</div></div>
+        </div>
+        <p class="caveat-line">The 3.9 is a gap, not a loss: on average candidates ask below a floor the employer already
+        published, and this data cannot tell us whether a low ask hurts.</p>
+        <div class="cta">
+          <a class="btn" href="https://bytetrooper.github.io/applywindow/">Open Apply Window</a>
+          <a class="btn ghost" href="#research">Read the evidence</a>
+        </div>
+      </div>
+      <figure class="chartcard">
+        <div class="cap">hirist MCP, 19 December 2026 &middot; published floor against the average ask, by years of experience</div>
+        {CHART_BANDS}
+        <div class="foot">92,483 postings that disclose a band. The gap narrows from 3.9 lakh under a year to 0.1 at 9 or more.</div>
+      </figure>
     </div>
     <div class="cue" aria-hidden="true">&darr; scroll</div>
   </section>
@@ -654,24 +689,25 @@ HTML = f"""<!doctype html>
   <div class="sechead"><span class="no">01</span><h2>The market, measured</h2></div>
   <p class="lead" style="font-size:1.1rem">Four tracks. No other team in the room has the fourth.</p>
   <ul class="bullets">
-    <li><b>Platform:</b> 95,715 active postings, 1,413,004 applications, 100,000 candidates, hirist MCP, 19 December 2026.</li>
-    <li><b>Market:</b> public research, each claim linked.</li>
-    <li><b>People:</b> eleven friends and classmates; eleven people, not a sample.</li>
-    <li><b>Candidate:</b> his own sixteen days of applications, from his mail.</li>
+    <li><b>hirist MCP scan:</b> 95,715 active postings, 1,413,004 applications, 100,000 candidates, pulled 19 December 2026.</li>
+    <li><b>Reddit threads and Google research:</b> what candidates say in r/developersIndia and r/Indiajobs, plus
+    published reports, every claim linked.</li>
+    <li><b>Survey:</b> eleven friends and classmates, one form, quoted as written. Eleven people, not a sample.</li>
+    <li><b>Harshith's own mail:</b> sixteen days, 677 applications, what actually came back.</li>
   </ul>
 
-  <h3 class="track">Almost nobody is shortlisted: 1.6% of 1,413,004 applications <span>Track 1 &middot; run_sql, get_job, 19 December 2026</span></h3>
+  <h3 class="track">Almost nobody is shortlisted: 1.6% of 1,413,004 applications <span>Track 1 &middot; hirist MCP scan: run_sql and get_job, 19 December 2026</span></h3>
   <p class="sub foot">Seven platform-wide aggregates; the eighth is a 318-posting sample. Jobs, skills, salaries and
   outcomes are real hirist data; company, institute and person names are fictional, as returned. Only real names:
   jobtruth's four Lever boards.</p>
   <div class="findings">{''.join(finding_html(i, *f) for i, f in enumerate(FINDINGS))}
   </div>
-  <h3 class="track">Every board shows listings, none shows outcomes <span>Track 2 &middot; public reports, linked</span></h3>
+  <h3 class="track">Every board shows listings, none shows outcomes <span>Track 2 &middot; Reddit threads and Google research, every claim linked</span></h3>
   {market_html()}
   <p class="sub"><b>Told, not measured:</b> hirist's product head says other platforms scrape listings off the web, so
   they are not always real openings. His claim, not our finding.</p>
 
-  <h3 class="track" id="friends">Eleven people, one clear pick <span>Track 3 &middot; one form, quoted as written</span></h3>
+  <h3 class="track" id="friends">Eleven people, one clear pick <span>Track 3 &middot; survey of eleven, one form, quoted as written</span></h3>
   <p class="sub">One question: which would you use, pick up to three. Eleven answered; two ticked four.</p>
   <div class="survey">{survey_html()}
   </div>
@@ -862,6 +898,26 @@ HTML = f"""<!doctype html>
 
 }})();
 
+(function(){{
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var els = document.querySelectorAll('.hero-screen .fig .n[data-count]');
+  Array.prototype.forEach.call(els, function(el){{
+    var raw = el.getAttribute('data-count');
+    var target = parseFloat(raw);
+    var dec = (raw.split('.')[1] || '').length;
+    var t0 = null;
+    el.textContent = (0).toFixed(dec);
+    function step(t){{
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / 1100);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * e).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+    }}
+    requestAnimationFrame(step);
+  }});
+}})();
 </script>
 </body>
 </html>

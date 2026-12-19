@@ -35,12 +35,32 @@
 
   /* hero figures */
   .hero-screen { min-height:100svh; display:flex; flex-direction:column; justify-content:center; gap:8px;
-                  position:relative; padding:24px 0 56px; }
-  .hero-screen .figs { margin-top:0; }
-  .hero-screen .cta { margin-top:26px; }
+                  position:relative; padding:28px 0 56px; }
+  .hero-grid { display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:clamp(20px,4vw,54px);
+                align-items:center; }
+  .hl { font:800 clamp(1.55rem,3vw,2.4rem)/1.14 ui-monospace,Menlo,monospace; letter-spacing:-.03em;
+         margin:0; color:#f4f8fc; max-width:20ch; }
+  .hero-screen .figs { margin-top:26px; }
+  .hero-screen .cta { margin-top:24px; }
+  .caveat-line { color:var(--muted); font-size:.92rem; line-height:1.55; margin:18px 0 0; max-width:520px; }
+  .chartcard { margin:0; border:1px solid var(--line); border-radius:12px; background:#0a0e14;
+                padding:16px 16px 10px; }
+  .chartcard .cap { margin:0 0 12px; font:.68rem/1.5 ui-monospace,Menlo,monospace; letter-spacing:.08em;
+                     text-transform:uppercase; color:#6f7b8a; }
+  .chartcard .chart { margin:0; max-width:none; }
+  .chartcard .foot { margin:10px 0 0; font:.68rem/1.5 ui-monospace,Menlo,monospace; color:#5f6b7a; }
+  .hero-screen .chart svg rect.svg-bar, .hero-screen .chart svg rect.svg-bar2 {
+      transform-box:fill-box; transform-origin:left center;
+      animation:grow .85s cubic-bezier(.2,.85,.25,1) both; }
+  .hero-screen .chart svg rect.svg-bar2 { animation-delay:.09s; }
+  @keyframes grow { from { transform:scaleX(0); opacity:.25; } to { transform:scaleX(1); opacity:1; } }
+  @media (prefers-reduced-motion:reduce) { .hero-screen .chart svg rect { animation:none; } }
   .cue { position:absolute; bottom:18px; left:0; font:.7rem/1 ui-monospace,Menlo,monospace; letter-spacing:.18em;
           text-transform:uppercase; color:#6f7b8a; }
-  @media (max-width:700px) { .hero-screen { min-height:100svh; padding:16px 0 48px; } }
+  @media (max-width:900px) { .hero-grid { grid-template-columns:1fr; gap:20px; } .hl { max-width:none; } }
+  @media (max-width:700px) { .hero-screen { min-height:100svh; padding:16px 0 44px; }
+      .hero-screen .chart svg { height:auto; max-height:180px; } .hl { font-size:1.45rem; }
+      .hero-screen .figs { margin-top:18px; } .caveat-line { font-size:.86rem; } }
   .figs { display:flex; align-items:flex-end; gap:clamp(18px,5vw,56px); flex-wrap:wrap; margin:34px 0 6px; }
   .fig .n { font:800 clamp(2.6rem,8vw,4rem)/.92 ui-monospace,Menlo,monospace; letter-spacing:-.045em; }
   .fig .l { margin-top:10px; font:600 .72rem/1.35 ui-monospace,Menlo,monospace; letter-spacing:.1em;
@@ -229,15 +249,26 @@
     <a href="#live">Spoken</a>
   </nav>
   <section class="hero-screen">
-    <div class="figs">
-      <div class="fig"><div class="n">6.1</div><div class="l">lakh, the average expected CTC of candidates with under a year</div></div>
-      <div class="fig gap"><div class="n">3.9</div><div class="l">lakh below the published floor</div></div>
-      <div class="fig"><div class="n">10.0</div><div class="l">lakh, the floor the postings publish</div></div>
-    </div>
-    <p class="sub">Nobody loses 3.9 lakh here. Candidates ask below a floor the employer already published.</p>
-    <div class="cta">
-      <a class="btn" href="https://bytetrooper.github.io/applywindow/">Open Apply Window</a>
-      <a class="btn ghost" href="#research">Read the evidence</a>
+    <div class="hero-grid">
+      <div>
+        <p class="hl">Hirist already knows what happens to every application. Nobody shows the candidate.</p>
+        <div class="figs">
+          <div class="fig"><div class="n" data-count="6.1">6.1</div><div class="l">lakh, the average expected CTC of candidates with under a year</div></div>
+          <div class="fig gap"><div class="n" data-count="3.9">3.9</div><div class="l">lakh below the published floor</div></div>
+          <div class="fig"><div class="n" data-count="10.0">10.0</div><div class="l">lakh, the floor the postings publish</div></div>
+        </div>
+        <p class="caveat-line">The 3.9 is a gap, not a loss: on average candidates ask below a floor the employer already
+        published, and this data cannot tell us whether a low ask hurts.</p>
+        <div class="cta">
+          <a class="btn" href="https://bytetrooper.github.io/applywindow/">Open Apply Window</a>
+          <a class="btn ghost" href="#research">Read the evidence</a>
+        </div>
+      </div>
+      <figure class="chartcard">
+        <div class="cap">hirist MCP, 19 December 2026 &middot; published floor against the average ask, by years of experience</div>
+        <svg viewBox="0 0 640 272" width="100%" height="272" role="img"><rect x="170" y="2" width="10" height="8" rx="2" class="svg-bar"/><text x="186" y="10" class="svg-lab">published floor</text><rect x="300" y="2" width="10" height="8" rx="2" class="svg-bar2"/><text x="316" y="10" class="svg-lab">average ask</text><text x="0" y="30" class="svg-lab">0 to 1</text><rect x="170" y="20" width="111" height="11" rx="3" class="svg-bar"/><rect x="170" y="33" width="68" height="11" rx="3" class="svg-bar2"/><text x="289" y="36" class="svg-val">10 / 6.1</text><text x="0" y="80" class="svg-lab">2 to 3</text><rect x="170" y="70" width="141" height="11" rx="3" class="svg-bar"/><rect x="170" y="83" width="106" height="11" rx="3" class="svg-bar2"/><text x="319" y="86" class="svg-val">12.7 / 9.5</text><text x="0" y="130" class="svg-lab">4 to 5</text><rect x="170" y="120" width="184" height="11" rx="3" class="svg-bar"/><rect x="170" y="133" width="152" height="11" rx="3" class="svg-bar2"/><text x="362" y="136" class="svg-val">16.6 / 13.7</text><text x="0" y="180" class="svg-lab">6 to 8</text><rect x="170" y="170" width="257" height="11" rx="3" class="svg-bar"/><rect x="170" y="183" width="228" height="11" rx="3" class="svg-bar2"/><text x="435" y="186" class="svg-val">23.1 / 20.5</text><text x="0" y="230" class="svg-lab">9 or more</text><rect x="170" y="220" width="390" height="11" rx="3" class="svg-bar"/><rect x="170" y="233" width="389" height="11" rx="3" class="svg-bar2"/><text x="568" y="236" class="svg-val">35.1 / 35</text></svg>
+        <div class="foot">92,483 postings that disclose a band. The gap narrows from 3.9 lakh under a year to 0.1 at 9 or more.</div>
+      </figure>
     </div>
     <div class="cue" aria-hidden="true">&darr; scroll</div>
   </section>
@@ -266,13 +297,14 @@
   <div class="sechead"><span class="no">01</span><h2>The market, measured</h2></div>
   <p class="lead" style="font-size:1.1rem">Four tracks. No other team in the room has the fourth.</p>
   <ul class="bullets">
-    <li><b>Platform:</b> 95,715 active postings, 1,413,004 applications, 100,000 candidates, hirist MCP, 19 December 2026.</li>
-    <li><b>Market:</b> public research, each claim linked.</li>
-    <li><b>People:</b> eleven friends and classmates; eleven people, not a sample.</li>
-    <li><b>Candidate:</b> his own sixteen days of applications, from his mail.</li>
+    <li><b>hirist MCP scan:</b> 95,715 active postings, 1,413,004 applications, 100,000 candidates, pulled 19 December 2026.</li>
+    <li><b>Reddit threads and Google research:</b> what candidates say in r/developersIndia and r/Indiajobs, plus
+    published reports, every claim linked.</li>
+    <li><b>Survey:</b> eleven friends and classmates, one form, quoted as written. Eleven people, not a sample.</li>
+    <li><b>Harshith's own mail:</b> sixteen days, 677 applications, what actually came back.</li>
   </ul>
 
-  <h3 class="track">Almost nobody is shortlisted: 1.6% of 1,413,004 applications <span>Track 1 &middot; run_sql, get_job, 19 December 2026</span></h3>
+  <h3 class="track">Almost nobody is shortlisted: 1.6% of 1,413,004 applications <span>Track 1 &middot; hirist MCP scan: run_sql and get_job, 19 December 2026</span></h3>
   <p class="sub foot">Seven platform-wide aggregates; the eighth is a 318-posting sample. Jobs, skills, salaries and
   outcomes are real hirist data; company, institute and person names are fictional, as returned. Only real names:
   jobtruth's four Lever boards.</p>
@@ -350,12 +382,12 @@
       </div>
     </div>
   </div>
-  <h3 class="track">Every board shows listings, none shows outcomes <span>Track 2 &middot; public reports, linked</span></h3>
-  <ul class="bullets market"><li>Applicants per open role in India more than doubled since early 2022; 84% of Indian professionals feel unprepared to job hunt in 2026. <a href="https://www.peoplematters.in/news/recruiting-and-onboarding/applicants-per-job-double-in-india-intensifying-job-search-pressure-linkedin-47949">People Matters, 8 January 2026, LinkedIn research</a></li><li>63% of candidates are left in the dark after interviews; 61% have been ghosted after one. 2,200 job seekers, US, UK and Ireland. <a href="https://www.prnewswire.com/news-releases/only-7-of-candidates-say-the-job-market-favors-them-amidst-challenges-of-ageism-ai-cheating-and-ghosting-302507370.html">Greenhouse 2025 Workforce and Hiring Report, 17 July 2025</a></li><li>Boards show listings, never what happened after you applied. hirist holds that number. <i>our reading of Naukri, LinkedIn, Indeed and Wellfound; why we built on hirist</i></li></ul>
+  <h3 class="track">Every board shows listings, none shows outcomes <span>Track 2 &middot; Reddit threads and Google research, every claim linked</span></h3>
+  <ul class="bullets market"><li>Developers describe the same thing in their own words: a 2.5-year .NET developer, one month of applying, no responses at all. <a href="https://www.reddit.com/r/developersIndia/comments/1mcestd/job_hunt_turned_into_a_nightmare_net_dev_25_yoe_0/">r/developersIndia, 29 July 2025</a></li><li>Applicants per open role in India more than doubled since early 2022; 84% of Indian professionals feel unprepared to job hunt in 2026. <a href="https://www.peoplematters.in/news/recruiting-and-onboarding/applicants-per-job-double-in-india-intensifying-job-search-pressure-linkedin-47949">People Matters, 8 January 2026, LinkedIn research</a></li><li>63% of candidates are left in the dark after interviews; 61% have been ghosted after one. 2,200 job seekers, US, UK and Ireland. <a href="https://www.prnewswire.com/news-releases/only-7-of-candidates-say-the-job-market-favors-them-amidst-challenges-of-ageism-ai-cheating-and-ghosting-302507370.html">Greenhouse 2025 Workforce and Hiring Report, 17 July 2025</a></li><li>Boards show listings, never what happened after you applied. hirist holds that number. <i>our reading of Naukri, LinkedIn, Indeed and Wellfound; why we built on hirist</i></li></ul>
   <p class="sub"><b>Told, not measured:</b> hirist's product head says other platforms scrape listings off the web, so
   they are not always real openings. His claim, not our finding.</p>
 
-  <h3 class="track" id="friends">Eleven people, one clear pick <span>Track 3 &middot; one form, quoted as written</span></h3>
+  <h3 class="track" id="friends">Eleven people, one clear pick <span>Track 3 &middot; survey of eleven, one form, quoted as written</span></h3>
   <p class="sub">One question: which would you use, pick up to three. Eleven answered; two ticked four.</p>
   <div class="survey"><div class="srow"><div class="sname">Test Me On The Real Job</div><div class="sbar"><i style="width:54.5%"></i></div><div class="snum">6 of 11 &middot; 54.5%</div></div><div class="srow"><div class="sname">ReplyOdds</div><div class="sbar"><i style="width:36.4%"></i></div><div class="snum">4 of 11 &middot; 36.4%</div></div><div class="srow"><div class="sname">GhostCheck</div><div class="sbar"><i style="width:36.4%"></i></div><div class="snum">4 of 11 &middot; 36.4%</div></div><div class="srow"><div class="sname">The One-Line Fix</div><div class="sbar"><i style="width:36.4%"></i></div><div class="snum">4 of 11 &middot; 36.4%</div></div><div class="srow"><div class="sname">RejectMe</div><div class="sbar"><i style="width:27.3%"></i></div><div class="snum">3 of 11 &middot; 27.3%</div></div><div class="srow"><div class="sname">HireProof</div><div class="sbar"><i style="width:27.3%"></i></div><div class="snum">3 of 11 &middot; 27.3%</div></div><div class="srow"><div class="sname">JobTruth</div><div class="sbar"><i style="width:27.3%"></i></div><div class="snum">3 of 11 &middot; 27.3%</div></div><div class="srow"><div class="sname">SixtySecond</div><div class="sbar"><i style="width:27.3%"></i></div><div class="snum">3 of 11 &middot; 27.3%</div></div><div class="srow"><div class="sname">Fit Without The Title</div><div class="sbar"><i style="width:0.6%"></i></div><div class="snum">0 of 11 &middot; 0%</div></div><div class="srow"><div class="sname">Counter-Offer Card</div><div class="sbar"><i style="width:0.6%"></i></div><div class="snum">0 of 11 &middot; 0%</div></div>
   </div>
@@ -364,7 +396,7 @@
   </div>
   <p class="sub">Not built: feedback after a rejection. The employer holds the only evidence and has no reason to share it.</p>
   
-  <h3 class="track" id="mine">One candidate, sixteen days, 677 applications <span>Track 4 &middot; his mail</span></h3>
+  <h3 class="track" id="mine">Harshith, sixteen days, 677 applications <span>Track 4 &middot; Harshith's own mail</span></h3>
   <p class="sub">677 applications in 16 days. 20 rejections, 6 real conversations, and 651 that have not said anything at all.</p>
   <div class="chart"><svg viewBox="0 0 640 230" width="100%" height="230" role="img"><rect x="0" y="4" width="430" height="26" rx="4" class="svg-bar" opacity="1.00"/><text x="440" y="15" class="svg-val">677</text><text x="440" y="28" class="svg-lab">applications</text><text x="636" y="21" text-anchor="end" class="svg-lab">since 3 December</text><rect x="0" y="60" width="24" height="26" rx="4" class="svg-bar" opacity="0.88"/><text x="34" y="71" class="svg-val">20</text><text x="34" y="84" class="svg-lab">rejections</text><text x="636" y="77" text-anchor="end" class="svg-lab">about 3 percent</text><rect x="0" y="116" width="24" height="26" rx="4" class="svg-bar" opacity="0.76"/><text x="34" y="127" class="svg-val">6</text><text x="34" y="140" class="svg-lab">real conversations</text><text x="636" y="133" text-anchor="end" class="svg-lab">about 0.9 percent</text><rect x="0" y="172" width="24" height="26" rx="4" class="svg-bar" opacity="0.64"/><text x="34" y="183" class="svg-val">3</text><text x="34" y="196" class="svg-lab">still live</text><text x="636" y="189" text-anchor="end" class="svg-lab">named by stage only</text></svg></div>
   <p class="sub">His own mail and portal notifications: 677 application records, 14 portals, since 3 December. Records, not jobs: a company can repeat; 34 have no recorded source.</p>
@@ -623,6 +655,26 @@
 
 })();
 
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var els = document.querySelectorAll('.hero-screen .fig .n[data-count]');
+  Array.prototype.forEach.call(els, function(el){
+    var raw = el.getAttribute('data-count');
+    var target = parseFloat(raw);
+    var dec = (raw.split('.')[1] || '').length;
+    var t0 = null;
+    el.textContent = (0).toFixed(dec);
+    function step(t){
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / 1100);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * e).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+})();
 </script>
 </body>
 </html>
