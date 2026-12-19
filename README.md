@@ -1,30 +1,49 @@
 # builds
 
-One front door for the hiring builds. Five links, one line each.
+The front door: all the research, every build, and the tools, on one static site.
 
 **Live:** https://bytetrooper.github.io/builds/
 
-| Build | What it does |
-| --- | --- |
-| [hireproof](https://github.com/ByteTrooper/hireproof) | A candidate profile from artifacts a reader can open, with every claim marked verified, unverified or contradicted. |
-| [rejectme](https://github.com/ByteTrooper/rejectme) | The reasons you would be rejected before you apply, each with the line in the posting that causes it. |
-| [sixtysecond](https://github.com/ByteTrooper/sixtysecond) | A 60 second voice screen with a rubric and a recruiter card. |
-| [jobtruth](https://github.com/ByteTrooper/jobtruth) | Salary bands inferred from postings that publish one, liveness checks, and title against requirements. |
-| [replyodds](https://github.com/ByteTrooper/replyodds) | Reply rates with intervals, silence, your rank in the applicant pool, and pay against the market ask. |
+## What is on it
 
-This repo is one static HTML file and no build step. It exists because five links with no front door is a worse demo than five with one.
+1. **The number it opens on.** A fresher on hirist asks 6.1 LPA while the postings that want them publish a floor of
+   10.0, which is 3.9 lakh a year left on the table.
+2. **The research.** Eight findings from the hirist MCP, each with its number, the caveat that belongs next to it, and
+   the query that produced it.
+3. **Every build.** replyodds, hireproof, rejectme, sixtysecond, jobtruth, the ElevenLabs voice page, and the labs.
+4. **Band one, no key and no model.** Six tools. Two run inside this page (the junior pricing calculator and the
+   posting keyword test), four are static pages that render from a committed JSON file.
+5. **Band two, uses our keys.** The posting spoken in Hindi, Tamil, Telugu and Kannada with ElevenLabs, and the bullet
+   rewrite against a real posting.
 
-## Where the numbers come from
+## What is real and what is not
 
-Every page renders real data. The hirist numbers were pulled once from the hirist MCP by a script run locally, saved
-as JSON in the owning repo, and the pages render from those files. The key is read from an environment variable at
-pull time and is not in any page, repo or commit.
+- **Real:** every number on the page. It came out of the hirist MCP through a script run locally on 19 December 2026,
+  and the raw responses are in `data/junior.json` and `data/testbar.json` in this repo and in the owning repos.
+- **Real:** the four audio files in `audio/`. They were generated with the ElevenLabs API on 19 December 2026.
+- **Fictional:** company, institute and person names in the hirist dataset. They are shown as they came back. The only
+  real company names we hold anywhere are jobtruth's four Lever boards.
+- **Rule based, not a model:** the bullet rewrite in this build. It runs in the browser and needs no key. The model
+  path is the same widget calling a proxy that holds the key as a secret with a hard daily cap; that proxy is not in
+  this build, and the page says which path produced the line.
+- **Not claimed:** that hirist hides pay. 96.6% of active postings publish a band.
 
-Jobs, skills, salaries and application outcomes are real hirist data. Company, institute and person names in that
-dataset are fictional, and are shown as they came back.
+No key, token or secret is in this repo, any page, or any commit.
 
-## Why a subpath and not the root
+## Build
 
-The root of `bytetrooper.github.io` is left alone on purpose. A user-site repo would take it over, and that is his to use for a portfolio rather than for a hackathon page. `builds` is reversible: delete the repo and the root is untouched.
+```
+python3 tools/build.py
+```
+
+Reads `data/*.json` and writes `index.html`. No network, no key. The page is a single file with the data inlined, so it
+opens from disk and works with the wifi off.
+
+## Data provenance
+
+| File | Pulled | Tool |
+| --- | --- | --- |
+| `data/junior.json` | 2026-12-19T09:57:38Z | `run_sql` over postings and candidates grouped by experience band |
+| `data/testbar.json` | 2026-12-19T09:30:44Z | `get_job` per posting, then the question rules in `tools/questions.py` |
 
 MIT. See `LICENSE`.

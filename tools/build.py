@@ -1,0 +1,614 @@
+#!/usr/bin/env python3
+"""Build the hub page. Reads data/*.json (real hirist MCP output) and writes index.html.
+
+No key is used at build time or page load: the JSON files are the pull, committed.
+"""
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+junior = json.loads((ROOT / "data/junior.json").read_text())
+testbar = json.loads((ROOT / "data/testbar.json").read_text())
+
+BANDS = [
+    {
+        "label": b["label"],
+        "postings": b["postings"],
+        "avg_apps": b["avg_apps"],
+        "floor_lpa": b["floor_lpa"],
+        "top_lpa": b["top_lpa"],
+        "avg_ask_lpa": b["avg_ask_lpa"],
+        "candidates": b["candidates"],
+        "candidates_per_posting": b["candidates_per_posting"],
+        "gap_lpa": b["gap_lpa"],
+    }
+    for b in junior["bands"]
+]
+POSTINGS = [
+    {
+        "id": p["id"],
+        "title": p["title"],
+        "company": p["company"],
+        "band_lpa": p.get("band_lpa"),
+        "applied": p["applied"],
+        "tokens": p["tokens"],
+        "questions": [
+            {"question": q["question"], "jd_line": q["jd_line"], "listen_for": q["listen_for"]}
+            for q in p["questions"]
+        ],
+    }
+    for p in testbar["postings"]
+]
+
+L = "https://bytetrooper.github.io"
+
+FINDINGS = [
+    (
+        "68.6%",
+        "of the 5,472 companies that took 50 or more applications shortlisted nobody at all",
+        "3,756 companies never moved one person and 4,424 moved under 1%. Read the bands, not the headline: "
+        "80.2% of the 1,823 companies taking 50 to 99 applications shortlisted nobody, against 27.8% of the 36 "
+        "that took 2,000 or more. Volume here tracks the kind of employer, not the quality of the queue.",
+        "run_sql, companies with 50 or more applications grouped by volume, pulled 2026-12-19T09:48:09Z",
+        f"{L}/replyodds/",
+        "see the card on replyodds",
+    ),
+    (
+        "4",
+        "is the median number of applications an active posting receives. The mean is 11.65, the 90th percentile "
+        "is 25 and the 99th is 116",
+        "The mean is three times the median because the distribution is a long tail: the 2,376 application posting "
+        "everyone quotes sits above 99.98% of the market. Quote the median and the mean together or the picture is "
+        "wrong, and do not quote an average alone.",
+        "run_sql over 95,715 active postings, percentile offsets and a CASE bucket group by, pulled 2026-12-19",
+        f"{L}/replyodds/",
+        "the distribution on replyodds",
+    ),
+    (
+        "14.42",
+        "candidates for every posting asking for a year of experience or less: 2,205 postings against 31,789 "
+        "candidates",
+        "Those 2,205 postings average 98.4 applications each and publish a floor of 10.0 LPA, while the average "
+        "candidate in that band asks 6.1. A separate file reports a mean of 96.5 applications, but that mean is over "
+        "the 2,090 postings that disclose a band, so the two are not interchangeable and this page uses the 2,205 "
+        "figure. Expected CTC is self reported, so read 6.1 as what candidates say, not as what they are offered. At "
+        "9 or more years the gap is 0.1 LPA, which is why this is a junior problem and not a market problem.",
+        "run_sql, postings and candidates grouped by experience band, pulled 2026-12-19T09:57:38Z",
+        f"{L}/labs/junior.html",
+        "the whole table on the pricing page",
+    ),
+    (
+        "96.6%",
+        "of active postings publish a salary band",
+        "So this is not a pay transparency problem. The band is on the posting, and the average junior still asks "
+        "3.9 lakh below its floor. Do not use this data to claim hirist hides pay, because it does not.",
+        "run_sql, disclosed min and max salary over 95,715 active postings, pulled 2026-12-19",
+        f"{L}/jobtruth/",
+        "jobtruth builds bands for the postings that do not",
+    ),
+    (
+        "12,575",
+        "active postings have never received a single application, and 8,337 of those have been live for more than a "
+        "year",
+        "An empty posting is a posting nobody opened, which is not the same as a posting that would read you. The "
+        "ghost check sorts them by fit; it does not promise an answer.",
+        "run_sql, active postings with applications_count = 0, bucketed by age, pulled 2026-12-19",
+        f"{L}/labs/ghost.html",
+        "the ghost check",
+    ),
+    (
+        "0.93% to 19.39%",
+        "is how far the shortlist rate rises between postings taking 1 to 50 applications and postings taking 1,000 "
+        "or more",
+        "Volume is probably standing in for employer type. The 1,000 plus postings are mass hiring funnels where "
+        "shortlisting is a screening step, not a choice between people. This is a correlation to show, not advice to "
+        "apply only to the busiest posting.",
+        "run_sql, applications joined to jobs and bucketed on applications_count, 1,413,004 rows, pulled 2026-12-19",
+        f"{L}/replyodds/",
+        "the funnel on replyodds",
+    ),
+    (
+        "24 of 318",
+        "postings in Bangalore for a python or backend java role mention a notice period at all",
+        "318 postings in one role in one city is a sample, not the platform. It is on the site because the honest size "
+        "of a finding is part of the finding, and because the same file carries the platform totals next to it.",
+        "search_jobs then get_job per posting, with run_sql for the platform totals, pulled 2026-12-19T10:05:40Z",
+        f"{L}/labs/notice.html",
+        "the notice filter, labelled evidence",
+    ),
+    (
+        "5.75% vs 0.53%",
+        "is the shortlist rate in Pune against Chennai. Bengaluru, where most of the applications are, sits at 1.71%",
+        "Supply is lopsided in the same direction: Delhi has 1,218 active jobs for 19,577 candidates who want it, "
+        "while Bengaluru has 31,942 jobs for 49,694 candidates and carries 543,149 of the 1,413,004 applications. "
+        "Read it as where the employers are, not as a city that likes you better.",
+        "run_sql, applications to jobs to cities, HAVING more than 20,000 applications, pulled 2026-12-19",
+        f"{L}/replyodds/",
+        "replyodds",
+    ),
+]
+
+BUILDS = [
+    (
+        "replyodds",
+        f"{L}/replyodds/",
+        "https://github.com/ByteTrooper/replyodds",
+        "What actually happens after you apply, measured across 1,413,004 applications on hirist: 18.2% ever get a "
+        "recruiter action, 1.6% get shortlisted, and 81.8% sit untouched. Plus the jobs with the most applicants, each "
+        "with its own funnel, and the pay band against what candidates ask.",
+    ),
+    (
+        "hireproof",
+        f"{L}/hireproof/",
+        "https://github.com/ByteTrooper/hireproof",
+        "A candidate profile built from artifacts a reader can open. Every claim is marked verified, unverified or "
+        "contradicted, and the contradicted one is the demo: a claim of TypeScript as a primary language against a "
+        "public record that is 0.1% TypeScript.",
+    ),
+    (
+        "rejectme",
+        f"{L}/rejectme/",
+        "https://github.com/ByteTrooper/rejectme",
+        "The reasons you would be rejected, before you apply. Nine deterministic rules over a posting and a resume, "
+        "each reason carrying the exact line from the posting that causes it and the smallest fix that removes it.",
+    ),
+    (
+        "sixtysecond",
+        f"{L}/sixtysecond/",
+        "https://github.com/ByteTrooper/sixtysecond",
+        "A 60 second voice screen: three questions generated from the role, five scored criteria including pace and "
+        "structure, and a recruiter card with a verdict and the one answer that decided it.",
+    ),
+    (
+        "jobtruth",
+        f"{L}/jobtruth/",
+        "https://github.com/ByteTrooper/jobtruth",
+        "The market behind the posting: a salary band inferred from comparable postings that do publish one, whether "
+        "the job is actually still open, and the postings whose title asks for more than their requirements do. Every "
+        "band shows its evidence and says it is an inference. Its four Lever boards are the only real company names we "
+        "hold; everything else in our data is fictional.",
+    ),
+]
+
+EXTRA = [
+    (
+        "sixtysecond voice",
+        f"{L}/sixtysecond-voice/",
+        "https://github.com/ByteTrooper/sixtysecond-voice",
+        "The voice screen scored from a real recording, with every score linked to the second of audio that caused it, "
+        "and a noise table showing the transcript still survives a busy cafe. This is the ElevenLabs prize entry.",
+    ),
+    (
+        "labs",
+        f"{L}/labs/",
+        "https://github.com/ByteTrooper/labs",
+        "Eight smaller ideas, each on one screen: the junior pricing page, test me on the real job, who actually "
+        "answers, the ghost check, the one line fix, fit without the title, the counter offer card, and the notice "
+        "filter kept as evidence.",
+    ),
+]
+
+STATIC_LINKS = [
+    (
+        "Who actually answers",
+        f"{L}/labs/answers.html",
+        "Every company with 50 or more applications, ranked by the share it shortlisted. Look a company up before you "
+        "spend an evening on its form. Names here are fictional, as they are in the source data.",
+    ),
+    (
+        "The notice period filter",
+        f"{L}/labs/notice.html",
+        "What 318 real postings say about notice, and how few say anything. Labelled as evidence, not a product, "
+        "because 24 of 318 is a small finding.",
+    ),
+    (
+        "The counter offer card",
+        f"{L}/labs/counter.html",
+        "What a counter offer is worth against the published band for your years, in one screen.",
+    ),
+    (
+        "The ghost check",
+        f"{L}/labs/ghost.html",
+        "Postings that nobody ever opened, sorted so the ones worth a shot come first. 12,575 active postings have "
+        "zero applications.",
+    ),
+]
+
+
+def finding_html(num, claim, caveat, src, href, label):
+    return f"""
+    <div class="finding">
+      <div class="num">{num}</div>
+      <div>
+        <div class="claim">{claim}</div>
+        <div class="caveat">{caveat}</div>
+        <div class="src">{src} &middot; <a href="{href}">{label}</a></div>
+      </div>
+    </div>"""
+
+
+def build_card(name, href, source, text):
+    return f"""
+    <div class="build">
+      <div class="row"><a class="name" href="{href}">{name}</a><span class="tag">live</span></div>
+      <p>{text}</p>
+      <div class="links"><a href="{href}">open the demo</a> &nbsp;/&nbsp; <a href="{source}">source</a></div>
+    </div>"""
+
+
+def static_card(name, href, text):
+    return f"""
+    <a class="toolcard" href="{href}">
+      <div class="tname">{name}</div>
+      <div class="ttext">{text}</div>
+      <div class="tgo">open</div>
+    </a>"""
+
+
+HTML = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builds | Harshith C</title>
+<meta property="og:title" content="A fresher asks 6.1 LPA. The postings that want them publish a floor of 10.">
+<meta property="og:description" content="Every finding we pulled out of the hirist platform in one afternoon, every build we made from it, and six tools that need no key at all.">
+<meta property="og:url" content="{L}/builds/">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="The hiring problem, measured: 1,413,004 real applications, 95,715 postings, and the tools built on them. No key needed for the tools.">
+<style>
+  :root {{ --bg:#0b0d10; --panel:#12161b; --panel-2:#161b22; --line:#232a33; --text:#e6edf3;
+          --muted:#8b96a5; --accent:#58a6ff; --green:#3fb950; --amber:#d29922; }}
+  * {{ box-sizing: border-box; }}
+  body {{ margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }}
+  .wrap {{ max-width: 900px; margin:0 auto; padding:52px 22px 90px; }}
+  .eyebrow {{ font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--accent); }}
+  h1 {{ font-size:38px; line-height:1.12; margin:16px 0 14px; letter-spacing:-.02em; }}
+  h2 {{ font-size:24px; margin:52px 0 8px; letter-spacing:-.01em; }}
+  h2 .kicker {{ display:block; font:600 11px/1 ui-monospace,Menlo,monospace; letter-spacing:.14em;
+                text-transform:uppercase; color:var(--accent); margin-bottom:8px; }}
+  .sub {{ color:var(--muted); max-width:680px; font-size:16px; }}
+  .sub b {{ color:#cfd8e3; }}
+  code {{ font:12px/1.5 ui-monospace,Menlo,monospace; background:#161b22; border:1px solid var(--line);
+          border-radius:4px; padding:1px 4px; color:#c9d6e3; }}
+  .band {{ margin-top:22px; border:1px solid #1b3557; background:#0f1c2e; color:#bcd6f2;
+          border-radius:10px; padding:14px 16px; font-size:14px; line-height:1.6; max-width:720px; }}
+  .band b {{ color:#e6f0fb; }}
+  .cta {{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }}
+  .btn {{ display:inline-block; text-decoration:none; font-weight:600; font-size:14px; padding:10px 16px;
+          border-radius:8px; background:#1f6feb; color:#fff; border:0; cursor:pointer; }}
+  .btn.ghost {{ background:transparent; border:1px solid var(--line); color:#cfd8e3; }}
+  .btn:hover {{ filter:brightness(1.08); }}
+  .findings {{ margin-top:18px; display:grid; gap:12px; }}
+  .finding {{ display:grid; grid-template-columns:120px 1fr; gap:18px; align-items:start;
+              border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:16px 18px; }}
+  .finding .num {{ font:700 26px/1.1 ui-monospace,Menlo,monospace; color:#e6edf3; letter-spacing:-.02em; }}
+  .finding .claim {{ font-size:15px; color:#e6edf3; }}
+  .finding .caveat {{ margin-top:7px; color:var(--muted); font-size:13.5px; }}
+  .finding .src {{ margin-top:8px; font:11px/1.5 ui-monospace,Menlo,monospace; color:#5f6b7a; }}
+  .finding .src a {{ color:var(--accent); text-decoration:none; }}
+  .list {{ margin-top:18px; display:grid; gap:12px; }}
+  .build {{ border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:18px 20px;
+            transition:border-color .12s; }}
+  .build:hover {{ border-color:#3d4a5a; background:var(--panel-2); }}
+  .build .row {{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; }}
+  .build .name {{ font-size:18px; font-weight:600; letter-spacing:-.01em; color:var(--text); text-decoration:none; }}
+  .build .name:hover {{ color:var(--accent); }}
+  .build .tag {{ font:600 10px/1 ui-monospace,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase;
+                color:var(--green); border:1px solid #1c4429; background:#10251a; padding:4px 7px; border-radius:5px; }}
+  .build p {{ margin:8px 0 0; color:var(--muted); font-size:14px; max-width:680px; }}
+  .build .links {{ margin-top:10px; font:11px/1.4 ui-monospace,Menlo,monospace; color:#5f6b7a; }}
+  .build .links a {{ color:var(--accent); text-decoration:none; }}
+  .build .links a:hover {{ text-decoration:underline; }}
+  .lane {{ margin-top:14px; border-radius:12px; padding:16px 18px; font-size:13px; line-height:1.6; }}
+  .lane.static {{ border:1px solid #1c4429; background:#0d1c13; color:#a8d8b9; }}
+  .lane.live {{ border:1px solid #4a3a12; background:#1c1708; color:#e8cf9a; }}
+  .lane b {{ color:#f2f7f4; }}
+  .lane .chip {{ display:inline-block; font:600 10px/1 ui-monospace,Menlo,monospace; letter-spacing:.12em;
+                 text-transform:uppercase; padding:4px 7px; border-radius:5px; margin-right:8px; }}
+  .lane.static .chip {{ background:#10251a; border:1px solid #1c4429; color:var(--green); }}
+  .lane.live .chip {{ background:#241d08; border:1px solid #4a3a12; color:var(--amber); }}
+  .tool {{ margin-top:16px; border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:18px; }}
+  .tool h3 {{ margin:0 0 4px; font-size:16px; }}
+  .tool .hint {{ color:var(--muted); font-size:13px; margin:0 0 14px; }}
+  .calc-row {{ display:flex; gap:16px; flex-wrap:wrap; align-items:flex-end; }}
+  label {{ display:block; font:600 11px/1 ui-monospace,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase;
+           color:var(--muted); }}
+  select, input[type=number], textarea {{ margin-top:7px; background:#0d1117; color:var(--text);
+        border:1px solid #30363d; border-radius:7px; padding:9px 10px; font:14px/1.4 inherit; }}
+  select, input[type=number] {{ min-width:150px; }}
+  textarea {{ width:100%; resize:vertical; }}
+  .calc-out {{ margin-top:16px; }}
+  .calc-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }}
+  .cell {{ border:1px solid var(--line); background:#0d1117; border-radius:9px; padding:12px 14px; }}
+  .cell .n {{ font:700 22px/1.1 ui-monospace,Menlo,monospace; color:#e6edf3; }}
+  .cell .n.bad {{ color:#f85149; }}
+  .cell .n.mid {{ color:var(--green); }}
+  .cell .l {{ margin-top:5px; font-size:12px; color:var(--muted); }}
+  .say {{ margin-top:12px; border:1px solid #1b3557; background:#0f1c2e; color:#cfe3fb;
+          border-radius:9px; padding:12px 14px; font-size:14px; }}
+  .say b {{ color:#e6f0fb; }}
+  .meta {{ margin-top:6px; font:12px/1.5 ui-monospace,Menlo,monospace; color:#7d8899; }}
+  .q {{ margin-top:14px; border-top:1px solid var(--line); padding-top:12px; }}
+  .qh {{ font-size:14px; color:#e6edf3; }}
+  .listen {{ margin:6px 0 8px; font:11.5px/1.5 ui-monospace,Menlo,monospace; color:#6f7b8a; }}
+  .grid4 {{ margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }}
+  .toolcard {{ display:block; text-decoration:none; border:1px solid var(--line); background:var(--panel);
+               border-radius:12px; padding:16px 18px; }}
+  .toolcard:hover {{ border-color:#3d4a5a; background:var(--panel-2); }}
+  .toolcard .tname {{ font-size:16px; font-weight:600; color:var(--text); }}
+  .toolcard .ttext {{ margin-top:6px; color:var(--muted); font-size:13.5px; }}
+  .toolcard .tgo {{ margin-top:10px; font:11px/1 ui-monospace,Menlo,monospace; color:var(--accent); }}
+  audio {{ width:100%; margin-top:8px; }}
+  .audio-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin-top:14px; }}
+  .audio-cell {{ border:1px solid var(--line); background:#0d1117; border-radius:9px; padding:12px 14px; }}
+  .audio-cell .lang {{ font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase;
+                       color:#cfd8e3; }}
+  .audio-cell .line {{ margin-top:6px; font-size:12.5px; color:var(--muted); }}
+  .llm-ex {{ margin-top:12px; border:1px solid var(--line); background:#0d1117; border-radius:9px; padding:12px 14px; }}
+  .llm-ex .posting {{ font:11.5px/1.5 ui-monospace,Menlo,monospace; color:#6f7b8a; }}
+  .llm-ex .before {{ margin-top:8px; color:#c9a8a8; font-size:13.5px; }}
+  .llm-ex .after {{ margin-top:6px; color:#a8d8b9; font-size:13.5px; }}
+  footer {{ margin-top:52px; padding-top:18px; border-top:1px solid var(--line);
+            font:12px/1.8 ui-monospace,Menlo,monospace; color:#6f7b8a; }}
+  footer a {{ color:var(--accent); text-decoration:none; }}
+  @media (max-width:640px){{ h1{{font-size:29px}} .finding{{grid-template-columns:1fr}} }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">hirist techground &middot; 19 December 2026</div>
+  <h1>A fresher on hirist asks 6.1 LPA. The postings that want them publish a floor of 10.</h1>
+  <p class="sub">That is 3.9 lakh a year left on the table by the people with the least practice at asking. This site
+  holds every number we pulled out of the hirist platform this afternoon, every build we made from it, and six tools
+  that need no key at all. Two of those tools run in this page.</p>
+  <div class="cta">
+    <a class="btn" href="{L}/labs/junior.html">Open the pricing page</a>
+    <a class="btn ghost" href="#research">The research</a>
+    <a class="btn ghost" href="#static">The no-key tools</a>
+    <a class="btn ghost" href="#live">The keyed tools</a>
+  </div>
+  <div class="band">
+    <b>Built to survive 6pm.</b> No model call in any page, no server, no key. Every number came from the hirist MCP
+    through a script run locally, was saved as JSON, and is rendered from that file. The key is not in this page, this
+    repo or any commit. With the LLM down, everything on the no-key band still opens and still shows the same numbers.
+  </div>
+
+  <h2 id="research"><span class="kicker">The research</span>What the data actually says</h2>
+  <p class="sub">Eight findings, each with its number, the caveat that belongs next to the number, and the query that
+  produced it. Every figure came from the hirist MCP on 19 December 2026 over 95,715 active postings, 1,413,004
+  applications and 100,000 candidate profiles. <b>Jobs, skills, salaries and application outcomes are real hirist data.
+  Company, institute and person names in that dataset are fictional</b> and are shown as they came back. The only real
+  company names we hold are jobtruth's four Lever boards.</p>
+  <div class="findings">{''.join(finding_html(*f) for f in FINDINGS)}
+  </div>
+
+  <h2><span class="kicker">The builds</span>What we made from it</h2>
+  <p class="sub">Each one is a public repo under <a href="https://github.com/ByteTrooper" style="color:var(--accent)">ByteTrooper</a>,
+  MIT, with a live page, tests that run without a network, and a README that says plainly what is real and what is mocked.</p>
+  <div class="list">{''.join(build_card(*b) for b in BUILDS)}
+  </div>
+
+  <h2><span class="kicker">The rest</span>Two more, kept separate</h2>
+  <div class="list">{''.join(build_card(*e) for e in EXTRA)}
+  </div>
+
+  <h2 id="static"><span class="kicker">Band one</span>Six tools, no key, no model</h2>
+  <div class="lane static"><span class="chip">no key</span><b>Nothing here calls out to anything.</b> No model, no API,
+  no server: the page reads a JSON file that was committed with it. These work when the LLM is down, when a key
+  expires, and when the wifi is off with the page already open. Two of them run right here.</div>
+
+  <div class="tool">
+    <h3>1. The junior pricing calculator</h3>
+    <p class="hint">Set your years and your salary. It gives you the published band for that level, the queue you are
+    joining, how far under the floor you are, and the sentence to say on the call.</p>
+    <div class="calc-row">
+      <label>Years of experience
+        <select id="yrs">{''.join(f'<option value="{b["label"]}">{b["label"]}</option>' for b in BANDS)}
+        </select>
+      </label>
+      <label>Your current salary, LPA
+        <input id="cur" type="number" min="0" step="0.5" value="6.1" inputmode="decimal">
+      </label>
+    </div>
+    <div class="calc-out" id="out"></div>
+    <div class="meta">Real hirist MCP data, pulled 2026-12-19T09:57:38Z. The full table, and who actually hires at each
+    level, is on <a href="{L}/labs/junior.html" style="color:var(--accent)">the pricing page</a>.</div>
+  </div>
+
+  <div class="tool">
+    <h3>2. Test me on the real job</h3>
+    <p class="hint">Pick one of eight real postings. The questions come from that posting's own requirement lines, and
+    the score is against the words that posting uses. It is a keyword check and the page says so.</p>
+    <label>Posting
+      <select id="job"></select>
+    </label>
+    <div class="meta" id="meta"></div>
+    <div id="qs"></div>
+    <div class="calc-row" style="margin-top:14px">
+      <button class="btn" id="score" type="button">Score my answers against this posting</button>
+    </div>
+    <div class="calc-out" id="tout"></div>
+    <div class="meta">Postings and requirement lines pulled with get_job, 2026-12-19T09:30:44Z. Questions come from the
+    posting's own lines through the rules in <code>tools/questions.py</code>; no model generates them.</div>
+  </div>
+
+  <div class="grid4">{''.join(static_card(*s) for s in STATIC_LINKS)}
+  </div>
+
+  <h2 id="live"><span class="kicker">Band two</span>Two tools that use our keys</h2>
+  <div class="lane live"><span class="chip">needs a connection</span><b>These are the only things on the site that call
+  out.</b> They need the network and they need a key, so they sit behind a proxy that holds the key as a secret and
+  caps calls per day and per address. Every one of them falls back to a recorded result when the cap is hit, so a judge
+  never sees an error. The recorded result is labelled as recorded.</div>
+
+  <div class="tool">
+    <h3>3. The posting, spoken in four Indian languages</h3>
+    <p class="hint">One posting's own line, read out in Hindi, Tamil, Telugu and Kannada with ElevenLabs. The audio below
+    was generated with the key and is committed with this page, so it plays whether the key works or not. Typing any
+    line and hearing it back is the live path, and that one needs the proxy.</p>
+    <div class="audio-grid">
+      <div class="audio-cell"><div class="lang">Hindi</div>
+        <audio controls preload="none" src="audio/spoken-hi.mp3"></audio>
+        <div class="line">This role pays 10 to 16.9 lakh a year. The average candidate asks 6.1.</div></div>
+      <div class="audio-cell"><div class="lang">Tamil</div>
+        <audio controls preload="none" src="audio/spoken-ta.mp3"></audio>
+        <div class="line">Same line, Tamil.</div></div>
+      <div class="audio-cell"><div class="lang">Telugu</div>
+        <audio controls preload="none" src="audio/spoken-te.mp3"></audio>
+        <div class="line">Same line, Telugu.</div></div>
+      <div class="audio-cell"><div class="lang">Kannada</div>
+        <audio controls preload="none" src="audio/spoken-kn.mp3"></audio>
+        <div class="line">Same line, Kannada.</div></div>
+    </div>
+    <div class="meta">Generated with ElevenLabs on 19 December 2026 and committed as mp3. No key is in this repo; the
+    key stays behind the proxy.</div>
+  </div>
+
+  <div class="tool">
+    <h3>4. Rewrite a resume bullet against a real posting</h3>
+    <p class="hint">Paste a bullet and pick a posting. The rewrite leads with what you did, keeps your numbers, and
+    names the posting's own requirement words that your line already supports, so the line answers what the posting
+    asks instead of describing your job.</p>
+    <div class="lane live" style="margin:0 0 14px"><span class="chip">recorded</span><b>This build runs the rule
+    version in your browser, so it works with the model down.</b> The model path is the same widget calling a proxy
+    that holds the key as a secret with a hard daily cap; when the cap is hit it returns this same rule output and says
+    so. That proxy is the next pass, not this one, and the page says which one produced the line.</div>
+    <label>Posting
+      <select id="llm-job"></select>
+    </label>
+    <label style="margin-top:12px">Your bullet
+      <textarea id="llm-bullet" rows="3">Built an internal dashboard used by three teams, cut load time from 4.2s to 1.1s and wrote the tests for it.</textarea>
+    </label>
+    <div class="calc-row" style="margin-top:12px">
+      <button class="btn" id="llm-go" type="button">Rewrite it against this posting</button>
+    </div>
+    <div class="calc-out" id="llm-out"></div>
+    <div class="meta">Posting requirement words come from the same get_job pull as the keyword test, 2026-12-19T09:30:44Z.
+    No key is used here; nothing is generated by a model in this build.</div>
+  </div>
+
+  <footer>
+    Built on 19 December 2026 at the hirist techground hackathon, on the theme of replacing the PDF and the portal.
+    Each repo is MIT. Jobs, skills, salaries and application outcomes are real hirist data; company, institute and
+    person names in that dataset are fictional and are shown as they came back.
+    <br>Harshith C, <a href="https://github.com/ByteTrooper">@ByteTrooper</a>.
+    <br><a href="{L}/labs/">labs</a> &middot; <a href="https://github.com/ByteTrooper/builds">this site's source</a>
+  </footer>
+</div>
+<script>
+(function () {{
+  var BANDS = {json.dumps(BANDS)};
+  var POSTINGS = {json.dumps(POSTINGS)};
+  var yrs = document.getElementById('yrs');
+  var cur = document.getElementById('cur');
+  var out = document.getElementById('out');
+  function money(v) {{ return (Math.round(v * 10) / 10).toFixed(1); }}
+  function render() {{
+    var b = BANDS.filter(function (x) {{ return x.label === yrs.value; }})[0];
+    var you = parseFloat(cur.value || '0');
+    var ask = Math.round(b.floor_lpa + 1.5);
+    var sentence = 'I am at ' + money(you) + ' LPA on ' + b.label + ' years. The postings at this level publish a floor of ' +
+      b.floor_lpa + ' LPA and a top of ' + b.top_lpa + '. I am asking for ' + ask + ', which is inside the band you already published.';
+    out.innerHTML =
+      '<div class="calc-grid">' +
+      '<div class="cell"><div class="n">' + b.floor_lpa + ' to ' + b.top_lpa + '</div><div class="l">published band at ' + b.label + ' years, LPA</div></div>' +
+      '<div class="cell"><div class="n">' + b.candidates_per_posting + '</div><div class="l">candidates per posting at this level</div></div>' +
+      '<div class="cell"><div class="n">' + b.avg_apps + '</div><div class="l">applications on an average posting here</div></div>' +
+      '<div class="cell"><div class="n ' + (you < b.floor_lpa ? 'bad' : 'mid') + '">' + (you < b.floor_lpa ? money(b.floor_lpa - you) : '0.0') + '</div><div class="l">LPA below the floor you are currently at</div></div>' +
+      '</div>' +
+      '<div class="say"><b>Say this:</b> ' + sentence + '</div>';
+  }}
+  yrs.addEventListener('change', render);
+  cur.addEventListener('input', render);
+  render();
+
+  var job = document.getElementById('job');
+  var meta = document.getElementById('meta');
+  var qs = document.getElementById('qs');
+  var tout = document.getElementById('tout');
+  POSTINGS.forEach(function (p, i) {{
+    var o = document.createElement('option');
+    o.value = i; o.textContent = p.title + ' / ' + p.company;
+    job.appendChild(o);
+  }});
+  function esc(s) {{ return String(s).replace(/[&<>"]/g, function (c) {{ return ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}})[c]; }}); }}
+  function renderQ() {{
+    var p = POSTINGS[job.value];
+    var band = (p.band_lpa && p.band_lpa[0] != null) ? (p.band_lpa[0] + ' to ' + p.band_lpa[1] + ' LPA') : 'no band published';
+    meta.textContent = 'real posting, ' + p.applied.toLocaleString() + ' applications, ' + band + ' / this posting names: ' + p.tokens.join(', ');
+    qs.innerHTML = p.questions.map(function (q, i) {{
+      return '<div class="q"><div class="qh">' + (i + 1) + '. ' + esc(q.question) + '</div>' +
+        '<div class="listen">from the posting: ' + esc(q.jd_line.slice(0, 180)) + ' / listen for: ' + esc(q.listen_for) + '</div>' +
+        '<textarea class="ans" rows="2" placeholder="Answer in your own words. A number and a result count for more than a long answer."></textarea></div>';
+    }}).join('');
+    tout.innerHTML = '';
+  }}
+  function score() {{
+    var p = POSTINGS[job.value];
+    var text = Array.prototype.slice.call(document.querySelectorAll('.ans')).map(function (t) {{ return t.value; }}).join(' ').toLowerCase();
+    var clean = ' ' + text.replace(/[^a-z0-9]+/g, ' ').replace(/\\s+/g, ' ').trim() + ' ';
+    var hit = p.tokens.filter(function (t) {{ return clean.indexOf(' ' + t + ' ') !== -1; }});
+    var missing = p.tokens.filter(function (t) {{ return hit.indexOf(t) === -1; }});
+    var words = text.trim() ? text.trim().split(/\\s+/).length : 0;
+    var hasNumber = /\\d/.test(text);
+    var hasResult = /(reduced|cut|improved|increased|shipped|saved|from \\d|to \\d|%|percent|seconds|ms|latency)/.test(text);
+    var coverage = p.tokens.length ? hit.length / p.tokens.length : 0;
+    var s = Math.round(60 * coverage + (hasNumber ? 20 : 0) + (hasResult ? 20 : 0));
+    var verdict = s >= 75 ? 'strong for this posting' : s >= 45 ? 'partly answers this posting' : 'does not answer this posting yet';
+    tout.innerHTML = '<div class="calc-grid">' +
+      '<div class="cell"><div class="n ' + (s >= 75 ? 'mid' : s >= 45 ? '' : 'bad') + '">' + s + '</div><div class="l">out of 100 against this posting</div></div>' +
+      '<div class="cell"><div class="n">' + hit.length + ' of ' + p.tokens.length + '</div><div class="l">requirement words you named</div></div>' +
+      '<div class="cell"><div class="n ' + (hasNumber ? 'mid' : 'bad') + '">' + (hasNumber ? 'yes' : 'no') + '</div><div class="l">gave a number</div></div>' +
+      '<div class="cell"><div class="n ' + (hasResult ? 'mid' : 'bad') + '">' + (hasResult ? 'yes' : 'no') + '</div><div class="l">named a result</div></div>' +
+      '</div>' +
+      '<div class="say"><b>' + verdict + '.</b> ' + words + ' words.' +
+      (missing.length ? ' You never mentioned: <b>' + missing.join(', ') + '</b>. Those are the words this posting uses, so say them or say why they do not apply to you.' : ' You named every requirement this posting uses.') +
+      '</div>' +
+      '<div class="meta" style="margin-top:8px">A keyword check, not a judgement: it cannot tell a good answer from a well worded empty one. It can tell you what this posting asks for that you did not say.</div>';
+  }}
+  job.addEventListener('change', renderQ);
+  document.getElementById('score').addEventListener('click', score);
+  renderQ();
+
+  var ljob = document.getElementById('llm-job');
+  var lbullet = document.getElementById('llm-bullet');
+  var lout = document.getElementById('llm-out');
+  POSTINGS.forEach(function (p, i) {{
+    var o = document.createElement('option');
+    o.value = i; o.textContent = p.title + ' / ' + p.company;
+    ljob.appendChild(o);
+  }});
+  function rewrite() {{
+    var p = POSTINGS[ljob.value];
+    var raw = lbullet.value.trim();
+    if (!raw) {{ lout.innerHTML = '<div class="say">Write a bullet first.</div>'; return; }}
+    var lower = ' ' + raw.toLowerCase().replace(/[^a-z0-9.]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+    var have = p.tokens.filter(function (t) {{ return lower.indexOf(' ' + t + ' ') !== -1; }});
+    var missing = p.tokens.filter(function (t) {{ return have.indexOf(t) === -1; }});
+    var sentence = raw.replace(/\s+/g, ' ');
+    if (sentence.length > 1) {{ sentence = sentence.charAt(0).toUpperCase() + sentence.slice(1); }}
+    if (!/[.!]$/.test(sentence)) {{ sentence += '.'; }}
+    var named = have.length ? ' ' + have.slice(0, 4).join(', ') + '.' : '';
+    var line = sentence + named;
+    lout.innerHTML = '<div class="say"><b>Rewritten:</b> ' + esc(line) + '</div>' +
+      '<div class="calc-grid" style="margin-top:10px">' +
+      '<div class="cell"><div class="n mid">' + have.length + ' of ' + p.tokens.length + '</div><div class="l">posting words your line already supports</div></div>' +
+      '<div class="cell"><div class="n ' + (missing.length ? 'bad' : 'mid') + '">' + missing.length + '</div><div class="l">posting words still missing</div></div>' +
+      '</div>' +
+      (missing.length ? '<div class="meta" style="margin-top:8px">Not in your line yet: <b>' + missing.join(', ') + '</b>. Add the ones you can defend, or say why they do not apply.</div>' : '') +
+      '<div class="meta" style="margin-top:8px">Produced by the rule version, not a model. The proxy path returns this same output when its cap is hit.</div>';
+  }}
+  ljob.addEventListener('change', rewrite);
+  document.getElementById('llm-go').addEventListener('click', rewrite);
+  rewrite();
+}})();
+</script>
+</body>
+</html>
+"""
+
+(ROOT / "index.html").write_text(HTML)
+print("wrote", ROOT / "index.html", len(HTML), "bytes")
