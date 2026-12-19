@@ -20,11 +20,11 @@ The front door: all the research, every build, and the tools, on one static site
 
 - **Real:** every number on the page. It came out of the hirist MCP through a script run locally on 19 December 2026,
   and the raw responses are in `data/junior.json` and `data/testbar.json` in this repo and in the owning repos.
-- **Real, and partly unverified:** the spoken postings, on the voice page the hub links to,
-  `sixtysecond-voice/spoken.html`. Fourteen clips in five languages. Hindi and Tamil hold up when transcribed back, the
-  figures come through intact on repeat runs. Kannada and Telugu do not survive that check, so this repo does not claim
-  them: hear them, but have a speaker check the numbers before relying on them. This repo carries no audio of its own; an
-  earlier set of four clips made here was pulled for the same reason.
+- **Real, checked by transcription:** the three clips in `audio/`, generated with the ElevenLabs API on 19 December 2026.
+  Hindi, Tamil and Kannada, each transcribed back twice with identical results; the Kannada clip says 16 lakh 90 thousand
+  where the text says 16.9, which is the same money in the way Kannada says it. Telugu was generated and dropped: its
+  figures did not survive the check on any attempt. An earlier set of four clips made for the hub was pulled for the same
+  reason.
 - **Fictional:** company, institute and person names in the hirist dataset. They are shown as they came back. The only
   real company names we hold anywhere are jobtruth's four Lever boards.
 - **Rule based, not a model:** the bullet rewrite in this build. It runs in the browser and needs no key. The model
