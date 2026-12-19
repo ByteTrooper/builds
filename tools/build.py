@@ -232,20 +232,18 @@ def svg_pairs(items, unit=" LPA", w=640, rowh=50, labelw=170):
     return "".join(out)
 
 
-def svg_funnel(steps, w=640, rowh=56, labelw=0):
+def html_funnel(steps):
     mx = steps[0][1]
-    h = rowh * len(steps) + 6
-    out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img">']
-    for i, (lab, v, note) in enumerate(steps):
-        y = i * rowh + 4
-        bw = max(24, round((w - 210) * (v / mx)))
-        out.append(f'<rect x="0" y="{y}" width="{bw}" height="26" rx="4" class="svg-bar" opacity="{1 - i*0.12:.2f}"/>')
-        out.append(f'<text x="{bw+10}" y="{y+11}" class="svg-val">{v}</text>')
-        out.append(f'<text x="{bw+10}" y="{y+24}" class="svg-lab">{esc(lab)}</text>')
-        if note:
-            out.append(f'<text x="{w-4}" y="{y+17}" text-anchor="end" class="svg-lab">{esc(note)}</text>')
-    out.append("</svg>")
-    return "".join(out)
+    rows = []
+    for lab, v, note in steps:
+        pct = max(4, round(100.0 * v / mx))
+        rows.append(
+            f'<div class="frow"><div class="lhs"><div class="barwrap">'
+            f'<div class="bar" style="width:{pct}%"></div></div>'
+            f'<div class="vcol"><b>{v}</b><span>{esc(lab)}</span></div></div>'
+            f'<div class="note">{esc(note)}</div></div>'
+        )
+    return '<div class="funnel">' + "".join(rows) + "</div>"
 
 
 CHART_VOLUME = svg_bars([("1 to 50 applications", 0.93), ("51 to 200", 1.14),
@@ -359,7 +357,7 @@ def apps_html():
         f'<div class="cell"><div class="n">{c["count"]}</div><div class="l">{c["label"]}</div></div>'
         for c in APPS["counts"]
     )
-    funnel = svg_funnel([
+    funnel = html_funnel([
         ("applications", 677, "since 3 December"),
         ("rejections", 20, "about 3 percent"),
         ("real conversations", 6, "about 0.9 percent"),
@@ -480,19 +478,19 @@ HTML = f"""<!doctype html>
   /* hero figures */
   .hero-screen {{ min-height:calc(100svh - 108px); display:flex; flex-direction:column; justify-content:center; gap:8px;
                   position:relative; padding:20px 0 22px; }}
-  .hero-grid {{ margin-block:auto; display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:clamp(20px,4vw,54px);
+  .hero-grid {{ margin-block:auto; display:grid; align-items:center; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:clamp(20px,4vw,54px);
                 align-items:center; }}
-  .hl {{ font:800 clamp(1.15rem,1.85vw,1.6rem)/1.26 ui-monospace,Menlo,monospace; letter-spacing:-.02em;
-         margin:0; color:#f4f8fc; max-width:30ch; }}
-  .setup {{ margin:14px 0 0; font-size:.95rem; line-height:1.5; color:#cfdae6; max-width:520px; }}
+  .hl {{ font:800 clamp(1.3rem,2.3vw,2rem)/1.2 ui-monospace,Menlo,monospace; letter-spacing:-.025em;
+         margin:0; color:#f4f8fc; max-width:26ch; }}
+  .setup {{ margin:18px 0 0; font-size:1rem; line-height:1.5; color:#cfdae6; max-width:520px; }}
   .hero-screen .figs {{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,3vw,36px);
                        margin-top:24px; align-items:start; }}
   .hero-screen .fig {{ min-width:0; }}
   .hero-screen .fig .l {{ max-width:none; font-size:.6rem; letter-spacing:.07em; line-height:1.45;
                           overflow-wrap:break-word; }}
   .hero-screen .fig .n {{ white-space:nowrap; }}
-  .hero-screen .fig .n {{ font-size:clamp(1.5rem,3vw,2.3rem); letter-spacing:-.05em; }}
-  .hero-screen .cta {{ margin-top:24px; }}
+  .hero-screen .fig .n {{ font-size:clamp(1.9rem,4vw,3rem); letter-spacing:-.05em; }}
+  .hero-screen .cta {{ margin-top:26px; }}
   .say.invalid {{ border-left-color:#f0b45a; color:#f3d9b0; }}
   .caveat-line {{ color:var(--muted); font-size:.8rem; line-height:1.5; margin:10px 0 0; max-width:520px; }}
   .chartcard {{ margin:0; border:1px solid var(--line); border-radius:12px; background:#0a0e14;
@@ -572,6 +570,20 @@ HTML = f"""<!doctype html>
   .svg-val {{ fill:#f2f6fa; font:700 13px ui-monospace,Menlo,monospace; }}
   .svg-bar {{ fill:var(--accent); }}
   .svg-bar2 {{ fill:#2f3945; }}
+
+  /* funnel: bar, then the value and its label in their own column */
+  .funnel {{ margin:26px 0 6px; max-width:760px; border-top:1px solid var(--line); }}
+  .frow {{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; align-items:center;
+           padding:15px 0; border-bottom:1px solid var(--line); }}
+  .frow .lhs {{ display:flex; align-items:center; gap:18px; min-width:0; }}
+  .frow .barwrap {{ flex:1 1 auto; max-width:300px; min-width:40px; }}
+  .frow .bar {{ height:16px; border-radius:3px; background:var(--accent); }}
+  .frow .vcol {{ display:grid; gap:4px; min-width:0; }}
+  .frow .vcol b {{ font:700 1.15rem/1 ui-monospace,Menlo,monospace; letter-spacing:-.02em; }}
+  .frow .vcol span {{ font-size:.9rem; line-height:1.3; color:var(--muted); }}
+  .frow .note {{ font:.72rem/1.4 ui-monospace,Menlo,monospace; color:#6f7b8a; text-align:right; white-space:nowrap; }}
+  @media (max-width:700px) {{ .frow {{ grid-template-columns:1fr; gap:8px; }}
+      .frow .note {{ text-align:left; }} .frow .barwrap {{ max-width:none; }} }}
 
   /* lists */
   ul.bullets {{ margin:20px 0 0; padding-left:20px; color:var(--muted); font-size:1rem; max-width:700px; }}
@@ -1032,7 +1044,8 @@ HTML = f"""<!doctype html>
     if (!f || el.dataset.counted) return;
     el.dataset.counted = '1';
     if (reduce) {{ el.textContent = f.raw; return; }}
-    var t0 = null, dur = 1200;
+    var t0 = null, dur = 600;
+    setTimeout(function () {{ el.textContent = f.raw; }}, 700);
     function step(t) {{
       if (t0 === null) t0 = t;
       var p = Math.min(1, (t - t0) / dur);
