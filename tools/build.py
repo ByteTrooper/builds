@@ -40,6 +40,8 @@ POSTINGS = [
     for p in testbar["postings"]
 ]
 
+CSS = (ROOT / "tools/page.css").read_text()
+
 L = "https://bytetrooper.github.io"
 
 
@@ -218,8 +220,8 @@ def svg_pairs(items, unit=" LPA", w=640, rowh=50, labelw=170):
     out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img">']
     out.append(f'<rect x="{labelw}" y="2" width="10" height="8" rx="2" class="svg-bar"/>'
                f'<text x="{labelw+16}" y="10" class="svg-lab">published floor</text>'
-               f'<rect x="{labelw+130}" y="2" width="10" height="8" rx="2" class="svg-bar2"/>'
-               f'<text x="{labelw+146}" y="10" class="svg-lab">average ask</text>')
+               f'<rect x="{labelw+152}" y="2" width="10" height="8" rx="2" class="svg-bar2"/>'
+               f'<text x="{labelw+168}" y="10" class="svg-lab">average ask</text>')
     for i, (lab, floor, ask) in enumerate(items):
         y = i * rowh + 18
         bw1 = max(2, round((w - labelw - 80) * floor / mx))
@@ -261,8 +263,8 @@ def svg_hero_bands(w=480, rowh=38, labelw=74):
     out = [f'<svg viewBox="0 0 {w} {h}" width="100%" height="{h}" role="img">']
     out.append('<rect x="0" y="0" width="9" height="8" rx="2" class="svg-bar"/>'
                '<text x="14" y="8" class="svg-lab">published floor</text>')
-    out.append('<rect x="152" y="0" width="9" height="8" rx="2" class="svg-bar2"/>'
-               '<text x="166" y="8" class="svg-lab">average ask</text>')
+    out.append('<rect x="176" y="0" width="9" height="8" rx="2" class="svg-bar2"/>'
+               '<text x="190" y="8" class="svg-lab">average ask</text>')
     for i, (lab, fl, ask) in enumerate(items):
         y = i * rowh + 22
         bw = max(2, round((w - labelw - 86) * fl / mx))
@@ -440,7 +442,10 @@ HTML = f"""<!doctype html>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0a0e14">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500&family=Host+Grotesk:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <title>Almost nobody is shortlisted: 1.6% of 1,413,004 applications</title>
 <meta property="og:title" content="Almost nobody is shortlisted: 1.6% of 1,413,004 applications">
 <meta property="og:description" content="1.6% of 1,413,004 real hirist applications were shortlisted. The findings, the builds and six tools that need no key.">
@@ -448,288 +453,7 @@ HTML = f"""<!doctype html>
 <meta name="twitter:card" content="summary">
 <meta name="description" content="Almost nobody is shortlisted: 1.6% of 1,413,004 real applications. The findings, the builds and six tools that need no key.">
 <style>
-  :root {{ --bg:#08090b; --panel:#0e1116; --panel-2:#131820; --line:#1d232d; --text:#eef2f6;
-          --muted:#a7b1bd; --accent:#4c8dff; --green:var(--accent); --amber:var(--muted); }}
-  * {{ box-sizing: border-box; }}
-  html {{ scroll-behavior: smooth; }}
-  body {{ margin:0; background:var(--bg); color:var(--text);
-         font:1rem/1.65 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-         -webkit-font-smoothing:antialiased; }}
-  .wrap {{ max-width:960px; margin:0 auto; padding:72px 24px 130px; }}
-
-  /* sticky section nav */
-  .snav {{ position:sticky; top:0; z-index:20; display:flex; gap:22px; padding:12px 0 11px;
-          background:#08090b; box-shadow:0 1px 0 var(--line); border-bottom:1px solid var(--line);
-          font:600 .72rem/1 ui-monospace,Menlo,monospace; letter-spacing:.13em; text-transform:uppercase; }}
-  .snav a.on {{ color:#eef4fb; }}
-  .snav a {{ color:#7d8899; text-decoration:none; }}
-  .snav a:hover {{ color:var(--text); }}
-  .snav .brand {{ color:var(--text); margin-right:auto; letter-spacing:.16em; display:inline-flex;
-                  align-items:center; gap:8px; }}
-  .snav .mark {{ width:22px; height:22px; border-radius:4px; display:block; }}
-
-  .eyebrow {{ font:600 .72rem/1 ui-monospace,Menlo,monospace; letter-spacing:.18em; text-transform:uppercase;
-             color:var(--accent); }}
-  h1 {{ font-size:clamp(2.2rem,5.4vw,3.4rem); line-height:1.04; letter-spacing:-.03em; margin:18px 0 0; }}
-  h2 {{ font-size:clamp(1.55rem,3.2vw,2.4rem); line-height:1.12; letter-spacing:-.022em; margin:0; }}
-  h2.lead-h {{ font-size:clamp(1.7rem,3.6vw,2.5rem); line-height:1.06; letter-spacing:-.03em; margin:18px 0 0; }}
-  h3 {{ font-size:1.15rem; line-height:1.3; letter-spacing:-.01em; margin:0 0 6px; }}
-
-  /* hero figures */
-  .hero-screen {{ min-height:0; display:flex; flex-direction:column; justify-content:center; gap:8px;
-                  position:relative; padding:20px 0 22px; }}
-  .hero-grid {{ margin-block:0; display:grid; align-items:center; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:clamp(20px,4vw,54px);
-                align-items:center; }}
-  .hl {{ font:800 clamp(1.3rem,2.3vw,2rem)/1.2 ui-monospace,Menlo,monospace; letter-spacing:-.025em;
-         margin:0; color:#f4f8fc; max-width:26ch; }}
-  .setup {{ margin:18px 0 0; font-size:1rem; line-height:1.5; color:#cfdae6; max-width:520px; }}
-  .hero-screen .figs {{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,3vw,36px);
-                       margin-top:24px; align-items:start; }}
-  .hero-screen .fig {{ min-width:0; }}
-  .hero-screen .fig .l {{ max-width:none; font-size:.6rem; letter-spacing:.07em; line-height:1.45;
-                          overflow-wrap:break-word; }}
-  .hero-screen .fig .n {{ white-space:nowrap; }}
-  .hero-screen .fig .n {{ font-size:clamp(1.45rem,2.5vw,2.2rem); letter-spacing:-.04em; }}
-  .hero-screen .cta {{ margin-top:26px; }}
-  .say.invalid {{ border-left-color:#f0b45a; color:#f3d9b0; }}
-  .caveat-line {{ color:var(--muted); font-size:.8rem; line-height:1.5; margin:10px 0 0; max-width:520px; }}
-  .chartcard {{ margin:0; border:1px solid var(--line); border-radius:12px; background:#0a0e14;
-                padding:18px 18px 16px; }}
-  .chartcard .cap {{ margin:0 0 16px; font:.68rem/1.5 ui-monospace,Menlo,monospace; letter-spacing:.08em;
-                     text-transform:uppercase; color:#6f7b8a; }}
-  .chartcard .chart {{ margin:0; max-width:none; }}
-  .chartcard .foot {{ margin:16px 0 0; font:.68rem/1.5 ui-monospace,Menlo,monospace; color:#5f6b7a; }}
-  .hero-screen .chart svg rect.svg-bar, .hero-screen .chart svg rect.svg-bar2 {{
-      transform-box:fill-box; transform-origin:left center;
-      animation:grow .85s cubic-bezier(.2,.85,.25,1) both; }}
-  .hero-screen .chart svg rect.svg-bar2 {{ animation-delay:.09s; }}
-  @keyframes grow {{ from {{ transform:scaleX(0); opacity:.25; }} to {{ transform:scaleX(1); opacity:1; }} }}
-  @media (prefers-reduced-motion:reduce) {{ .hero-screen .chart svg rect {{ animation:none; }} }}
-  .cue {{ margin-top:18px; padding-top:0; font:.7rem/1 ui-monospace,Menlo,monospace; letter-spacing:.18em;
-          text-transform:uppercase; color:#6f7b8a; }}
-  @media (max-width:900px) {{ .hero-grid {{ grid-template-columns:1fr; gap:20px; }} .hl {{ max-width:none; }} }}
-  @media (max-width:700px) {{ .hero-screen {{ min-height:0; padding:10px 0 18px; }}
-      .hero-screen .chart svg {{ height:auto; max-height:150px; }} .hl {{ font-size:1.12rem; }}
-      .chartcard .cap, .chartcard .foot {{ font-size:.6rem; }} .chartcard {{ padding:12px 12px 8px; }}
-      .setup {{ font-size:.88rem; margin-top:10px; }}
-      .hero-screen .fig .n {{ font-size:1.45rem; }} .hero-screen .fig .l {{ font-size:.55rem; }}
-      .hero-screen .figs {{ gap:14px; }} .chartcard {{ padding:14px 14px 12px; }}
-      .hero-screen .figs {{ margin-top:18px; }} .caveat-line {{ font-size:.86rem; }} }}
-  .figs {{ display:flex; align-items:flex-end; gap:clamp(18px,5vw,56px); flex-wrap:wrap; margin:34px 0 6px; }}
-  .fig .n {{ font:800 clamp(2.6rem,8vw,4rem)/.92 ui-monospace,Menlo,monospace; letter-spacing:-.045em; }}
-  .fig .l {{ overflow-wrap:break-word; margin-top:10px; font:600 .72rem/1.35 ui-monospace,Menlo,monospace; letter-spacing:.1em;
-            text-transform:uppercase; color:var(--muted); max-width:170px; }}
-  .fig.gap .n {{ color:var(--accent); }}
-  .fig.gap .l {{ color:#8fb6ff; }}
-  .lead {{ font-size:1.25rem; line-height:1.5; color:#dbe3ec; max-width:640px; margin:26px 0 0; }}
-  .sub {{ color:var(--muted); max-width:660px; font-size:1rem; margin:12px 0 0; }}
-  .sub b {{ color:#e7eef6; }}
-  code {{ font:.8rem/1.5 ui-monospace,Menlo,monospace; background:#141a22; border:1px solid var(--line);
-         border-radius:4px; padding:1px 5px; color:#c9d6e3; }}
-  .cta {{ display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; }}
-  .btn {{ display:inline-flex; align-items:center; min-height:44px; text-decoration:none; font-weight:600;
-         font-size:.9rem; padding:0 18px; border-radius:9px; background:var(--accent); color:#04080f; border:0;
-         cursor:pointer; }}
-  .btn.ghost {{ background:transparent; border:1px solid var(--line); color:#d5dde6; }}
-  .btn:hover {{ filter:brightness(1.08); }}
-  .btn.small {{ min-height:38px; font-size:.8rem; padding:0 13px; }}
-
-  /* bands */
-  .band {{ margin-top:34px; border-left:2px solid var(--accent); background:#0b0f16; color:#c4d2e2;
-          border-radius:0 8px 8px 0; padding:16px 20px; font-size:.95rem; line-height:1.65; max-width:720px; }}
-  .band b {{ color:#eaf2fb; }}
-  .band a {{ color:#8fb6ff; }}
-
-  /* sections */
-  .sec {{ margin-top:96px; }}
-  #research, #static, #builds, #live, .sec, .track, .findings {{ scroll-margin-top:76px; }}
-  .sechead {{ display:flex; align-items:baseline; gap:16px; }}
-  .sechead .no {{ font:700 .85rem/1 ui-monospace,Menlo,monospace; color:var(--accent); letter-spacing:.1em; }}
-  .sechead h2 {{ flex:1; }}
-  .secsub {{ margin:12px 0 0; font:.78rem/1.6 ui-monospace,Menlo,monospace; color:#6f7b8a; max-width:660px; }}
-  .track {{ margin:64px 0 0; font-size:clamp(1.3rem,2.4vw,1.7rem); letter-spacing:-.02em; }}
-  .track span {{ display:block; margin-top:8px; font:.78rem/1.55 ui-monospace,Menlo,monospace; color:#6f7b8a;
-                letter-spacing:0; text-transform:none; font-weight:400; }}
-  .sub2 {{ margin:32px 0 4px; font:600 .72rem/1.4 ui-monospace,Menlo,monospace; letter-spacing:.13em;
-          text-transform:uppercase; color:#8b96a5; }}
-
-  /* findings: hairlines, not boxes */
-  .findings {{ margin-top:26px; }}
-  .finding {{ display:grid; grid-template-columns:150px 1fr; gap:26px; align-items:start;
-             border-top:1px solid var(--line); padding:26px 0 8px; }}
-  .finding .num {{ font:700 2rem/1 ui-monospace,Menlo,monospace; letter-spacing:-.04em; color:#fff; }}
-  .finding .claim {{ font-size:1.05rem; color:#e9eff6; }}
-  .finding .caveat {{ margin-top:10px; color:var(--muted); font-size:.92rem; }}
-  .finding .src {{ margin-top:12px; font:.72rem/1.6 ui-monospace,Menlo,monospace; color:#5f6b7a; }}
-  .finding .src a {{ color:var(--accent); text-decoration:none; }}
-
-  /* charts */
-  .chart {{ margin:28px 0 10px; max-width:880px; }}
-  .meta a, .sub a, .band a, .hint a {{ color:var(--accent); }}
-  .svg-lab {{ fill:#8b96a5; font:13px ui-monospace,Menlo,monospace; }}
-  .svg-val {{ fill:#f2f6fa; font:700 13px ui-monospace,Menlo,monospace; }}
-  .svg-bar {{ fill:var(--accent); }}
-  .svg-bar2 {{ fill:#2f3945; }}
-
-  /* funnel: bar, then the value and its label in their own column */
-  .funnel {{ margin:26px 0 6px; max-width:760px; border-top:1px solid var(--line); }}
-  .frow {{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; align-items:center;
-           padding:15px 0; border-bottom:1px solid var(--line); }}
-  .frow .lhs {{ display:flex; align-items:center; gap:18px; min-width:0; }}
-  .frow .barwrap {{ flex:1 1 auto; max-width:300px; min-width:40px; }}
-  .frow .bar {{ height:16px; border-radius:3px; background:var(--accent); }}
-  .frow .vcol {{ display:grid; gap:4px; min-width:0; }}
-  .frow .vcol b {{ font:700 1.15rem/1 ui-monospace,Menlo,monospace; letter-spacing:-.02em; }}
-  .frow .vcol span {{ font-size:.9rem; line-height:1.3; color:var(--muted); }}
-  .frow .note {{ font:.72rem/1.4 ui-monospace,Menlo,monospace; color:#6f7b8a; text-align:right; white-space:nowrap; }}
-  @media (max-width:700px) {{ .frow {{ grid-template-columns:1fr; gap:8px; }}
-      .frow .note {{ text-align:left; }} .frow .barwrap {{ max-width:none; }} }}
-
-  /* lists */
-  ul.bullets {{ margin:20px 0 0; padding-left:20px; color:var(--muted); font-size:1rem; max-width:700px; }}
-  ul.bullets li {{ margin-bottom:12px; }}
-  ul.bullets b {{ color:#e7eef6; }}
-  ul.bullets a {{ color:var(--accent); text-decoration:none; }}
-  ul.caveats {{ margin:12px 0 0; padding-left:20px; color:var(--muted); font-size:.92rem; max-width:700px; }}
-  ul.caveats li {{ margin-bottom:8px; }}
-
-  /* survey */
-  .survey {{ margin-top:24px; display:grid; gap:12px; }}
-  .srow {{ display:grid; grid-template-columns:220px 1fr 150px; gap:16px; align-items:center; }}
-  .sname {{ font-size:.95rem; color:#dde5ee; }}
-  .sbar {{ height:12px; background:#12161d; border-radius:6px; overflow:hidden; }}
-  .sbar i {{ display:block; height:100%; background:var(--accent); border-radius:6px; }}
-  .snum {{ font:.76rem/1.4 ui-monospace,Menlo,monospace; color:#8b96a5; text-align:right; }}
-  .quotes {{ margin-top:24px; display:grid; gap:14px; }}
-  .quote {{ border-left:2px solid var(--line); padding:4px 0 4px 18px; }}
-  .quote .qtext {{ font-size:1rem; color:#dfe7ef; }}
-  .quote .qwho {{ margin-top:8px; font:.74rem/1.4 ui-monospace,Menlo,monospace; color:#7d8899; }}
-  .qtag {{ display:inline-block; margin-left:8px; padding:2px 7px; border-radius:4px;
-          background:transparent; color:var(--green); font-size:.62rem; letter-spacing:.09em; text-transform:uppercase; }}
-
-  /* tables */
-  table {{ width:100%; border-collapse:collapse; margin-top:20px; font-size:.92rem; }}
-  th, td {{ text-align:left; padding:11px 8px; border-bottom:1px solid var(--line); }}
-  th {{ font:600 .72rem/1.4 ui-monospace,Menlo,monospace; letter-spacing:.09em; text-transform:uppercase; color:#8b96a5; }}
-  td.money {{ font-family:ui-monospace,Menlo,monospace; }}
-
-  /* tools */
-  .lane {{ margin-top:22px; border-radius:10px; padding:16px 20px; font-size:.9rem; line-height:1.65; }}
-  .lane.static {{ background:#0a1a12; color:#a8d8b9; }}
-  .lane.live {{ background:#191407; color:#e8cf9a; }}
-  .lane b {{ color:#f2f7f4; }}
-  .lane .chip {{ display:inline-block; font:600 .62rem/1 ui-monospace,Menlo,monospace; letter-spacing:.13em;
-                text-transform:uppercase; padding:4px 8px; border-radius:4px; margin-right:10px; }}
-  .lane.static .chip {{ background:transparent; border:1px solid var(--line); color:var(--green); }}
-  .lane.live .chip {{ background:transparent; border:1px solid var(--line); color:var(--amber); }}
-  .runbar {{ margin-top:22px; border:1px solid var(--line); background:var(--panel); border-radius:10px;
-            padding:14px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
-            color:var(--muted); font-size:.9rem; }}
-  .tool {{ margin-top:22px; border-top:1px solid var(--line); padding-top:24px; }}
-  .tool h3 {{ font-size:1.15rem; }}
-  .tool .hint {{ color:var(--muted); font-size:.95rem; margin:6px 0 18px; max-width:700px; }}
-  .calc-row {{ display:flex; gap:18px; flex-wrap:wrap; align-items:flex-end; }}
-  label {{ display:block; font:600 .7rem/1 ui-monospace,Menlo,monospace; letter-spacing:.11em; text-transform:uppercase;
-          color:#8b96a5; }}
-  select, input[type=number], textarea {{ margin-top:8px; background:#0b0f15; color:var(--text);
-        border:1px solid #29313c; border-radius:8px; padding:11px 12px; font:.95rem/1.45 inherit; min-height:44px; }}
-  select, input[type=number] {{ min-width:170px; }}
-  textarea {{ width:100%; resize:vertical; }}
-  .calc-out {{ margin-top:20px; }}
-  .calc-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; }}
-  .cell {{ padding:2px 0 2px 14px; border-left:2px solid var(--line); }}
-  .cell .n {{ font:700 1.5rem/1.1 ui-monospace,Menlo,monospace; color:#fff; }}
-  .cell .n.bad {{ color:#f85149; }}
-  .cell .n.mid {{ color:var(--green); }}
-  .cell .n.dim {{ color:#4b5563; }}
-  .cell .l {{ margin-top:6px; font-size:.78rem; color:var(--muted); }}
-  .say {{ margin-top:18px; border-left:2px solid var(--accent); padding:12px 0 12px 16px; color:#cfe3fb; font-size:.98rem; }}
-  .say b {{ color:#fff; }}
-  .meta {{ margin-top:12px; font:.76rem/1.6 ui-monospace,Menlo,monospace; color:#7d8899; }}
-  .q {{ margin-top:20px; border-top:1px solid var(--line); padding-top:16px; }}
-  .qh {{ font-size:.98rem; color:#e9eff6; }}
-  .listen {{ margin:8px 0 10px; font:.75rem/1.6 ui-monospace,Menlo,monospace; color:#6f7b8a; }}
-  .grid4 {{ margin-top:26px; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:26px; }}
-  .toolcard {{ display:block; text-decoration:none; padding-top:14px; border-top:1px solid var(--line); }}
-  .toolcard .tname {{ font-size:1.02rem; font-weight:600; color:var(--text); }}
-  .toolcard .ttext {{ margin-top:8px; color:var(--muted); font-size:.9rem; }}
-  .toolcard .tgo {{ margin-top:12px; font:.72rem/1 ui-monospace,Menlo,monospace; color:var(--accent); }}
-  audio {{ width:100%; margin-top:10px; }}
-  .audio-grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:20px; margin-top:18px; }}
-  .audio-cell {{ padding-top:12px; border-top:1px solid var(--line); }}
-  .audio-cell .lang {{ font:600 .72rem/1 ui-monospace,Menlo,monospace; letter-spacing:.12em; text-transform:uppercase;
-                      color:#d5dde6; }}
-  .audio-cell .line {{ margin-top:10px; font-size:.85rem; color:var(--muted); }}
-
-  /* builds */
-  .list {{ margin-top:26px; }}
-  .build {{ border-top:1px solid var(--line); padding:26px 0 10px; }}
-  .build .row {{ display:flex; justify-content:space-between; align-items:baseline; gap:14px; }}
-  .build .name {{ font-size:1.15rem; font-weight:600; letter-spacing:-.01em; color:var(--text); text-decoration:none; }}
-  .build .name:hover {{ color:var(--accent); }}
-  .build .tag {{ font:600 .6rem/1 ui-monospace,Menlo,monospace; letter-spacing:.12em; text-transform:uppercase;
-                color:var(--green); }}
-  .build p {{ margin:10px 0 0; color:var(--muted); font-size:.95rem; max-width:700px; }}
-  .build .links {{ margin-top:12px; font:.74rem/1.5 ui-monospace,Menlo,monospace; color:#5f6b7a; }}
-  .build .links a {{ color:var(--accent); text-decoration:none; }}
-
-  footer {{ margin-top:96px; padding-top:24px; border-top:1px solid var(--line);
-           font:.76rem/1.9 ui-monospace,Menlo,monospace; color:#6f7b8a; }}
-  footer a {{ color:var(--accent); text-decoration:none; }}
-
-  /* motion */
-  @keyframes rise {{ from {{ opacity:0; transform:translateY(8px); }} to {{ opacity:1; transform:none; }} }}
-  .sec, .findings, .track, .runbar, .list, .tool {{ animation:rise .15s ease both; }}
-  @media (prefers-reduced-motion: reduce) {{
-    .sec, .findings, .track, .runbar, .list, .tool {{ animation:none; }}
-    html {{ scroll-behavior:auto; }}
-  }}
-
-  @media (max-width:700px) {{
-    .wrap {{ padding:44px 18px 80px; }}
-    .snav {{ display:none; }}
-    .btn.small {{ min-height:44px; }}
-    .build .name {{ display:inline-flex; align-items:center; min-height:44px; }}
-    .sec {{ margin-top:56px; }}
-    .track {{ margin-top:44px; }}
-    .finding {{ grid-template-columns:1fr; gap:10px; padding:22px 0 6px; }}
-    .finding .num {{ font-size:1.7rem; }}
-    .srow {{ grid-template-columns:1fr; gap:6px; }}
-    .snum {{ text-align:left; }}
-    .figs {{ gap:22px; }}
-    .fig .l {{ max-width:none; }}
-    .grid4 {{ grid-template-columns:1fr; gap:22px; }}
-    .calc-row {{ display:block; }}
-    .calc-row label {{ margin-bottom:16px; }}
-    select, input[type=number] {{ min-width:0; width:100%; max-width:100%; }}
-    .audio-grid {{ grid-template-columns:1fr; }}
-    .build .row {{ flex-direction:column; gap:6px; }}
-  }}
-  /* motion: everything below is additive and every rule falls back to the final state */
-  html.js-motion .sec.reveal, html.js-motion .sechead.reveal {{ opacity:0; transform:translateY(16px); }}
-  html.js-motion .sec.reveal.in, html.js-motion .sechead.reveal.in {{ opacity:1; transform:none;
-      transition:opacity .55s ease, transform .55s cubic-bezier(.2,.85,.25,1); }}
-  .chart svg.grow rect.svg-bar, .chart svg.grow rect.svg-bar2,
-  .chartcard svg.grow rect.svg-bar, .chartcard svg.grow rect.svg-bar2 {{
-      transform-box:fill-box; transform-origin:left center; transform:scaleX(0);
-      transition:transform .85s cubic-bezier(.2,.85,.25,1); }}
-  .chart svg.grow.in rect.svg-bar, .chart svg.grow.in rect.svg-bar2,
-  .chartcard svg.grow.in rect.svg-bar, .chartcard svg.grow.in rect.svg-bar2 {{ transform:scaleX(1); }}
-  @keyframes flash {{ from {{ opacity:.15; transform:translateY(5px); }} to {{ opacity:1; transform:none; }} }}
-  .flash {{ animation:flash .38s ease both; }}
-  .build, .toolcard {{ transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease; }}
-  .build:hover, .toolcard:hover {{ transform:translateY(-2px); border-color:#31404f;
-      box-shadow:0 8px 24px rgba(0,0,0,.35); }}
-  .btn {{ transition:transform .15s ease, filter .15s ease, background .15s ease, border-color .15s ease; }}
-  .btn:hover {{ transform:translateY(-1px); }}
-  .btn:active {{ transform:translateY(0) scale(.99); }}
-  .finding .num, .sbar i {{ transition:width .8s cubic-bezier(.2,.85,.25,1); }}
-  @media (prefers-reduced-motion:reduce) {{
-    html.js-motion .sec.reveal, html.js-motion .sechead.reveal {{ opacity:1; transform:none; }}
-    .chart svg.grow rect.svg-bar, .chart svg.grow rect.svg-bar2,
-    .chartcard svg.grow rect.svg-bar, .chartcard svg.grow rect.svg-bar2 {{ transform:none; transition:none; }}
-    .flash {{ animation:none; }} .build:hover, .toolcard:hover, .btn:hover {{ transform:none; }}
-  }}
+{CSS}
 </style>
 </head>
 <body>
